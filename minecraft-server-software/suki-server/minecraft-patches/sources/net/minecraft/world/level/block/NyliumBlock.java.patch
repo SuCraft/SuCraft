@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/level/block/NyliumBlock.java
++++ b/net/minecraft/world/level/block/NyliumBlock.java
+@@ -72,7 +_,7 @@
+     }
+ 
+     @Override
+-    public BonemealableBlock.Type getType() {
++    public BonemealableBlock.Type getBonemealType() { // Suki - Unstripping with bone meal - Rename getType() method
+         return BonemealableBlock.Type.NEIGHBOR_SPREADER;
+     }
+ }

@@ -657,6 +657,169 @@ data class StructureSet(
     val spacingDelta: Int = 0
 )
 
+fun createMakeCattailFluffyBlockTransformer() = JsonObject().apply {
+    addProperty("item_damage_per_use", 1)
+    addProperty("sound", "block.wool.break")
+    add("block_state_provider", JsonObject().apply {
+        addProperty("type", "minecraft:rule_based")
+        add("rules", JsonArray().apply {
+            (1..3).forEach { count ->
+                add(JsonObject().apply {
+                    add("if_true", JsonObject().apply {
+                        addProperty("type", "sucraft:is_block_state")
+                        add("state", JsonObject().apply {
+                            addProperty("id", "sucraft:cattail_top")
+                            add("properties", JsonObject().apply {
+                                addProperty("count", "$count")
+                                addProperty("fluffy", "false")
+                            })
+                        })
+                    })
+                    add("then", JsonObject().apply {
+                        addProperty("type", "minecraft:simple")
+                        add("state", JsonObject().apply {
+                            addProperty("id", "sucraft:cattail_top")
+                            add("properties", JsonObject().apply {
+                                addProperty("count", "$count")
+                                addProperty("fluffy", "true")
+                            })
+                        })
+                    })
+                })
+            }
+        })
+    })
+}
+
+fun JsonObject.createFancyOakWisteria(beehiveProbability: Double) {
+    getAsJsonArray("decorators").apply {
+        val (leafLitter1, leafLitter2) = map { it.asJsonObject }.run {
+            if (beehiveProbability != 0.0) {
+                first { it.get("type").asString == "minecraft:beehive" }
+                    .addProperty("probability", beehiveProbability)
+            } else {
+                removeAll { it.asJsonObject.get("type").asString == "minecraft:beehive" }
+            }
+            filter { it.get("type").asString == "minecraft:place_on_ground" }.run {
+                forEach {
+                    it.getAsJsonObject("block_state_provider").apply {
+                        getAsJsonArray("entries").forEach {
+                            it.asJsonObject.apply {
+                                val data = get("data")
+                                if (data.isJsonObject) {
+                                    data.asJsonObject.addProperty("id", "sucraft:wisteria_litter")
+                                } else {
+                                    addProperty("data", "sucraft:wisteria_litter")
+                                }
+                            }
+                        }
+                    }
+                }
+                get(0).apply {
+                    addProperty("tries", 6)
+                    addProperty("radius", 11)
+                } to get(1).apply {
+                    addProperty("tries", 7)
+                    addProperty("radius", 5)
+                }
+            }
+        }
+        remove(leafLitter2)
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 6)
+            addProperty("radius", 10)
+        })
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 12)
+            addProperty("radius", 9)
+        })
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 24)
+            addProperty("radius", 8)
+        })
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 38)
+            addProperty("radius", 7)
+        })
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 56)
+            addProperty("radius", 6)
+        })
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 75)
+            addProperty("radius", 5)
+        })
+        add(leafLitter2)
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 90)
+            addProperty("radius", 4)
+        })
+        add(leafLitter2.deepCopy().apply {
+            addProperty("tries", 15)
+            addProperty("radius", 4)
+        })
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 75)
+            addProperty("radius", 3)
+        })
+        add(leafLitter2.deepCopy().apply {
+            addProperty("tries", 20)
+            addProperty("radius", 3)
+        })
+        add(leafLitter1.deepCopy().apply {
+            addProperty("tries", 40)
+            addProperty("radius", 2)
+        })
+        add(leafLitter2.deepCopy().apply {
+            addProperty("tries", 10)
+            addProperty("radius", 2)
+        })
+        add(JsonObject().apply {
+            addProperty("type", "sucraft:wisteria")
+            addProperty("place_probability", 0.75)
+            addProperty("extend_probability", 0.62)
+        })
+    }
+    getAsJsonObject("foliage_placer").apply {
+        addProperty("offset", 5)
+    }
+    add("foliage_provider", JsonObject().apply {
+        addProperty("type", "minecraft:weighted")
+        add("entries", JsonArray().apply {
+            add(JsonObject().apply {
+                add("data", JsonObject().apply {
+                    addProperty("id", "minecraft:oak_leaves")
+                    add("properties", JsonObject().apply {
+                        addProperty("distance", "7")
+                        addProperty("persistent", "false")
+                        addProperty("waterlogged", "false")
+                    })
+                })
+                addProperty("weight", 3)
+            })
+            add(JsonObject().apply {
+                add("data", JsonObject().apply {
+                    addProperty("id", "sucraft:wisteria_oak_leaves")
+                    add("properties", JsonObject().apply {
+                        addProperty("distance", "7")
+                        addProperty("persistent", "false")
+                        addProperty("waterlogged", "false")
+                    })
+                })
+                addProperty("weight", 1)
+            })
+        })
+    })
+    getAsJsonObject("minimum_size").apply {
+        addProperty("min_clipped_height", 9)
+    }
+    getAsJsonObject("trunk_placer").apply {
+        addProperty("base_height", 9)
+        addProperty("height_rand_a", 3)
+        addProperty("height_rand_b", 2)
+    }
+}
+
 val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData") {
     group = "vanilla client files"
 
@@ -763,8 +926,23 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                             })
                         })
                     })
+                    add(createMakeCattailFluffyBlockTransformer())
                 }
-            ) + listOf(
+            ) + includedVanillaJSONArrayFileMutated("minecraft/block_transformer/hoe.json") {
+                add(createMakeCattailFluffyBlockTransformer())
+            } + includedVanillaJSONArrayFileMutated(
+                "minecraft/block_transformer/hoe.json", // Just used as a vessel that is emptied right away
+                "sucraft/block_transformer/sword.json"
+            ) {
+                removeAll { true }
+                add(createMakeCattailFluffyBlockTransformer())
+            } + includedVanillaJSONArrayFileMutated(
+                "minecraft/block_transformer/hoe.json", // Just used as a vessel that is emptied right away
+                "sucraft/block_transformer/shears.json"
+            ) {
+                removeAll { true }
+                add(createMakeCattailFluffyBlockTransformer())
+            } + listOf(
                 StructureSet("abandoned_camp", -1, -10),
                 StructureSet("ancient_cities", -1, -6),
                 StructureSet("buried_treasures", 0, 0),
@@ -784,7 +962,7 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                 StructureSet("swamp_huts", -2, -8),
                 StructureSet("trail_ruins", -3, -22),
                 StructureSet("trial_chambers", -2, -10),
-                StructureSet("villages", -7, -6),
+                StructureSet("villages", -7, -3),
                 StructureSet("woodland_mansions", -4, -48)
             ).map { (name, separationDelta, spacingDelta) ->
                 includedVanillaJSONObjectFileMutated("minecraft/worldgen/structure_set/$name.json") {
@@ -1013,7 +1191,7 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                     first { it.asJsonObject.get("type").asString == "minecraft:rarity_filter" }
                         .asJsonObject.addProperty("chance", 1)
                     first { it.asJsonObject.get("type").asString == "minecraft:count" }
-                        .asJsonObject.addProperty("count", 28)
+                        .asJsonObject.addProperty("count", 20)
                     first { it.asJsonObject.get("type").asString == "minecraft:offset" }
                         .asJsonObject.apply {
                             listOf("x", "y", "z").forEach { dimension ->
@@ -1033,7 +1211,7 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                     first { it.asJsonObject.get("type").asString == "minecraft:rarity_filter" }
                         .asJsonObject.addProperty("chance", 1)
                     first { it.asJsonObject.get("type").asString == "minecraft:count" }
-                        .asJsonObject.addProperty("count", 13)
+                        .asJsonObject.addProperty("count", 8)
                     first { it.asJsonObject.get("type").asString == "minecraft:offset" }
                         .asJsonObject.apply {
                             listOf("x", "y", "z").forEach { dimension ->
@@ -1053,7 +1231,7 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                     first { it.asJsonObject.get("type").asString == "minecraft:rarity_filter" }
                         .asJsonObject.addProperty("chance", 3)
                     first { it.asJsonObject.get("type").asString == "minecraft:count" }
-                        .asJsonObject.addProperty("count", 44)
+                        .asJsonObject.addProperty("count", 39)
                 }
             } + includedVanillaJSONObjectFileMutated(
                 "minecraft/worldgen/placed_feature/patch_sunflower.json",
@@ -1063,7 +1241,7 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                     first { it.asJsonObject.get("type").asString == "minecraft:rarity_filter" }
                         .asJsonObject.addProperty("chance", 3)
                     first { it.asJsonObject.get("type").asString == "minecraft:count" }
-                        .asJsonObject.addProperty("count", 95)
+                        .asJsonObject.addProperty("count", 75)
                     first { it.asJsonObject.get("type").asString == "minecraft:offset" }
                         .asJsonObject.apply {
                             listOf("x", "y", "z").forEach { dimension ->
@@ -1073,6 +1251,38 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                                 }
                             }
                         }
+                }
+            } + includedVanillaJSONObjectFileMutated("minecraft/worldgen/feature/forest_flowers.json") {
+                getAsJsonArray("features").apply {
+                    val doubleFlowerFeatures = map { it.asJsonObject }
+                        .filter {
+                            it.getAsJsonObject("feature").let {
+                                it.get("type").asString == "minecraft:simple_block" &&
+                                    it.getAsJsonObject("to_place").let {
+                                        it.has("properties") && it.getAsJsonObject("properties").let {
+                                            it.has("half") && it.get("half").asString == "lower"
+                                        }
+                                    }
+                            }
+                        }
+                    doubleFlowerFeatures.forEach {
+                        it.getAsJsonArray("placement").map { it.asJsonObject }
+                            .first { it.get("type").asString == "minecraft:offset" }.apply {
+                                listOf("x", "z").forEach { dimension ->
+                                    getAsJsonObject(dimension).apply {
+                                        addProperty("min", -10)
+                                        addProperty("max", 10)
+                                    }
+                                }
+                            }
+                    }
+                    val doubleFlowerFeatureTemplate = doubleFlowerFeatures.first()
+                    listOf("blue_hydrangea", "pink_rose_bush", "white_rose_bush").forEach { flower ->
+                        add(doubleFlowerFeatureTemplate.deepCopy().apply {
+                            getAsJsonObject("feature").getAsJsonObject("to_place")
+                                .addProperty("id", "sucraft:$flower")
+                        })
+                    }
                 }
             } + includedVanillaJSONObjectFileMutated(
                 "minecraft/worldgen/biome/plains.json",
@@ -1144,8 +1354,45 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                 getAsJsonArray("features").map { it.asJsonArray }.apply {
                     first { it.contains(JsonPrimitive("minecraft:glow_lichen")) }.apply {
                         insert(0, JsonPrimitive("sucraft:swamp_peat"))
+                        insert(1, JsonPrimitive("sucraft:swamp_oats_patch"))
+                        insert(2, JsonPrimitive("sucraft:swamp_cattail_patch_small"))
+                        insert(3, JsonPrimitive("sucraft:swamp_cattail_patch_large"))
+                        insert(
+                            indexOf(JsonPrimitive("minecraft:trees_swamp")) + 1,
+                            JsonPrimitive("sucraft:fallen_swamp_tree")
+                        )
+                        insert(
+                            indexOf(JsonPrimitive("minecraft:patch_waterlily")) + 1,
+                            JsonPrimitive("sucraft:lotus_lily_pad_patch")
+                        )
+                        add("sucraft:swamp_duckweed_dense_cover")
+                        add("sucraft:swamp_duckweed_sparse_cover")
+                        add("sucraft:swamp_duckweed_patches")
+                        add("sucraft:patch_grass_extra")
+                        add("sucraft:patch_tall_grass_swamp")
                     }
                 }
+            } + includedVanillaJSONObjectFileMutated(
+                "minecraft/worldgen/feature/fallen_oak_tree.json",
+                "sucraft/worldgen/feature/fallen_swamp_tree.json"
+            ) {
+                getAsJsonObject("trunk_provider").apply {
+                    addProperty("id", "sucraft:swamp_log")
+                }
+            } + includedVanillaJSONObjectFileMutated(
+                "minecraft/worldgen/placed_feature/patch_grass_normal.json",
+                "sucraft/worldgen/placed_feature/patch_grass_extra.json"
+            ) {
+                getAsJsonArray("placement").map { it.asJsonObject }
+                    .first { it.get("type").asString == "minecraft:count" }
+                    .addProperty("count", 16)
+            } + includedVanillaJSONObjectFileMutated(
+                "minecraft/worldgen/placed_feature/patch_tall_grass_2.json",
+                "sucraft/worldgen/placed_feature/patch_tall_grass_swamp.json"
+            ) {
+                getAsJsonArray("placement").map { it.asJsonObject }
+                    .first { it.get("type").asString == "minecraft:rarity_filter" }
+                    .addProperty("chance", 16)
             } + includedVanillaJSONObjectFileMutated("minecraft/worldgen/placed_feature/trees_swamp.json") {
                 addProperty("feature", "sucraft:trees_swamp")
                 getAsJsonArray("placement").apply {
@@ -1206,6 +1453,46 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                 getAsJsonArray("decorators").map { it.asJsonObject }
                     .first { it.get("type").asString == "minecraft:beehive" }
                     .addProperty("probability", 0.04)
+            } + includedVanillaJSONObjectFileMutated(
+                "minecraft/worldgen/placed_feature/fancy_oak_bees_002.json",
+                "sucraft/worldgen/placed_feature/fancy_oak_wisteria.json"
+            ) {
+                addProperty("feature", "sucraft:fancy_oak_wisteria")
+            } + includedVanillaJSONObjectFileMutated(
+                "minecraft/worldgen/feature/fancy_oak_bees_0002_leaf_litter.json",
+                "sucraft/worldgen/feature/fancy_oak_wisteria_bees.json"
+            ) {
+                createFancyOakWisteria(0.25)
+            } + includedVanillaJSONObjectFileMutated(
+                "minecraft/worldgen/feature/fancy_oak_bees_0002_leaf_litter.json",
+                "sucraft/worldgen/feature/fancy_oak_wisteria.json"
+            ) {
+                createFancyOakWisteria(0.0)
+            } + includedVanillaJSONObjectFileMutated("minecraft/worldgen/biome/flower_forest.json") {
+                getAsJsonArray("features").map { it.asJsonArray }
+                    .first { it.contains(JsonPrimitive("minecraft:trees_flower_forest")) }.apply {
+                        insert(0, JsonPrimitive("sucraft:trees_wisteria"))
+                    }
+            } + includedVanillaJSONObjectFileMutated("minecraft/loot_table/chests/village/village_cartographer.json") {
+                getAsJsonArray("pools").add(JsonObject().apply {
+                    addProperty("rolls", 1)
+                    add("entries", JsonArray().apply {
+                        add(JsonObject().apply {
+                            addProperty("type", "minecraft:item")
+                            addProperty("name", "sucraft:paper_block")
+                            addProperty("weight", 1)
+                        })
+                        add(JsonObject().apply {
+                            addProperty("type", "minecraft:item")
+                            addProperty("name", "sucraft:paper_slab")
+                            addProperty("weight", 1)
+                        })
+                        add(JsonObject().apply {
+                            addProperty("type", "minecraft:empty")
+                            addProperty("weight", 2)
+                        })
+                    })
+                })
             } + includedVanillaJSONObjectFileMutated("minecraft/worldgen/density_function/overworld/preliminary_surface_level.json") {
                 getAsJsonObject("density").getAsJsonObject("left").apply {
                     getAsJsonObject("second").getAsJsonObject("alpha").apply {

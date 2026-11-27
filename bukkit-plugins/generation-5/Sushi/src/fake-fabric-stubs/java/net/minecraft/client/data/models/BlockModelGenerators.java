@@ -44,6 +44,10 @@ public abstract class BlockModelGenerators {
 
     public abstract void createTrapdoor(final Block trapdoor);
 
+    public abstract MultiVariant createFloorFireModels(final Block block);
+
+    public abstract MultiVariant createSideFireModels(final Block block);
+
     public static MultiVariantGenerator createSimpleBlock(final Block block, final MultiVariant variant) {
         throw new UnsupportedOperationException();
     }

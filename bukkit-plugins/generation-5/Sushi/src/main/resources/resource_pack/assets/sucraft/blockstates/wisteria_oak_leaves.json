@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "sucraft:block/wisteria_oak_leaves_1"
+      },
+      {
+        "model": "sucraft:block/wisteria_oak_leaves_2"
+      },
+      {
+        "model": "sucraft:block/wisteria_oak_leaves_3"
+      },
+      {
+        "model": "sucraft:block/wisteria_oak_leaves_4"
+      }
+    ]
+  }
+}

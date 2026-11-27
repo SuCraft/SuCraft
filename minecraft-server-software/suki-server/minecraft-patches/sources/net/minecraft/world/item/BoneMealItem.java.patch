@@ -1,0 +1,20 @@
+--- a/net/minecraft/world/item/BoneMealItem.java
++++ b/net/minecraft/world/item/BoneMealItem.java
+@@ -76,7 +_,7 @@
+                     block.performBonemeal(serverLevel, level.getRandom(), pos, state, BonemealSource.INTERACTION);
+                 }
+ 
+-                itemStack.shrink(1);
++                if (block.isItemStackConsumed(level.getRandom())) itemStack.shrink(1); // Suki - Bonemeal can have chance to be consumed
+             }
+ 
+             return true;
+@@ -152,7 +_,7 @@
+         BlockState blockState = level.getBlockState(pos);
+         if (blockState.getBlock() instanceof BonemealableBlock bonemealableBlock) {
+             BlockPos particlePos = bonemealableBlock.getParticlePos(pos);
+-            switch (bonemealableBlock.getType()) {
++            switch (bonemealableBlock.getBonemealType()) { // Suki - Unstripping with bone meal - Rename getType() method
+                 case NEIGHBOR_SPREADER:
+                     ParticleUtils.spawnParticles(level, particlePos, count * 3, 3.0, 1.0, false, ParticleTypes.HAPPY_VILLAGER);
+                     break;

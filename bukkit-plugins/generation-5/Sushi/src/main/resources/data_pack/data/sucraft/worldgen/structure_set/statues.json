@@ -1,0 +1,40 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:statue_crystal",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:statue_ceremonial",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:statue_iron",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:statue_gold",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:statue_rose",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:statue_wizard",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:statue_knight",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 70,
+    "separation": 6,
+    "spread_type": "linear",
+    "salt": 123923,
+    "predicate": "sucraft:no_water"
+  }
+}

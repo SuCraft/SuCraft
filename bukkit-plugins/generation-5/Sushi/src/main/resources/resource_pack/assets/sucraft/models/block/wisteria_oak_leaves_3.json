@@ -1,0 +1,7 @@
+{
+  "parent": "sucraft:block/leaves_with_overlay",
+  "textures": {
+    "leaves": "sucraft:block/wisteria_oak_leaves_3",
+    "overlay": "sucraft:block/wisteria_oak_leaves_flowers_3"
+  }
+}

@@ -1,15 +1,85 @@
 --- a/net/minecraft/world/level/block/Block.java
 +++ b/net/minecraft/world/level/block/Block.java
-@@ -762,6 +_,12 @@
+@@ -74,7 +_,7 @@
+ import org.jspecify.annotations.Nullable;
+ import org.slf4j.Logger;
+ 
+-public class Block extends BlockBehaviour implements ItemLike {
++public class Block extends BlockBehaviour implements ItemLike, BonemealableBlock { // Suki - Unstripping with bone meal
+     private static final Logger LOGGER = LogUtils.getLogger();
+     private final Holder.Reference<Block> builtInRegistryHolder = BuiltInRegistries.BLOCK.createIntrusiveHolder(this);
+     public static final spout.gamecontent.datadriven.block.registry.BlockStateRegistry BLOCK_STATE_REGISTRY = spout.gamecontent.datadriven.block.registry.BlockStateRegistry.get(); // Spout - More data-driven - Minecraft registries - Custom registries for blocks and items
+@@ -761,6 +_,73 @@
+         return 0;
      }
      // CraftBukkit end
- 
++
 +    // Suki start - Allow some blocks to survive on top of water
 +    public boolean suki$maySurviveBecauseOfWater(BlockState below) {
-+        return this.builtInRegistryHolder().is(org.sucraft.suki.gamecontent.block.tag.SukiBlockTags.MAY_PLACE_ON_WATER) && below.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
++        return !org.sucraft.suki.gamecontent.world.feature.CurrentFeatureGeneration.getDoing() && this.builtInRegistryHolder().is(org.sucraft.suki.gamecontent.block.tag.SukiBlockTags.MAY_PLACE_ON_WATER) && below.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
 +    }
 +    // Suki end - Allow some blocks to survive on top of water
 +
++    // Suki start - Custom washed away by fluids (per state)
++    public boolean suki$isWashedAwayByFluids(BlockState state) {
++        return false;
++    }
++    // Suki end - Custom washed away by fluids (per state)
++
++    // Suki start - Unstripping with bone meal
++    private boolean suki$isBonemealUnstrippableComputed;
++    private @Nullable Block suki$unstripped;
++
++    public @Nullable Block suki$getBonemealUnstripped() {
++        if (!this.suki$isBonemealUnstrippableComputed) {
++            var path = this.keyInBlockRegistry.getPath();
++            if (path.contains("stripped_")) {
++                var unstrippedPath = path.replaceFirst("stripped_", "");
++                var unstrippedIdentifier = net.minecraft.resources.Identifier.fromNamespaceAndPath(this.keyInBlockRegistry.getNamespace(), unstrippedPath);
++                var unstrippedBlock = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(unstrippedIdentifier);
++                if (unstrippedBlock != null && unstrippedBlock != Blocks.AIR) {
++                    this.suki$unstripped = unstrippedBlock;
++                } else if (!this.keyInBlockRegistry.getNamespace().equals(net.minecraft.resources.Identifier.DEFAULT_NAMESPACE)) {
++                    var unstrippedVanillaIdentifier = net.minecraft.resources.Identifier.fromNamespaceAndPath(net.minecraft.resources.Identifier.DEFAULT_NAMESPACE, unstrippedPath);
++                    var unstrippedVanillaBlock = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(unstrippedVanillaIdentifier);
++                    if (unstrippedVanillaBlock != null && unstrippedVanillaBlock != Blocks.AIR) {
++                        this.suki$unstripped = unstrippedBlock;
++                    }
++                }
++            }
++            this.suki$isBonemealUnstrippableComputed = true;
++        }
++        return suki$unstripped;
++    }
++
++    @Override
++    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
++        return this.suki$getBonemealUnstripped() != null;
++    }
++
++    @Override
++    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
++        return this.suki$getBonemealUnstripped() != null;
++    }
++
++    @Override
++    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
++        Block target = this.suki$getBonemealUnstripped();
++        if (target == null) {
++            return;
++        }
++        var newState = target.defaultBlockState().withPropertiesOf(state);
++        org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockGrowEvent(level, pos, newState, Block.UPDATE_CLIENTS); // CraftBukkit
++    }
++
++    @Override
++    public boolean isItemStackConsumed(RandomSource random) {
++        if (this.suki$getBonemealUnstripped() == null) {
++            return true;
++        }
++        return random.nextFloat() < 0.125; // For unstripping, bone meal has 1/8 chance to be consumed
++    }
++    // Suki end - Unstripping with bone meal
+ 
      private record ShapePairKey(VoxelShape first, VoxelShape second) {
          @Override
-         public boolean equals(final Object o) {

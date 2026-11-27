@@ -33,6 +33,7 @@ import spout.api.gamecontent.datadriven.item.registry.ItemTypeRegistryEntryBuild
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -45,19 +46,37 @@ public final class SuCraftItemType implements ItemLike {
     private @Nullable ItemType value;
     private @Nullable Item valueNMS;
 
-    public final boolean definedByCode;
-    private List<Consumer<ItemTypeRegistryEntryBuilderNMS>> itemBuilding = new ArrayList<>();
-    public @Nullable BiConsumer<SuCraftItemType, Item> postConstruction;
-    public List<Consumer<ItemStackMappingRegistryEntryNMS.Builder>> itemStackMappingBuilding = new ArrayList<>(0);
-    private @Nullable Function<Item.Properties, Item> constructorForDataGeneration = Item::new;
-    private List<Consumer<CollectedFactories>> dataGenerating = new ArrayList<>();
-    private @Nullable Consumer<Models.CollectedFactory> dataGeneratingModel;
-    private @Nullable List<TagKey<Item>> dataGeneratingTags;
+    private @Nullable BuilderData builderData;
+
+    public final class BuilderData {
+
+        private BuilderData(boolean definedByCode) {
+            this.definedByCode = definedByCode;
+        }
+
+        public final boolean definedByCode;
+        private List<Consumer<ItemTypeRegistryEntryBuilderNMS>> itemBuilding = new ArrayList<>();
+        public @Nullable BiConsumer<SuCraftItemType, Item> postConstruction;
+        public List<Consumer<ItemStackMappingRegistryEntryNMS.Builder>> itemStackMappingBuilders = new ArrayList<>(0);
+        private @Nullable Function<Item.Properties, Item> constructorForDataGeneration = Item::new;
+        private List<Consumer<CollectedFactories>> dataGenerating = new ArrayList<>();
+        private @Nullable Consumer<Models.CollectedFactory> dataGeneratingModel;
+        private @Nullable List<TagKey<Item>> dataGeneratingTags;
+
+    }
+
+    public BuilderData builderData() {
+        return Objects.requireNonNull(this.builderData);
+    }
+
+    public void removeBuilderData() {
+        this.builderData = null;
+    }
 
     private SuCraftItemType(Identifier identifier, boolean definedByCode) {
         this.key = new NamespacedKey(identifier.getNamespace(), identifier.getPath());
         this.identifier = identifier;
-        this.definedByCode = definedByCode;
+        this.builderData = new BuilderData(definedByCode);
     }
 
     public static SuCraftItemType create(String path) {
@@ -97,6 +116,10 @@ public final class SuCraftItemType implements ItemLike {
         return TypedKey.create(SpoutRegistryKey.ITEM_STACK_MAPPING, this.key);
     }
 
+    public TypedKey<ItemStackMapping> mappingRegistryKey(int i) {
+        return TypedKey.create(SpoutRegistryKey.ITEM_STACK_MAPPING, new NamespacedKey(this.key.getNamespace(), this.key.getKey() + "_" + i));
+    }
+
     public ItemType get() {
         ItemType value = this.value;
         if (value == null) {
@@ -109,13 +132,13 @@ public final class SuCraftItemType implements ItemLike {
     public Item getNMS() {
         Item value = this.valueNMS;
         if (value == null) {
-            if (DataGenerationFlag.isDataGeneration && this.definedByCode) {
+            if (DataGenerationFlag.isDataGeneration && this.builderData().definedByCode) {
                 var key = ResourceKey.create(Registries.ITEM, this.identifier);
                 var properties = new Item.Properties().setId(key);
                 value = net.minecraft.core.Registry.register(
                     BuiltInRegistries.ITEM,
                     key,
-                    this.constructorForDataGeneration.apply(properties)
+                    this.builderData().constructorForDataGeneration.apply(properties)
                 );
             } else {
                 value = BuiltInRegistries.ITEM.getValue(this.identifier);
@@ -126,33 +149,36 @@ public final class SuCraftItemType implements ItemLike {
     }
 
     public void applyToItemBuilder(ItemTypeRegistryEntryBuilderNMS builder) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.itemBuilding.forEach(it -> it.accept(builder));
-        this.itemBuilding = null;
+        this.builderData().itemBuilding.forEach(it -> it.accept(builder));
+        this.builderData().itemBuilding = null;
     }
 
     public void applyDataGeneration(CollectedFactories factories) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.dataGenerating.forEach(it -> it.accept(factories));
-        this.dataGenerating = null;
-        if (this.dataGeneratingModel != null) {
-            this.dataGeneratingModel.accept(factories.models());
-            this.dataGeneratingModel = null;
+        builderData.dataGenerating.forEach(it -> it.accept(factories));
+        builderData.dataGenerating = null;
+        if (builderData.dataGeneratingModel != null) {
+            builderData.dataGeneratingModel.accept(factories.models());
+            builderData.dataGeneratingModel = null;
         }
-        if (this.dataGeneratingTags != null) {
-            for (var tag : this.dataGeneratingTags) {
+        if (builderData.dataGeneratingTags != null) {
+            for (var tag : builderData.dataGeneratingTags) {
                 factories.itemTags().add(tag, this.getNMS());
             }
-            this.dataGeneratingTags = null;
+            builderData.dataGeneratingTags = null;
         }
     }
 
     public SuCraftItemType update(@Nullable Consumer<SuCraftItemType> updater) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
         if (updater != null) updater.accept(this);
@@ -160,7 +186,8 @@ public final class SuCraftItemType implements ItemLike {
     }
 
     public SuCraftItemType update(@Nullable List<Consumer<SuCraftItemType>> updater) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
         if (updater != null) updater.forEach(consumer -> consumer.accept(this));
@@ -168,10 +195,11 @@ public final class SuCraftItemType implements ItemLike {
     }
 
     public SuCraftItemType itemBuild(Consumer<ItemTypeRegistryEntryBuilderNMS> builderConsumer) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.itemBuilding.add(builderConsumer);
+        builderData.itemBuilding.add(builderConsumer);
         return this;
     }
 
@@ -180,7 +208,8 @@ public final class SuCraftItemType implements ItemLike {
     }
 
     public SuCraftItemType postConstruction(@Nullable BiConsumer<SuCraftItemType, Item> postConstruction) {
-        this.postConstruction = postConstruction;
+        var builderData = this.builderData();
+        builderData.postConstruction = postConstruction;
         return this;
     }
 
@@ -208,31 +237,33 @@ public final class SuCraftItemType implements ItemLike {
         return this.properties(properties -> properties.component(DataComponents.COMPOSTABLE, new Compostable(layers)));
     }
 
-    public SuCraftItemType itemStackMappingBuild(Consumer<ItemStackMappingRegistryEntryNMS.Builder> builderConsumer) {
-        if (!this.definedByCode) {
+    public SuCraftItemType itemStackMappingAdd(Consumer<ItemStackMappingRegistryEntryNMS.Builder> builderConsumer) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.itemStackMappingBuilding.add(builderConsumer);
+        builderData.itemStackMappingBuilders.add(builderConsumer);
         return this;
     }
 
-    public SuCraftItemType itemStackMappingBuild(BiConsumer<Item, ItemStackMappingRegistryEntryNMS.Builder> builderConsumer) {
-        return this.itemStackMappingBuild(builder -> builderConsumer.accept(this.getNMS(), builder));
+    public SuCraftItemType itemStackMappingAdd(BiConsumer<Item, ItemStackMappingRegistryEntryNMS.Builder> builderConsumer) {
+        return this.itemStackMappingAdd(builder -> builderConsumer.accept(this.getNMS(), builder));
     }
 
-    public void applyToItemStackMappingBuilder(ItemStackMappingRegistryEntryNMS.Builder builder) {
-        if (!this.definedByCode) {
+    public void applyToItemStackMappingBuilder(ItemStackMappingRegistryEntryNMS.Builder builder, int i) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.itemStackMappingBuilding.forEach(it -> it.accept(builder));
-        this.itemStackMappingBuilding = null;
+        builderData.itemStackMappingBuilders.get(i).accept(builder);
     }
 
     public SuCraftItemType constructorForDataGeneration(Function<Item.Properties, Item> constructor) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.constructorForDataGeneration = constructor;
+        builderData.constructorForDataGeneration = constructor;
         return this;
     }
 
@@ -245,18 +276,20 @@ public final class SuCraftItemType implements ItemLike {
     }
 
     public SuCraftItemType dataGenerate(Consumer<CollectedFactories> factoriesConsumer) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.dataGenerating.add(factoriesConsumer);
+        builderData.dataGenerating.add(factoriesConsumer);
         return this;
     }
 
     public SuCraftItemType dataGenerateModel(@Nullable Consumer<Models.CollectedFactory> factoryConsumer) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.dataGeneratingModel = factoryConsumer;
+        builderData.dataGeneratingModel = factoryConsumer;
         return this;
     }
 
@@ -265,13 +298,14 @@ public final class SuCraftItemType implements ItemLike {
     }
 
     public SuCraftItemType dataGenerateTag(TagKey<Item> tag) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        if (this.dataGeneratingTags == null) {
-            this.dataGeneratingTags = new ArrayList<>(1);
+        if (builderData.dataGeneratingTags == null) {
+            builderData.dataGeneratingTags = new ArrayList<>(1);
         }
-        this.dataGeneratingTags.add(tag);
+        builderData.dataGeneratingTags.add(tag);
         return this;
     }
 

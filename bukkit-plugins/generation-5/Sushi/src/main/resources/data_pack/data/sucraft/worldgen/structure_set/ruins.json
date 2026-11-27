@@ -1,0 +1,40 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:ruin_regular",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:ruin_path",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:ruin_monolith",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:ruin_wall",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:ruin_small",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:ruin_desert",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:ruin_mesa",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 78,
+    "separation": 2,
+    "spread_type": "linear",
+    "salt": 231131,
+    "predicate": "sucraft:no_water"
+  }
+}

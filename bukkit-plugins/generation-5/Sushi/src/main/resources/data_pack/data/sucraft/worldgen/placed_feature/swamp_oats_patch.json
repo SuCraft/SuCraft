@@ -1,0 +1,167 @@
+{
+  "feature": "sucraft:swamp_oats",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 5
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "noise_based_count",
+      "noise_factor": 290,
+      "noise_offset": -0.2,
+      "noise_to_count_ratio": 12
+    },
+    {
+      "type": "noise_based_count",
+      "noise_factor": 140,
+      "noise_offset": 0,
+      "noise_to_count_ratio": 12
+    },
+    {
+      "type": "noise_based_count",
+      "noise_factor": 70,
+      "noise_offset": 0.2,
+      "noise_to_count_ratio": 12
+    },
+    {
+      "type": "noise_based_count",
+      "noise_factor": 10,
+      "noise_offset": 0.4,
+      "noise_to_count_ratio": 12
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": -2
+      }
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:water"
+          },
+          {
+            "type": "minecraft:would_survive",
+            "state": {
+              "id": "sucraft:swamp_oats_stalk",
+              "properties": {
+                "bottom": "true",
+                "waterlogged": "true"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

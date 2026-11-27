@@ -1,5 +1,7 @@
 The following files (referenced relative to the parent folder of the folder this file is in)
 were specifically made for SuCraft:
+* `assets/sucraft/textures/block/brown_fire_0.png`
+* `assets/sucraft/textures/block/brown_fire_1.png`
 * `assets/sucraft/textures/block/frost_door_bottom.png`
 * `assets/sucraft/textures/block/frost_door_top.png`
 * `assets/sucraft/textures/block/frost_leaves.png`

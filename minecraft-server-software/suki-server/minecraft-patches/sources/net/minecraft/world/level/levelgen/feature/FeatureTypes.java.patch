@@ -1,0 +1,12 @@
+--- a/net/minecraft/world/level/levelgen/feature/FeatureTypes.java
++++ b/net/minecraft/world/level/levelgen/feature/FeatureTypes.java
+@@ -62,6 +_,9 @@
+         Registry.register(registry, "vines", VinesFeature.CODEC);
+         Registry.register(registry, "void_start_platform", VoidStartPlatformFeature.CODEC);
+         Registry.register(registry, "waterlogged_vegetation_patch", WaterloggedVegetationPatchFeature.CODEC);
++        // Suki start - Define custom features
++        Registry.register(registry, net.minecraft.resources.Identifier.fromNamespaceAndPath("sucraft", "cattail"), org.sucraft.suki.gamecontent.world.feature.CattailFeature.CODEC);
++        // Suki end - Define custom features
+         return Registry.register(registry, "weighted_random_selector", WeightedRandomSelectorFeature.CODEC);
+     }
+ }

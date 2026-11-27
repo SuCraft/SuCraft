@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:small_ruins_cold",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:small_ruins_hot",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:small_ruins_regular",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "separation": 2,
+    "spacing": 66,
+    "salt": 2348911,
+    "predicate": "sucraft:no_water"
+  }
+}

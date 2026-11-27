@@ -1,0 +1,6 @@
+{
+  "parent": "sucraft:block/template_lotus_lily_pad",
+  "textures": {
+    "flower": "sucraft:block/pink_lotus_flower"
+  }
+}

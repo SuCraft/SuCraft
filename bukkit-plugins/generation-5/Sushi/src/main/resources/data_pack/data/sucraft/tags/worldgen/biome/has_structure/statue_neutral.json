@@ -1,0 +1,25 @@
+{
+  "values": [
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "minecraft:snowy_plains",
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:sunflower_plains",
+    "minecraft:birch_forest",
+    "minecraft:taiga",
+    "minecraft:forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:swamp",
+    "minecraft:cherry_grove",
+    "minecraft:flower_forest",
+    "minecraft:dappled_forest",
+    "sucraft:bluebell_forest",
+    "sucraft:lavender_plains",
+    "sucraft:orange_forest"
+  ]
+}

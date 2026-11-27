@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "sucraft:archaeology/stonehenge_common",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "sucraft:archaeology/stonehenge_rare",
+          "weight": 1
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "sucraft:archaeology/stonehenge"
+}

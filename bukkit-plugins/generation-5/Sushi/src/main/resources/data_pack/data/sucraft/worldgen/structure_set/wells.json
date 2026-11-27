@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:well_cold",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:well_hot",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:well_regular",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "separation": 2,
+    "spacing": 100,
+    "salt": 2775931,
+    "predicate": "sucraft:no_water"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:dual_noise",
+  "noise": {
+    "base_amplitude": 0.955388882960065,
+    "base_octave": -3
+  },
+  "scale": 1.0,
+  "seed": 7841,
+  "slow_noise": {
+    "base_amplitude": 0.955388882960065,
+    "base_octave": -6
+  },
+  "slow_scale": 1.0,
+  "states": [
+    "sucraft:duckweed",
+    "minecraft:air"
+  ],
+  "variety": [
+    1,
+    3
+  ]
+}

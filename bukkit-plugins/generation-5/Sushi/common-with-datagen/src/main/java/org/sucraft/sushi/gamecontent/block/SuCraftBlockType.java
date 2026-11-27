@@ -17,6 +17,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.BarrelBlock;
@@ -31,10 +32,13 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.LeafLitterBlock;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.LilyPadBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoulFireBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TallFlowerBlock;
@@ -50,6 +54,9 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
@@ -65,6 +72,7 @@ import org.sucraft.sushi.datageneration.common.Models;
 import org.sucraft.sushi.gamecontent.common.CBlockItemTags;
 import org.sucraft.sushi.gamecontent.common.SpoutBlockItemTags;
 import org.sucraft.sushi.gamecontent.item.SuCraftItemType;
+import org.sucraft.sushi.gamecontent.item.SuCraftItems;
 import spout.api.SpoutRegistryKey;
 import spout.api.clientview.packetmapping.blockstate.BlockStateMapping;
 import spout.api.clientview.packetmapping.blockstate.macro.registry.BlockStateMappingMacroRegistryEntryBuilderNMS;
@@ -72,6 +80,7 @@ import spout.api.clientview.packetmapping.blockstate.registry.BlockStateMappingR
 import spout.api.gamecontent.datadriven.block.registry.BlockTypeRegistryEntryBuilderNMS;
 import spout.clientview.packetmapping.blockstate.macro.BlockStateMappingMacro;
 import spout.clientview.packetmapping.blockstate.macro.FromToBlockMacro;
+import spout.clientview.packetmapping.blockstate.macro.FromToBlockStateMacro;
 import spout.clientview.packetmapping.blockstate.macro.LeavesMacro;
 import spout.clientview.packetmapping.blockstate.macro.SlabMacro;
 import spout.clientview.packetmapping.blockstate.macro.type.BlockStateMappingMacroType;
@@ -79,6 +88,7 @@ import spout.clientview.packetmapping.blockstate.macro.type.BlockStateMappingMac
 import spout.gamecontent.builtin.block.BroadFlowerBlock;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BiConsumer;
@@ -96,33 +106,43 @@ public final class SuCraftBlockType implements ItemLike {
     private @Nullable BlockType value;
     private @Nullable Block valueNMS;
 
-    public final boolean definedByCode;
-    private List<Consumer<BlockTypeRegistryEntryBuilderNMS>> blockBuilding = new ArrayList<>();
-    public @Nullable BiConsumer<SuCraftBlockType, Block> postConstruction;
-    public List<Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS>> blockStateMappingMacroBuilding = new ArrayList<>(1);
-    public List<Consumer<BlockStateMappingRegistryEntryNMS.Builder>> blockStateMappingBuilding = new ArrayList<>(0);
-    private @Nullable Function<BlockBehaviour.Properties, Block> constructorForDataGeneration = Block::new;
-    private List<Consumer<CollectedFactories>> dataGenerating = new ArrayList<>();
-    private @Nullable Consumer<Models.CollectedFactory> dataGeneratingModel;
-    private @Nullable Consumer<BlockLootTables.CollectedFactory> dataGeneratingBlockLootTable;
-    private @Nullable List<TagKey<Block>> dataGeneratingTags;
-    private boolean tryAutomaticFullBlockTags;
-    private boolean skipAutomaticBookshelfTag;
-    private boolean skipAutomaticBlocksMotionNoLeavesTag;
-    private boolean tryAutomaticSlabTags;
-    private boolean skipAutomaticSlabTag;
-    private boolean tryAutomaticStairsTags;
-    private boolean skipAutomaticStairsTag;
-    private boolean tryAutomaticWallTags;
-    private boolean skipAutomaticWallTag;
-    private boolean tryAutomaticFenceTags;
-    private boolean skipAutomaticFenceTag;
-    private boolean tryAutomaticFenceGateTags;
-    private boolean skipAutomaticFenceGateTag;
-    private boolean tryAutomaticButtonTags;
-    private boolean skipAutomaticButtonTag;
-    private boolean tryAutomaticPressurePlateTags;
-    private boolean skipAutomaticPressurePlateTag;
+    public @Nullable BuilderData builderData;
+
+    public final class BuilderData {
+
+        private BuilderData(boolean definedByCode) {
+            this.definedByCode = definedByCode;
+        }
+
+        public final boolean definedByCode;
+        private List<Consumer<BlockTypeRegistryEntryBuilderNMS>> blockBuilding = new ArrayList<>();
+        public @Nullable BiConsumer<SuCraftBlockType, Block> postConstruction;
+        public List<Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS>> blockStateMappingMacroBuilding = new ArrayList<>(1);
+        public List<Consumer<BlockStateMappingRegistryEntryNMS.Builder>> blockStateMappingBuilders = new ArrayList<>(0);
+        private @Nullable Function<BlockBehaviour.Properties, Block> constructorForDataGeneration = Block::new;
+        private List<Consumer<CollectedFactories>> dataGenerating = new ArrayList<>();
+        private @Nullable Consumer<Models.CollectedFactory> dataGeneratingModel;
+        private @Nullable Consumer<BlockLootTables.CollectedFactory> dataGeneratingBlockLootTable;
+        private @Nullable List<TagKey<Block>> dataGeneratingTags;
+        private boolean tryAutomaticFullBlockTags;
+        private boolean skipAutomaticBookshelfTag;
+        private boolean skipAutomaticBlocksMotionNoLeavesTag;
+        private boolean tryAutomaticSlabTags;
+        private boolean skipAutomaticSlabTag;
+        private boolean tryAutomaticStairsTags;
+        private boolean skipAutomaticStairsTag;
+        private boolean tryAutomaticWallTags;
+        private boolean skipAutomaticWallTag;
+        private boolean tryAutomaticFenceTags;
+        private boolean skipAutomaticFenceTag;
+        private boolean tryAutomaticFenceGateTags;
+        private boolean skipAutomaticFenceGateTag;
+        private boolean tryAutomaticButtonTags;
+        private boolean skipAutomaticButtonTag;
+        private boolean tryAutomaticPressurePlateTags;
+        private boolean skipAutomaticPressurePlateTag;
+
+    }
 
     private SuCraftBlockType(Identifier identifier, boolean item, boolean definedByCode, boolean itemDefinedByCode) {
         this.key = new NamespacedKey(identifier.getNamespace(), identifier.getPath());
@@ -135,7 +155,15 @@ public final class SuCraftBlockType implements ItemLike {
                 this.item = SuCraftItemType.createNotDefinedByCode(identifier);
             }
         }
-        this.definedByCode = definedByCode;
+        this.builderData = new BuilderData(definedByCode);
+    }
+
+    public BuilderData builderData() {
+        return Objects.requireNonNull(this.builderData);
+    }
+
+    public void removeBuilderData() {
+        this.builderData = null;
     }
 
     public static SuCraftBlockType create(String path) {
@@ -211,6 +239,10 @@ public final class SuCraftBlockType implements ItemLike {
         return TypedKey.create(SpoutRegistryKey.BLOCK_STATE_MAPPING, this.key);
     }
 
+    public TypedKey<BlockStateMapping> mappingRegistryKey(int i) {
+        return TypedKey.create(SpoutRegistryKey.BLOCK_STATE_MAPPING, new NamespacedKey(this.key.getNamespace(), this.key.getKey() + "_" + i));
+    }
+
     public TypedKey<spout.api.clientview.packetmapping.blockstate.macro.BlockStateMappingMacro> mappingMacroRegistryKey() {
         return TypedKey.create(SpoutRegistryKey.BLOCK_STATE_MAPPING_MACRO, this.key);
     }
@@ -227,13 +259,13 @@ public final class SuCraftBlockType implements ItemLike {
     public Block getNMS() {
         Block value = this.valueNMS;
         if (value == null) {
-            if (DataGenerationFlag.isDataGeneration && this.definedByCode) {
+            if (DataGenerationFlag.isDataGeneration && this.builderData().definedByCode) {
                 var key = ResourceKey.create(Registries.BLOCK, this.identifier);
                 var properties = BlockBehaviour.Properties.of().setId(key);
                 value = net.minecraft.core.Registry.register(
                     BuiltInRegistries.BLOCK,
                     key,
-                    this.constructorForDataGeneration.apply(properties)
+                    this.builderData().constructorForDataGeneration.apply(properties)
                 );
             } else {
                 value = BuiltInRegistries.BLOCK.getValue(this.identifier);
@@ -256,35 +288,37 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public void applyToBlockBuilder(BlockTypeRegistryEntryBuilderNMS builder) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.blockBuilding.forEach(it -> it.accept(builder));
-        this.blockBuilding = null;
+        builderData.blockBuilding.forEach(it -> it.accept(builder));
+        builderData.blockBuilding = null;
     }
 
     public void applyDataGeneration(CollectedFactories factories) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.dataGenerating.forEach(it -> it.accept(factories));
-        this.dataGenerating = null;
-        if (this.dataGeneratingModel != null) {
-            this.dataGeneratingModel.accept(factories.models());
-            this.dataGeneratingModel = null;
+        builderData.dataGenerating.forEach(it -> it.accept(factories));
+        builderData.dataGenerating = null;
+        if (builderData.dataGeneratingModel != null) {
+            builderData.dataGeneratingModel.accept(factories.models());
+            builderData.dataGeneratingModel = null;
         }
-        if (this.dataGeneratingBlockLootTable != null) {
-            this.dataGeneratingBlockLootTable.accept(factories.blockLootTables());
-            this.dataGeneratingBlockLootTable = null;
+        if (builderData.dataGeneratingBlockLootTable != null) {
+            builderData.dataGeneratingBlockLootTable.accept(factories.blockLootTables());
+            builderData.dataGeneratingBlockLootTable = null;
         }
-        if (this.dataGeneratingTags != null) {
-            for (var tag : this.dataGeneratingTags) {
+        if (builderData.dataGeneratingTags != null) {
+            for (var tag : builderData.dataGeneratingTags) {
                 factories.blockTags().add(tag, this.getNMS());
             }
-            this.dataGeneratingTags = null;
+            builderData.dataGeneratingTags = null;
         }
-        if (this.tryAutomaticFullBlockTags) {
-            if (!this.skipAutomaticBookshelfTag) {
+        if (builderData.tryAutomaticFullBlockTags) {
+            if (!builderData.skipAutomaticBookshelfTag) {
                 if (this.key.getKey().contains("bookshelf")) {
                     factories.blockTags().add(CBlockItemTags.BOOKSHELVES.block(), this.getNMS());
                     if (this.item != null) {
@@ -292,70 +326,71 @@ public final class SuCraftBlockType implements ItemLike {
                     }
                 }
             }
-            if (!this.skipAutomaticBlocksMotionNoLeavesTag) {
+            if (!builderData.skipAutomaticBlocksMotionNoLeavesTag) {
                 Block block = this.getNMS();
                 if (!(block instanceof LeavesBlock)) {
                     factories.blockTags().add(BlockTags.BLOCKS_MOTION_NO_LEAVES, block);
                 }
             }
         }
-        if (this.tryAutomaticSlabTags) {
-            if (!this.skipAutomaticSlabTag) {
+        if (builderData.tryAutomaticSlabTags) {
+            if (!builderData.skipAutomaticSlabTag) {
                 factories.blockTags().add(BlockTags.SLABS, this.getNMS());
                 if (this.item != null) {
                     this.item.dataGenerateTag(BlockItemTags.SLABS);
                 }
             }
         }
-        if (this.tryAutomaticStairsTags) {
-            if (!this.skipAutomaticStairsTag) {
+        if (builderData.tryAutomaticStairsTags) {
+            if (!builderData.skipAutomaticStairsTag) {
                 factories.blockTags().add(BlockTags.STAIRS, this.getNMS());
                 if (this.item != null) {
                     this.item.dataGenerateTag(BlockItemTags.STAIRS);
                 }
             }
         }
-        if (this.tryAutomaticWallTags) {
-            if (!this.skipAutomaticWallTag) {
+        if (builderData.tryAutomaticWallTags) {
+            if (!builderData.skipAutomaticWallTag) {
                 factories.blockTags().add(BlockTags.WALLS, this.getNMS());
                 if (this.item != null) {
                     this.item.dataGenerateTag(BlockItemTags.WALLS);
                 }
             }
         }
-        if (this.tryAutomaticFenceTags) {
-            if (!this.skipAutomaticFenceTag) {
+        if (builderData.tryAutomaticFenceTags) {
+            if (!builderData.skipAutomaticFenceTag) {
                 factories.blockTags().add(BlockTags.FENCES, this.getNMS());
                 if (this.item != null) {
                     this.item.dataGenerateTag(BlockItemTags.FENCES);
                 }
             }
         }
-        if (this.tryAutomaticFenceGateTags) {
-            if (!this.skipAutomaticFenceGateTag) {
+        if (builderData.tryAutomaticFenceGateTags) {
+            if (!builderData.skipAutomaticFenceGateTag) {
                 factories.blockTags().add(BlockTags.FENCE_GATES, this.getNMS());
                 if (this.item != null) {
                     this.item.dataGenerateTag(BlockItemTags.FENCE_GATES);
                 }
             }
         }
-        if (this.tryAutomaticButtonTags) {
-            if (!this.skipAutomaticButtonTag) {
+        if (builderData.tryAutomaticButtonTags) {
+            if (!builderData.skipAutomaticButtonTag) {
                 factories.blockTags().add(BlockTags.BUTTONS, this.getNMS());
                 if (this.item != null) {
                     this.item.dataGenerateTag(BlockItemTags.BUTTONS);
                 }
             }
         }
-        if (this.tryAutomaticPressurePlateTags) {
-            if (!this.skipAutomaticPressurePlateTag) {
+        if (builderData.tryAutomaticPressurePlateTags) {
+            if (!builderData.skipAutomaticPressurePlateTag) {
                 factories.blockTags().add(BlockTags.PRESSURE_PLATES, this.getNMS());
             }
         }
     }
 
     public SuCraftBlockType update(@Nullable Consumer<SuCraftBlockType> updater) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
         if (updater != null) updater.accept(this);
@@ -363,7 +398,8 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType update(@Nullable List<Consumer<SuCraftBlockType>> updater) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
         if (updater != null) updater.forEach(consumer -> consumer.accept(this));
@@ -381,10 +417,11 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType blockBuild(Consumer<BlockTypeRegistryEntryBuilderNMS> builderConsumer) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.blockBuilding.add(builderConsumer);
+        builderData.blockBuilding.add(builderConsumer);
         return this;
     }
 
@@ -417,7 +454,8 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType postConstruction(@Nullable BiConsumer<SuCraftBlockType, Block> postConstruction) {
-        this.postConstruction = postConstruction;
+        var builderData = this.builderData();
+        builderData.postConstruction = postConstruction;
         return this;
     }
 
@@ -462,26 +500,28 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public void applyToBlockStateMappingMacroBuilder(BlockStateMappingMacroRegistryEntryBuilderNMS builder) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.blockStateMappingMacroBuilding.forEach(it -> it.accept(builder));
-        this.blockStateMappingMacroBuilding = null;
+        builderData.blockStateMappingMacroBuilding.forEach(it -> it.accept(builder));
+        builderData.blockStateMappingMacroBuilding = null;
     }
 
-    public void applyToBlockStateMappingBuilder(BlockStateMappingRegistryEntryNMS.Builder builder) {
-        if (!this.definedByCode) {
+    public void applyToBlockStateMappingBuilder(BlockStateMappingRegistryEntryNMS.Builder builder, int i) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.blockStateMappingBuilding.forEach(it -> it.accept(builder));
-        this.blockStateMappingBuilding = null;
+        builderData.blockStateMappingBuilders.get(i).accept(builder);
     }
 
     public SuCraftBlockType blockStateMappingMacroBuild(Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS> builderConsumer) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.blockStateMappingMacroBuilding.add(builderConsumer);
+        builderData.blockStateMappingMacroBuilding.add(builderConsumer);
         return this;
     }
 
@@ -501,6 +541,22 @@ public final class SuCraftBlockType implements ItemLike {
             null,
             null,
             SuCraftBlockType.this.getNMS(),
+            fallback
+        ));
+    }
+
+    public SuCraftBlockType fromDefaultStateToBlockStateMacro(BlockStateMappingMacroType type, BlockState fallback) {
+        return this.macro(() -> new FromToBlockStateMacro(
+            type,
+            true,
+            true,
+            true,
+            true,
+            true,
+            null,
+            null,
+            null,
+            SuCraftBlockType.this.getNMS().defaultBlockState(),
             fallback
         ));
     }
@@ -539,23 +595,25 @@ public final class SuCraftBlockType implements ItemLike {
         ));
     }
 
-    public SuCraftBlockType blockStateMappingBuild(Consumer<BlockStateMappingRegistryEntryNMS.Builder> builderConsumer) {
-        if (!this.definedByCode) {
+    public SuCraftBlockType blockStateMappingAdd(Consumer<BlockStateMappingRegistryEntryNMS.Builder> builderConsumer) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.blockStateMappingBuilding.add(builderConsumer);
+        builderData.blockStateMappingBuilders.add(builderConsumer);
         return this;
     }
 
-    public SuCraftBlockType blockStateMappingBuild(BiConsumer<Block, BlockStateMappingRegistryEntryNMS.Builder> builderConsumer) {
-        return this.blockStateMappingBuild(builder -> builderConsumer.accept(this.getNMS(), builder));
+    public SuCraftBlockType blockStateMappingAdd(BiConsumer<Block, BlockStateMappingRegistryEntryNMS.Builder> builderConsumer) {
+        return this.blockStateMappingAdd(builder -> builderConsumer.accept(this.getNMS(), builder));
     }
 
     public SuCraftBlockType constructorForDataGeneration(Function<BlockBehaviour.Properties, Block> constructor) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.constructorForDataGeneration = constructor;
+        builderData.constructorForDataGeneration = constructor;
         return this;
     }
 
@@ -592,18 +650,20 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType dataGenerate(Consumer<CollectedFactories> factoriesConsumer) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.dataGenerating.add(factoriesConsumer);
+        builderData.dataGenerating.add(factoriesConsumer);
         return this;
     }
 
     public SuCraftBlockType dataGenerateModel(@Nullable Consumer<Models.CollectedFactory> factoryConsumer) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.dataGeneratingModel = factoryConsumer;
+        builderData.dataGeneratingModel = factoryConsumer;
         return this;
     }
 
@@ -616,15 +676,20 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType dataGenerateBlockLootTable(@Nullable Consumer<BlockLootTables.CollectedFactory> factoryConsumer) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.dataGeneratingBlockLootTable = factoryConsumer;
+        builderData.dataGeneratingBlockLootTable = factoryConsumer;
         return this;
     }
 
     public SuCraftBlockType dataGenerateBlockLootTable(BiConsumer<Block, BlockLootTables.CollectedFactory> consumer) {
         return this.dataGenerateBlockLootTable(factory -> consumer.accept(this.getNMS(), factory));
+    }
+
+    public SuCraftBlockType dataGenerateBlockLootTableForDrop(Supplier<ItemLike> item) {
+        return this.dataGenerateBlockLootTable(factory -> factory.add(provider -> provider.dropOther(this.getNMS(), item.get())));
     }
 
     public SuCraftBlockType dataGenerateBlockLootTableForDropSelf() {
@@ -636,7 +701,8 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType dataGenerateTagUnsafe(Object... tags) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
         if (tags.length != 0) {
@@ -660,16 +726,15 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType dataGenerateTag(TagKey<Block>... tags) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
         if (tags.length != 0) {
-            if (this.dataGeneratingTags == null) {
-                this.dataGeneratingTags = new ArrayList<>(1);
+            if (builderData.dataGeneratingTags == null) {
+                builderData.dataGeneratingTags = new ArrayList<>(1);
             }
-            for (var tag : tags) {
-                this.dataGeneratingTags.add(tag);
-            }
+            builderData.dataGeneratingTags.addAll(Arrays.asList(tags));
         }
         return this;
     }
@@ -679,7 +744,8 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType dataGenerateItemTag(TagKey<Item>... tags) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
         if (tags.length != 0 && this.item != null) {
@@ -691,7 +757,8 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType dataGenerateTag(BlockItemTagId... tags) {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
         if (tags.length != 0) {
@@ -722,138 +789,155 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType tryAutomaticFullBlockTags() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.tryAutomaticFullBlockTags = true;
+        builderData.tryAutomaticFullBlockTags = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticBookshelfTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticBookshelfTag = true;
+        builderData.skipAutomaticBookshelfTag = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticBlocksMotionNoLeavesTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticBlocksMotionNoLeavesTag = true;
+        builderData.skipAutomaticBlocksMotionNoLeavesTag = true;
         return this;
     }
 
     public SuCraftBlockType tryAutomaticSlabTags() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.tryAutomaticSlabTags = true;
+        builderData.tryAutomaticSlabTags = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticSlabTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticSlabTag = true;
+        builderData.skipAutomaticSlabTag = true;
         return this;
     }
 
     public SuCraftBlockType tryAutomaticStairsTags() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.tryAutomaticStairsTags = true;
+        builderData.tryAutomaticStairsTags = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticStairsTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticStairsTag = true;
+        builderData.skipAutomaticStairsTag = true;
         return this;
     }
 
     public SuCraftBlockType tryAutomaticWallTags() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.tryAutomaticWallTags = true;
+        builderData.tryAutomaticWallTags = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticWallTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticWallTag = true;
+        builderData.skipAutomaticWallTag = true;
         return this;
     }
 
     public SuCraftBlockType tryAutomaticFenceTags() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.tryAutomaticFenceTags = true;
+        builderData.tryAutomaticFenceTags = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticFenceTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticFenceTag = true;
+        builderData.skipAutomaticFenceTag = true;
         return this;
     }
 
     public SuCraftBlockType tryAutomaticFenceGateTags() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.tryAutomaticFenceGateTags = true;
+        builderData.tryAutomaticFenceGateTags = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticFenceGateTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticFenceGateTag = true;
+        builderData.skipAutomaticFenceGateTag = true;
         return this;
     }
 
     public SuCraftBlockType tryAutomaticButtonTags() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.tryAutomaticButtonTags = true;
+        builderData.tryAutomaticButtonTags = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticButtonTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticButtonTag = true;
+        builderData.skipAutomaticButtonTag = true;
         return this;
     }
 
     public SuCraftBlockType tryAutomaticPressurePlateTags() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.tryAutomaticPressurePlateTags = true;
+        builderData.tryAutomaticPressurePlateTags = true;
         return this;
     }
 
     public SuCraftBlockType skipAutomaticPressurePlateTag() {
-        if (!this.definedByCode) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        this.skipAutomaticPressurePlateTag = true;
+        builderData.skipAutomaticPressurePlateTag = true;
         return this;
     }
 
@@ -976,6 +1060,20 @@ public final class SuCraftBlockType implements ItemLike {
         return this.woodenTrapdoor(planks, blockSetType, fallback, true);
     }
 
+    public SuCraftBlockType soulFire(Block fallback) {
+        this.blockBuild(builder -> builder.factoryNMS(SoulFireBlock::new));
+        this.propertiesFull(Blocks.SOUL_FIRE);
+        this.fromDefaultStateToBlockStateMacro(BlockStateMappingMacroTypes.SOUL_FIRE, fallback.defaultBlockState());
+        this.constructorForDataGeneration(SoulFireBlock::new);
+        this.dataGenerateModel(factory ->
+            factory.addBlock(generators ->
+                PlatformDependent.BlockModelGenerators.createSoulFire(generators, this.getNMS())
+            )
+        );
+        this.dataGenerateTag(BlockTags.FIRE, BlockTags.DANGEROUS_FOR_TELEPORTATION);
+        return this;
+    }
+
     public SuCraftBlockType flower(Function<BlockBehaviour.Properties, Block> constructor, Block fallback) {
         this.blockBuild(builder -> builder.factoryNMS(constructor));
         this.propertiesFull(Blocks.ALLIUM);
@@ -1093,6 +1191,55 @@ public final class SuCraftBlockType implements ItemLike {
 
     public SuCraftBlockType tintedLeaves(int tintColor, @Nullable Block propertiesFrom, Block fallback, @Nullable Float leafParticleChance, MapColor mapColor, @Nullable SoundType soundType, Supplier<Block> sapling, float @Nullable [] saplingChances) {
         return this.leaves(properties -> new TintedParticleLeavesBlock(leafParticleChance != null ? leafParticleChance : 0.01f, properties), properties -> new UntintedParticleLeavesBlock(0, null, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), tintColor, propertiesFrom != null ? propertiesFrom : Blocks.CHERRY_LEAVES, fallback, mapColor, soundType, sapling, saplingChances);
+    }
+
+    public SuCraftBlockType leafLitter(Block fallback, boolean tinted) {
+        this.blockBuild(builder -> builder.factoryNMS(LeafLitterBlock::new));
+        this.propertiesFull(Blocks.LEAF_LITTER);
+        this.constructorForDataGeneration(LeafLitterBlock::new);
+        this.dataGenerateModel(factory ->
+            factory.addBlockLeafLitter(this.getNMS(), tinted)
+        );
+        this.dataGenerateBlockLootTable((block, factory) -> factory.add(provider -> provider.add(block, provider::createSegmentedBlockDrops)));
+        this.update(blockType -> {
+            if (!DataGenerationFlag.isDataGeneration) {
+                blockType.getNMS().getStateDefinition().getPossibleStates().forEach(state ->
+                    blockType.blockStateMappingAdd((block, builder) -> {
+                        builder.setFromNMS(state);
+                        builder.setToNMS(fallback.defaultBlockState().withPropertiesOf(state));
+                    })
+                );
+            }
+        });
+        this.dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS, BlockTags.REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES, BlockTags.REPLACEABLE_BY_MUSHROOMS, BlockTags.INSIDE_STEP_SOUND_BLOCKS);
+        this.compostable(ContextIntProviders.COMPOSTABLE_LOW);
+        this.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS);
+        this.flammableLikeFlower();
+        return this;
+    }
+
+    public SuCraftBlockType leafLitter() {
+        return this.leafLitter(Blocks.LEAF_LITTER, false);
+    }
+
+    public SuCraftBlockType lotusLilyPad() {
+        this.blockBuild(builder -> builder.factoryNMS(LotusLilyPadBlock::new));
+        this.propertiesFull(Blocks.LILY_PAD);
+        this.blockStateMappingAdd((block, builder) -> {
+            builder.setFromEveryStateOfNMS(block);
+            builder.setToNMS(Blocks.LILY_PAD.defaultBlockState());
+        });
+        this.constructorForDataGeneration(LilyPadBlock::new);
+        this.dataGenerateBlockLootTable((block, factory) ->
+            factory.add(provider ->
+                provider.add(block, self -> LootTable.lootTable()
+                    .withPool(provider.applyExplosionCondition(Items.LILY_PAD, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.LILY_PAD))))
+                    .withPool(provider.applyExplosionCondition(SuCraftItems.LOTUS_PISTILS.getNMS(), LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(SuCraftItems.LOTUS_PISTILS.getNMS()))))
+                )
+            )
+        );
+        this.dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS, BlockTags.FROG_PREFER_JUMP_TO, BlockTags.INSIDE_STEP_SOUND_BLOCKS, BlockTags.BEE_ATTRACTIVE, SuCraftBlockTags.GROWN_LILY_PADS);
+        return this;
     }
 
     public SuCraftBlockType sapling(@Nullable BiFunction<TreeGrower, BlockBehaviour.Properties, Block> constructor, Supplier<TreeGrower> treeGrower, Block fallback, boolean fuel) {

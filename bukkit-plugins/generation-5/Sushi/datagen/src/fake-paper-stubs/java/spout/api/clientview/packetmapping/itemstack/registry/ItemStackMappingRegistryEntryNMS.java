@@ -6,6 +6,8 @@ public interface ItemStackMappingRegistryEntryNMS {
 
     interface Builder {
 
+        void everyAwarenessLevel();
+
         void setFromNMS(Item from);
 
         void setToNMS(Item to);

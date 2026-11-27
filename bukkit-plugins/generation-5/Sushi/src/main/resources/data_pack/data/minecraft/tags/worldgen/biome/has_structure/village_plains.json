@@ -1,7 +1,10 @@
 {
   "values": [
     "minecraft:cherry_grove",
+    "minecraft:flower_forest",
+    "minecraft:forest",
     "minecraft:sunflower_plains",
+    "sucraft:bluebell_forest",
     "sucraft:lavender_plains"
   ]
 }

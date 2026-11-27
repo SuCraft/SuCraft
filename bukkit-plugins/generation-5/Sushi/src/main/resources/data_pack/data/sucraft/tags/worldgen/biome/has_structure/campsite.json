@@ -1,0 +1,25 @@
+{
+  "values": [
+    "minecraft:wooded_badlands",
+    "minecraft:grove",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_slopes",
+    "minecraft:snowy_taiga",
+    "minecraft:forest",
+    "minecraft:jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:cherry_grove",
+    "minecraft:flower_forest",
+    "minecraft:swamp",
+    "minecraft:dappled_forest",
+    "sucraft:bluebell_forest",
+    "sucraft:orange_forest",
+    "sucraft:frost_forest",
+    "sucraft:lavender_plains"
+  ]
+}

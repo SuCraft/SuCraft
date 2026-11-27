@@ -1,0 +1,6 @@
+{
+  "parent": "sucraft:block/triple_cross",
+  "textures": {
+    "cross": "sucraft:block/swamp_oats_top"
+  }
+}

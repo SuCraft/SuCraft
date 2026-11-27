@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "sucraft:block/pink_lotus_lily_pad"
+      },
+      {
+        "model": "sucraft:block/pink_lotus_lily_pad",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/pink_lotus_lily_pad",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/pink_lotus_lily_pad",
+        "y": 270
+      }
+    ]
+  }
+}

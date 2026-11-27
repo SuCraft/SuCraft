@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:oasis",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 32,
+    "spread_type": "linear",
+    "salt": 3674351,
+    "predicate": [
+      "sucraft:desert",
+      "sucraft:no_water"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:graveyard",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 80,
+    "separation": 40,
+    "spread_type": "linear",
+    "salt": 652739,
+    "predicate": [
+      "sucraft:no_water",
+      "sucraft:grass"
+    ],
+    "locate_offset": [
+      0,
+      0,
+      0
+    ]
+  }
+}

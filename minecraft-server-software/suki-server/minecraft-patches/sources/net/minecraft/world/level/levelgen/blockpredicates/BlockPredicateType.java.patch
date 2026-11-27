@@ -1,0 +1,12 @@
+--- a/net/minecraft/world/level/levelgen/blockpredicates/BlockPredicateType.java
++++ b/net/minecraft/world/level/levelgen/blockpredicates/BlockPredicateType.java
+@@ -21,6 +_,9 @@
+     BlockPredicateType<UnobstructedPredicate> UNOBSTRUCTED = register("unobstructed", UnobstructedPredicate.CODEC);
+     BlockPredicateType<HeightRangePredicate> HEIGHT_RANGE = register("height_range", HeightRangePredicate.CODEC);
+     BlockPredicateType<VolumeMatchPredicate> VOLUME_MATCH = register("volume_match", VolumeMatchPredicate.CODEC);
++    // Suki start - Custom block predicates
++    BlockPredicateType<org.sucraft.suki.gamecontent.world.blockpredicate.IsBlockStatePredicate> IS_BLOCK_STATE_PREDICATE = Registry.register(BuiltInRegistries.BLOCK_PREDICATE_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("sucraft", "is_block_state"), () -> org.sucraft.suki.gamecontent.world.blockpredicate.IsBlockStatePredicate.CODEC);
++    // Suki end - Custom block predicates
+ 
+     MapCodec<P> codec();
+ 

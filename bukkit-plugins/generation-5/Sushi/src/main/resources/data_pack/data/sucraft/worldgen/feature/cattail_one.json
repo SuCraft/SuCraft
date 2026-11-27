@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "sucraft:cattail_stalk",
+    "properties": {
+      "bottom": "true",
+      "waterlogged": "false",
+      "count": "1"
+    }
+  }
+}

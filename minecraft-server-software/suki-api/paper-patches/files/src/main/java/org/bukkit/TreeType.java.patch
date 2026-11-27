@@ -1,6 +1,6 @@
 --- a/src/main/java/org/bukkit/TreeType.java
 +++ b/src/main/java/org/bukkit/TreeType.java
-@@ -121,4 +_,12 @@
+@@ -121,4 +_,13 @@
       * Poplar tree with yellow leaves
       */
      YELLOW_POPLAR,
@@ -10,6 +10,7 @@
 +    FANCY_ORANGE_MAPLE,
 +    FANCY_RED_MAPLE,
 +    SWAMP_WOOD_SWAMP_TREE,
-+    WEEPING_SWAMP_TREE
++    WEEPING_SWAMP_TREE,
++    FANCY_OAK_WISTERIA
 +    // Suki end - Add custom trees
  }

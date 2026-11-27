@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sucraft:block/wisteria_single_backdrop",
+    "layer1": "sucraft:block/wisteria_single",
+    "layer2": "sucraft:block/wisteria_foliage_tinted"
+  }
+}

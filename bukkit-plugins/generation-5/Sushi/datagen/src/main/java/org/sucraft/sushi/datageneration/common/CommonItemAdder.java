@@ -15,7 +15,7 @@ public final class CommonItemAdder {
 
     public static void add(CollectedFactories factories) {
         for (var type : SuCraftItems.types()) {
-            if (type.definedByCode) {
+            if (type.builderData().definedByCode) {
                 type.applyDataGeneration(factories);
             }
         }

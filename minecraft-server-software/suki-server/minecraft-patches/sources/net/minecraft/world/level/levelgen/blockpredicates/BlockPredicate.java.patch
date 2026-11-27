@@ -1,0 +1,14 @@
+--- a/net/minecraft/world/level/levelgen/blockpredicates/BlockPredicate.java
++++ b/net/minecraft/world/level/levelgen/blockpredicates/BlockPredicate.java
+@@ -19,7 +_,10 @@
+ import net.minecraft.world.level.material.Fluids;
+ 
+ public interface BlockPredicate extends BiPredicate<LevelAccessor, BlockPos> {
+-    Codec<BlockPredicate> CODEC = BuiltInRegistries.BLOCK_PREDICATE_TYPE.byNameCodec().dispatch(BlockPredicate::type, BlockPredicateType::codec);
++    // Suki start - Custom block predicates - Don't send custom predicates to client
++    Codec<BlockPredicate> CODEC = BuiltInRegistries.BLOCK_PREDICATE_TYPE.byNameCodec().<BlockPredicate>dispatch(BlockPredicate::type, BlockPredicateType::codec)
++        .xmap(java.util.function.Function.identity(), b -> net.minecraft.core.registries.BuiltInRegistries.BLOCK_PREDICATE_TYPE.getKey(b.type()).getNamespace().equals(net.minecraft.resources.Identifier.DEFAULT_NAMESPACE) ? b : new net.minecraft.world.level.levelgen.blockpredicates.NotPredicate(net.minecraft.world.level.levelgen.blockpredicates.TrueBlockPredicate.INSTANCE));
++    // Suki end - Custom block predicates - Don't send custom predicates to client
+     BlockPredicate ONLY_IN_AIR_PREDICATE = matchesTag(BlockTags.AIR);
+     BlockPredicate ONLY_IN_AIR_OR_WATER_PREDICATE = anyOf(ONLY_IN_AIR_PREDICATE, matchesBlocks(Blocks.WATER));
+ 

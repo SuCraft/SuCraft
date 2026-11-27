@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:camp_cold",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:camp_hot",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:camp_regular",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "separation": 2,
+    "spacing": 56,
+    "salt": 11317,
+    "predicate": "sucraft:no_water"
+  }
+}

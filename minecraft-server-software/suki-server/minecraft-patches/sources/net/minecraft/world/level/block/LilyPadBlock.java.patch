@@ -1,0 +1,44 @@
+--- a/net/minecraft/world/level/block/LilyPadBlock.java
++++ b/net/minecraft/world/level/block/LilyPadBlock.java
+@@ -16,7 +_,7 @@
+ import net.minecraft.world.phys.shapes.CollisionContext;
+ import net.minecraft.world.phys.shapes.VoxelShape;
+ 
+-public class LilyPadBlock extends VegetationBlock {
++public class LilyPadBlock extends VegetationBlock implements BonemealableBlock{ // Suki start - Grow lotus on lily pads
+     private static final VoxelShape SHAPE = Block.column(14.0, 0.0, 1.5);
+ 
+     public LilyPadBlock(final BlockBehaviour.Properties properties) { // Spout - Common class tweakers - Make accessible
+@@ -55,4 +_,32 @@
+         FluidState fluidAbove = level.getFluidState(pos.above());
+         return (fluidState.is(FluidTags.SUPPORTS_LILY_PAD) || state.is(BlockTags.SUPPORTS_LILY_PAD)) && fluidAbove.is(Fluids.EMPTY);
+     }
++
++    // Suki start - Grow lotus on lily pads
++    private static BlockState @org.jspecify.annotations.Nullable [] suki$growTargetBlockStates;
++
++    public static BlockState[] suki$getGrowTargetBlockStates() {
++        if (suki$growTargetBlockStates == null) {
++            suki$growTargetBlockStates = java.util.stream.StreamSupport.stream(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTagOrEmpty(org.sucraft.suki.gamecontent.block.tag.SukiBlockTags.GROWN_LILY_PADS).spliterator(), false).map(net.minecraft.core.Holder::value).map(Block::defaultBlockState).toArray(BlockState[]::new);
++        }
++        return suki$growTargetBlockStates;
++    }
++
++    @Override
++    public boolean isValidBonemealTarget(final net.minecraft.world.level.LevelReader level, final BlockPos pos, final BlockState state, final BonemealSource source) {
++        return true;
++    }
++
++    @Override
++    public boolean isBonemealSuccess(final Level level, final net.minecraft.util.RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
++        return true;
++    }
++
++    @Override
++    public void performBonemeal(final ServerLevel level, final net.minecraft.util.RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
++        var suki$growTargetBlockStates = suki$getGrowTargetBlockStates();
++        var newState = suki$growTargetBlockStates[random.nextInt(suki$growTargetBlockStates.length)];
++        org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockGrowEvent(level, pos, newState, Block.UPDATE_CLIENTS); // CraftBukkit
++    }
++    // Suki end - Grow lotus on lily pads
+ }

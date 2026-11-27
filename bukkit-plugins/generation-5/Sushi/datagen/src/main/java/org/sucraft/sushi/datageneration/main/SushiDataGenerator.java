@@ -13,6 +13,7 @@ import org.sucraft.sushi.datageneration.common.Recipes;
 import org.sucraft.sushi.datageneration.common.Tags;
 import org.sucraft.sushi.datageneration.creative.Barrier;
 import org.sucraft.sushi.datageneration.creative.Light;
+import org.sucraft.sushi.datageneration.flora.Cattail;
 import org.sucraft.sushi.datageneration.flora.Coral;
 import org.sucraft.sushi.datageneration.flora.Flowers;
 import org.sucraft.sushi.datageneration.glass.Glass;
@@ -24,6 +25,7 @@ import org.sucraft.sushi.datageneration.mineral.Gunpowder;
 import org.sucraft.sushi.datageneration.mineral.UnpackingStorageBlocks;
 import org.sucraft.sushi.datageneration.mineral.iron.Minecarts;
 import org.sucraft.sushi.datageneration.organic.Bone;
+import org.sucraft.sushi.datageneration.organic.Paper;
 import org.sucraft.sushi.datageneration.organic.hide.Bundles;
 import org.sucraft.sushi.datageneration.organic.shulker.ShulkerBoxes;
 import org.sucraft.sushi.datageneration.organic.wax.Candles;
@@ -80,6 +82,7 @@ public class SushiDataGenerator implements DataGeneratorEntrypoint {
         Light.add(factories);
 
         // Flora
+        Cattail.add(factories);
         Coral.add(factories);
         Flowers.add(factories);
 
@@ -108,6 +111,7 @@ public class SushiDataGenerator implements DataGeneratorEntrypoint {
         Bone.add(factories);
         Bundles.add(factories);
         Candles.add(factories);
+        Paper.add(factories);
         ShulkerBoxes.add(factories);
 
         // Redstone

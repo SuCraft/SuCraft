@@ -1,0 +1,35 @@
+{
+  "feature": "sucraft:cattail_one",
+  "placement": [
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:would_survive",
+            "state": {
+              "id": "sucraft:cattail_stalk",
+              "properties": {
+                "bottom": "true",
+                "waterlogged": "false",
+                "count": "1"
+              }
+            }
+          },
+          {
+            "type": "minecraft:would_survive",
+            "state": {
+              "id": "sucraft:cattail_stalk",
+              "properties": {
+                "bottom": "true",
+                "waterlogged": "true",
+                "count": "1"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

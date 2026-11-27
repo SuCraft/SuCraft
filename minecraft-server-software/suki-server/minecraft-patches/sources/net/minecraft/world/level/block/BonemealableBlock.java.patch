@@ -1,0 +1,31 @@
+--- a/net/minecraft/world/level/block/BonemealableBlock.java
++++ b/net/minecraft/world/level/block/BonemealableBlock.java
+@@ -17,6 +_,12 @@
+ 
+     void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source);
+ 
++    // Suki start - Bonemeal can have chance to be consumed
++    default boolean isItemStackConsumed(RandomSource random) {
++        return true;
++    }
++    // Suki end - Bonemeal can have chance to be consumed
++
+     static boolean hasSpreadableNeighbourPos(final LevelReader level, final BlockPos pos, final BlockState blockToPlace) {
+         return getSpreadableNeighbourPos(Direction.Plane.HORIZONTAL.stream().toList(), level, pos, blockToPlace).isPresent();
+     }
+@@ -39,13 +_,13 @@
+     }
+ 
+     default BlockPos getParticlePos(final BlockPos blockPos) {
+-        return switch (this.getType()) {
++        return switch (this.getBonemealType()) { // Suki - Unstripping with bone meal - Rename getType() method
+             case NEIGHBOR_SPREADER -> blockPos.above();
+             case GROWER -> blockPos;
+         };
+     }
+ 
+-    default BonemealableBlock.Type getType() {
++    default BonemealableBlock.Type getBonemealType() { // Suki - Unstripping with bone meal - Rename getType() method
+         return BonemealableBlock.Type.GROWER;
+     }
+ 

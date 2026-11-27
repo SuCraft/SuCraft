@@ -1,0 +1,82 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_top_one"
+      },
+      "when": {
+        "count": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_head_top_one"
+      },
+      "when": {
+        "count": "1",
+        "fluffy": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_head_fluffy_top_one"
+      },
+      "when": {
+        "count": "1",
+        "fluffy": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_top_two"
+      },
+      "when": {
+        "count": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_head_top_two"
+      },
+      "when": {
+        "count": "2",
+        "fluffy": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_head_fluffy_top_two"
+      },
+      "when": {
+        "count": "2",
+        "fluffy": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_top_three"
+      },
+      "when": {
+        "count": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_head_top_three"
+      },
+      "when": {
+        "count": "3",
+        "fluffy": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/cattail_head_fluffy_top_three"
+      },
+      "when": {
+        "count": "3",
+        "fluffy": "true"
+      }
+    }
+  ]
+}

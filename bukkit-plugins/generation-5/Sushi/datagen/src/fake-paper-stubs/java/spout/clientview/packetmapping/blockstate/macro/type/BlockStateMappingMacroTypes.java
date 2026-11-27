@@ -13,6 +13,7 @@ public interface BlockStateMappingMacroTypes {
     BlockStateMappingMacroType PRESSURE_PLATE = null;
     BlockStateMappingMacroType SAPLING = null;
     BlockStateMappingMacroType SLAB = null;
+    BlockStateMappingMacroType SOUL_FIRE = null;
     BlockStateMappingMacroType STAIRS = null;
     BlockStateMappingMacroType SUGAR_CANE = null;
     BlockStateMappingMacroType TRAPDOOR = null;

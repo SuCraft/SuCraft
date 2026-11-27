@@ -1,0 +1,31 @@
+{
+  "feature": "sucraft:fallen_swamp_tree",
+  "placement": [
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:would_survive",
+            "state": "sucraft:swamp_sapling"
+          },
+          {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:would_survive",
+                "state": "minecraft:seagrass"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [0, 1, 0],
+                "tag": "minecraft:air"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

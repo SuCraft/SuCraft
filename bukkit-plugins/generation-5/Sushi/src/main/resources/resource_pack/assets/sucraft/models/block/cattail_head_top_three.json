@@ -1,0 +1,6 @@
+{
+  "parent": "sucraft:block/template_cattail_top_three",
+  "textures": {
+    "cattail": "sucraft:block/cattail_head"
+  }
+}

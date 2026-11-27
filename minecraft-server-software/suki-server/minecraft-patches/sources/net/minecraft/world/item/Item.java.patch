@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/item/Item.java
++++ b/net/minecraft/world/item/Item.java
+@@ -578,7 +_,7 @@
+         }
+ 
+         public Item.Properties sword(final ToolMaterial material, final float attackDamageBaseline, final float attackSpeedBaseline) {
+-            return material.applySwordProperties(this, attackDamageBaseline, attackSpeedBaseline);
++            return material.applySwordProperties(this, attackDamageBaseline, attackSpeedBaseline).delayedComponent(DataComponents.BLOCK_TRANSFORMER, context -> context.getOrThrow(org.sucraft.suki.gamecontent.block.transformer.SukiBlockTransformers.SWORD)); // Suki start - Add custom block transformers
+         }
+ 
+         public Item.Properties spear(

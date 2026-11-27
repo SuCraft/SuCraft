@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "bottom=false": {
+      "model": "sucraft:block/swamp_oats_stalk_middle"
+    },
+    "bottom=true": {
+      "model": "sucraft:block/swamp_oats_stalk_bottom"
+    }
+  }
+}

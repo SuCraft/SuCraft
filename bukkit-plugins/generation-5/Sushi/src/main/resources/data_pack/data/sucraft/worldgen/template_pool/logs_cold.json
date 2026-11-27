@@ -1,0 +1,26 @@
+{
+  "name": "sucraft:logs_cold",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "sucraft:logs_cold",
+        "processors": [
+          {
+            "processor_type": "minecraft:block_ignore",
+            "blocks": [
+              {
+                "id": "minecraft:structure_void"
+              }
+            ]
+          }
+        ],
+        "override_liquid_settings": "ignore_waterlogging"
+      }
+    }
+  ]
+}
+

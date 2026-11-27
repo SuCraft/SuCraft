@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:campsite",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 66,
+    "separation": 10,
+    "spread_type": "linear",
+    "salt": 143909,
+    "predicate": "sucraft:no_water"
+  }
+}

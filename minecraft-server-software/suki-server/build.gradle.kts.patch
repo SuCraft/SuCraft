@@ -103,3 +103,11 @@
              "Build-Number" to (build ?: ""),
              "Build-Time" to buildTime.toString(),
              "Git-Branch" to gitBranch,
+@@ -532,6 +_,7 @@
+         vanillaClientDownloadFolder.asFile.mkdirs()
+         val target = vanillaClientDownloadFile.asFile
+         if (!target.exists()) {
++            logger.lifecycle("Target Minecraft client file does not exist: $target")
+             logger.lifecycle("Downloading Minecraft client from $url -> $target")
+             URL(url).openStream().use { input ->
+                 Files.copy(input, target.toPath(), StandardCopyOption.REPLACE_EXISTING)

@@ -1,10 +1,9 @@
 package org.sucraft.sushi.gamecontent.block;
 
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import org.sucraft.sushi.main.SushiPlugin;
 import java.util.function.BiConsumer;
 
 public final class PlatformDependent {
@@ -44,6 +43,10 @@ public final class PlatformDependent {
             throw new UnsupportedOperationException();
         }
 
+        public static void createSoulFire(net.minecraft.client.data.models.BlockModelGenerators generators, Block block) {
+            throw new UnsupportedOperationException();
+        }
+
         public static void addBarrel(net.minecraft.client.data.models.BlockModelGenerators generators, Block block) {
             throw new UnsupportedOperationException();
         }
@@ -57,6 +60,18 @@ public final class PlatformDependent {
         }
 
         public static void addWall(net.minecraft.client.data.models.BlockModelGenerators generators, Block wall, Identifier texture) {
+            throw new UnsupportedOperationException();
+        }
+
+    }
+
+    public static final class ItemModelGenerators {
+
+        private ItemModelGenerators() {
+            throw new UnsupportedOperationException();
+        }
+
+        public static void generateFlatItem(net.minecraft.client.data.models.ItemModelGenerators generators, Item item) {
             throw new UnsupportedOperationException();
         }
 

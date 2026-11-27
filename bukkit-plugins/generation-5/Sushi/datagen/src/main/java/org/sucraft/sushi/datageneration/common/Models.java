@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.TextureSlot;
@@ -15,7 +16,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
 import org.sucraft.sushi.datageneration.block.UnsafeBlockStateGeneratorSupplier;
-import org.sucraft.sushi.gamecontent.block.PlatformDependent;
 import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -187,12 +187,30 @@ public final class Models {
             // TODO
         }
 
+        public void addBlockLeafLitter(Block block, boolean tinted) {
+            this.addBlock(generators -> {
+                if (tinted) {
+                    generators.createLeafLitter(block);
+                } else {
+                    MultiVariant model1 = generators.plainVariant(TexturedModel.LEAF_LITTER_1.create(block, generators.modelOutput));
+                    MultiVariant model2 = generators.plainVariant(TexturedModel.LEAF_LITTER_2.create(block, generators.modelOutput));
+                    MultiVariant model3 = generators.plainVariant(TexturedModel.LEAF_LITTER_3.create(block, generators.modelOutput));
+                    MultiVariant model4 = generators.plainVariant(TexturedModel.LEAF_LITTER_4.create(block, generators.modelOutput));
+                    generators.createSegmentedBlock(block, model1, BlockModelGenerators.LEAF_LITTER_MODEL_1_SEGMENT_CONDITION, model2, BlockModelGenerators.LEAF_LITTER_MODEL_2_SEGMENT_CONDITION, model3, BlockModelGenerators.LEAF_LITTER_MODEL_3_SEGMENT_CONDITION, model4, BlockModelGenerators.LEAF_LITTER_MODEL_4_SEGMENT_CONDITION);
+                    generators.registerSimpleFlatItemModel(block);
+                }
+            });
+        }
+
         public void addItem(ItemModelGenerator generator) {
             this.add(generator);
         }
 
         @Override
-        public FabricModelProvider createProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        public FabricModelProvider createProvider(
+            FabricPackOutput output,
+            CompletableFuture<HolderLookup.Provider> registriesFuture
+        ) {
             return new FabricModelProvider(output) {
 
                 @Override

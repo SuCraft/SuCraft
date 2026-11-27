@@ -1,9 +1,13 @@
 package org.sucraft.sushi.gamecontent.item;
 
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.bukkit.inventory.ItemType;
+import org.sucraft.sushi.gamecontent.block.PlatformDependent;
 import org.sucraft.sushi.gamecontent.block.SuCraftBlockType;
 import org.sucraft.sushi.gamecontent.block.SuCraftBlocks;
+import spout.gamecontent.builtin.item.BreathingAmphibiousStalkedPlantItem;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.Objects;
@@ -14,6 +18,50 @@ public final class SuCraftItems {
     private SuCraftItems() {
         throw new UnsupportedOperationException();
     }
+
+    // Flora / Cattail
+
+    public static final SuCraftItemType CATTAIL = itemType("cattail")
+        .itemBuild(builder -> builder.factoryNMS(properties -> new BreathingAmphibiousStalkedPlantItem(SuCraftBlocks.CATTAIL_STALK.getNMS(), properties)))
+        .properties(Item.Properties::useBlockDescriptionPrefix)
+        .dataGenerateModel((factory, item) ->
+            factory.addItem(generators ->
+                PlatformDependent.ItemModelGenerators.generateFlatItem(generators, item)
+            )
+        ).itemStackMappingAdd((item, builder) -> {
+            builder.setFromNMS(item);
+            builder.setToNMS(Items.DYED_CANDLE.brown());
+        })
+        .compostable(ContextIntProviders.COMPOSTABLE_LOW);
+
+    // Flora / Oats
+
+    public static final SuCraftItemType SWAMP_OATS = itemType("swamp_oats")
+        .itemBuild(builder -> builder.factoryNMS(properties -> new BreathingAmphibiousStalkedPlantItem(SuCraftBlocks.SWAMP_OATS_STALK.getNMS(), properties)))
+        .properties(Item.Properties::useBlockDescriptionPrefix)
+        .dataGenerateModel((factory, item) ->
+            factory.addItem(generators ->
+                PlatformDependent.ItemModelGenerators.generateFlatItem(generators, item)
+            )
+        ).itemStackMappingAdd((item, builder) -> {
+            builder.setFromNMS(item);
+            builder.setToNMS(Items.BEETROOT_SEEDS);
+        })
+        .compostable(ContextIntProviders.COMPOSTABLE_LOW)
+        .cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS);
+
+    // Flora / Water lilies
+
+    public static final SuCraftItemType LOTUS_PISTILS = itemType("lotus_pistils")
+        .dataGenerateModel((factory, item) ->
+            factory.addItem(generators ->
+                PlatformDependent.ItemModelGenerators.generateFlatItem(generators, item)
+            )
+        ).itemStackMappingAdd((item, builder) -> {
+            builder.setFromNMS(item);
+            builder.setToNMS(Items.SPIDER_EYE);
+        })
+        .compostable(ContextIntProviders.COMPOSTABLE_LOW);
 
     private static SuCraftItemType itemType(String path) {
         return SuCraftItemType.create(path);

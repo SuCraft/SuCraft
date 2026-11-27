@@ -1,0 +1,7 @@
+{
+  "parent": "sucraft:block/template_cattail_stalk_two",
+  "textures": {
+    "stalk_one": "sucraft:block/cattail_stalk_bottom",
+    "stalk_two": "sucraft:block/cattail_stalk_bottom"
+  }
+}

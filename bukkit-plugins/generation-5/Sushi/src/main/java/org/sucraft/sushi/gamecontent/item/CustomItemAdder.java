@@ -17,12 +17,13 @@ public final class CustomItemAdder {
     public static void register(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(RegistryEvents.ITEM_TYPE.compose(), event -> {
             Arrays.stream(SuCraftItems.types()).forEach(item -> {
-                if (item.definedByCode) {
+                var builderData = item.builderData();
+                if (builderData.definedByCode) {
                     event.registry().register(item.registryKey(), builder ->
                         item.applyToItemBuilder((ItemTypeRegistryEntryBuilderNMS) builder)
                     );
-                    if (item.postConstruction != null) {
-                        item.postConstruction.accept(item, BuiltInRegistries.ITEM.getValueForCopying(ResourceKey.create(Registries.ITEM, item.identifier)).get());
+                    if (builderData.postConstruction != null) {
+                        builderData.postConstruction.accept(item, BuiltInRegistries.ITEM.getValueForCopying(ResourceKey.create(Registries.ITEM, item.identifier)).get());
                     }
                 }
             });

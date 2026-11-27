@@ -9,6 +9,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import java.util.Set;
@@ -54,6 +55,11 @@ public abstract class FabricBlockLootSubProvider extends BlockLootSubProvider {
     }
 
     @Override
+    public <T extends ConditionUserBuilder<T>> T applyExplosionCondition(final ItemLike type, final ConditionUserBuilder<T> builder) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
     public <T extends Comparable<T> & StringRepresentable> LootTable.Builder createSinglePropConditionTable(
         final Block drop, final Property<T> property, final T value
     ) {
@@ -67,6 +73,11 @@ public abstract class FabricBlockLootSubProvider extends BlockLootSubProvider {
 
     @Override
     public void otherWhenSilkTouch(Block block, Block other) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void dropOther(final Block block, final ItemLike drop) {
         throw new UnsupportedOperationException();
     }
 

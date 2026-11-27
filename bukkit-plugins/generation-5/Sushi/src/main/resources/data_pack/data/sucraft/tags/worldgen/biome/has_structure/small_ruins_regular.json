@@ -1,0 +1,22 @@
+{
+  "values": [
+    "minecraft:savanna",
+    "minecraft:stony_shore",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_savanna",
+    "minecraft:windswept_forest",
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:birch_forest",
+    "minecraft:forest",
+    "minecraft:swamp",
+    "minecraft:sunflower_plains",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:cherry_grove",
+    "minecraft:flower_forest",
+    "minecraft:dappled_forest",
+    "sucraft:bluebell_forest",
+    "sucraft:lavender_plains",
+    "sucraft:orange_forest"
+  ]
+}

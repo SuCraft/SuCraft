@@ -9,5 +9,6 @@ public interface SuCraftTreeGrowers {
     TreeGrower ORANGE_MAPLE = null;
     TreeGrower RED_MAPLE = null;
     TreeGrower SWAMP = null;
+    TreeGrower WISTERIA_OAK = null;
 
 }

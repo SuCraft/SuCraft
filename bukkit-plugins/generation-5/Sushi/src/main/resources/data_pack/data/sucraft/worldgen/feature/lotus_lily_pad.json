@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "weight": 1,
+        "data": {
+          "id": "sucraft:blue_lotus_lily_pad"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "sucraft:pink_lotus_lily_pad"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "sucraft:white_lotus_lily_pad"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "sucraft:yellow_lotus_lily_pad"
+        }
+      }
+    ]
+  }
+}

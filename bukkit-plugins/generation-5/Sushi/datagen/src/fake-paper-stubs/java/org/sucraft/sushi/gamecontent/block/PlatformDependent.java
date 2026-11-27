@@ -1,6 +1,8 @@
 package org.sucraft.sushi.gamecontent.block;
 
+import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelTemplate;
@@ -12,6 +14,7 @@ import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -52,6 +55,15 @@ public final class PlatformDependent {
 
         public static Object createColumnGenerator(final Block block, final Object normal, final Object mapping, final BiConsumer<Identifier, ?> modelOutput) {
             return MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of((Variant) normal))).with(net.minecraft.client.data.models.BlockModelGenerators.createRotatedPillar());
+        }
+
+        /**
+         * @see net.minecraft.client.data.models.BlockModelGenerators#createSoulFire()
+         */
+        public static void createSoulFire(net.minecraft.client.data.models.BlockModelGenerators generators, Block block) {
+            MultiVariant floorFireModels = generators.createFloorFireModels(block);
+            MultiVariant sideFireModels = generators.createSideFireModels(block);
+            generators.blockStateOutput.accept(MultiPartGenerator.multiPart(block).with(floorFireModels).with(sideFireModels).with(sideFireModels.with(net.minecraft.client.data.models.BlockModelGenerators.Y_ROT_90)).with(sideFireModels.with(net.minecraft.client.data.models.BlockModelGenerators.Y_ROT_180)).with(sideFireModels.with(net.minecraft.client.data.models.BlockModelGenerators.Y_ROT_270)));
         }
 
         /**
@@ -107,6 +119,18 @@ public final class PlatformDependent {
             generators.blockStateOutput.accept(net.minecraft.client.data.models.BlockModelGenerators.createWall(block, post, low, high));
             Identifier inventory = ModelTemplates.WALL_INVENTORY.create(block, mapping, generators.modelOutput);
             generators.registerSimpleItemModel(block, inventory);
+        }
+
+    }
+
+    public static final class ItemModelGenerators {
+
+        private ItemModelGenerators() {
+            throw new UnsupportedOperationException();
+        }
+
+        public static void generateFlatItem(net.minecraft.client.data.models.ItemModelGenerators generators, Item item) {
+            generators.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
 
     }

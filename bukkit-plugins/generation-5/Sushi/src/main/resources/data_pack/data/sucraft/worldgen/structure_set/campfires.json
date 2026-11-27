@@ -1,0 +1,20 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:campfire_off",
+      "weight": 1
+    },
+    {
+      "structure": "sucraft:campfire_on",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 2,
+    "spread_type": "linear",
+    "salt": 23211236,
+    "predicate": "sucraft:no_water"
+  }
+}

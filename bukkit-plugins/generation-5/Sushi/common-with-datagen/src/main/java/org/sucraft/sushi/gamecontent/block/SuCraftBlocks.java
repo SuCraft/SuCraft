@@ -15,7 +15,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockItemTags;
@@ -23,48 +25,71 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FrogspawnBlock;
-import net.minecraft.world.level.block.GlowLichenBlock;import net.minecraft.world.level.block.InfestedBlock;
-import net.minecraft.world.level.block.LeafLitterBlock;import net.minecraft.world.level.block.PipeBlock;import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.InfestedBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.TallSeagrassBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.minecraft.world.phys.AABB;
 import org.bukkit.block.BlockType;
 import org.jspecify.annotations.Nullable;
 import org.sucraft.sushi.datageneration.common.DataGenerationFlag;
+import org.sucraft.sushi.datageneration.common.Models;
 import org.sucraft.sushi.gamecontent.common.Family;
+import org.sucraft.sushi.gamecontent.common.SpoutBlockTags;
 import org.sucraft.sushi.gamecontent.common.SuCraftBlockItemTags;
+import org.sucraft.sushi.gamecontent.item.SuCraftItems;
 import org.sucraft.sushi.gamecontent.technical.SuCraftContextIntProviders;
 import org.sucraft.sushi.gamecontent.worldgen.tree.SuCraftTreeGrowers;
+import spout.gamecontent.builtin.block.BreathingAmphibiousStalkedPlantStalkBlock;
+import spout.gamecontent.builtin.block.BreathingAmphibiousStalkedPlantTopBlock;
+import spout.gamecontent.builtin.block.CattailStalkBlock;
+import spout.gamecontent.builtin.block.CattailTopBlock;
 import spout.gamecontent.builtin.block.ColoredFallingSlabBlock;
 import spout.gamecontent.builtin.block.ColoredFallingStairBlock;
 import spout.gamecontent.builtin.block.ConcretePowderSlabBlock;
 import spout.gamecontent.builtin.block.ConcretePowderStairBlock;
+import spout.gamecontent.builtin.block.LongHangingPlantBlock;
+import spout.gamecontent.builtin.block.LongPlantPart;
 import spout.gamecontent.builtin.block.SandSlabBlock;
 import spout.gamecontent.builtin.block.SandStairBlock;
+import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
@@ -74,6 +99,32 @@ public final class SuCraftBlocks {
     private SuCraftBlocks() {
         throw new UnsupportedOperationException();
     }
+
+    // Fire
+
+    @SuppressWarnings("DuplicateBranchesInSwitch")
+    public static final Family.DyeColor<SuCraftBlockType> DYED_FIRE =
+        new Family.DyeColor<>(dyeColor ->
+            blockTypeWithoutItem(dyeColor.getSerializedName() + "_fire")
+                .soulFire(switch (dyeColor) {
+                    case BLACK -> Blocks.SOUL_FIRE;
+                    case BLUE -> Blocks.SOUL_FIRE;
+                    case BROWN -> Blocks.FIRE;
+                    case CYAN -> Blocks.SOUL_FIRE;
+                    case GRAY -> Blocks.SOUL_FIRE;
+                    case GREEN -> Blocks.SOUL_FIRE;
+                    case LIGHT_BLUE -> Blocks.SOUL_FIRE;
+                    case LIGHT_GRAY -> Blocks.SOUL_FIRE;
+                    case LIME -> Blocks.SOUL_FIRE;
+                    case MAGENTA -> Blocks.SOUL_FIRE;
+                    case ORANGE -> Blocks.FIRE;
+                    case PINK -> Blocks.FIRE;
+                    case PURPLE -> Blocks.SOUL_FIRE;
+                    case RED -> Blocks.FIRE;
+                    case WHITE -> Blocks.SOUL_FIRE;
+                    case YELLOW -> Blocks.FIRE;
+                })
+        );
 
     // Flora / Astilbe
 
@@ -97,6 +148,61 @@ public final class SuCraftBlocks {
     public static final SuCraftBlockType BLUEBELL = blockType("bluebell")
         .flower(Blocks.BLUE_ORCHID, true);
 
+    // Flora / Cattail
+
+    public static final SuCraftBlockType CATTAIL_STALK = blockTypeWithoutItem("cattail_stalk")
+        .blockBuild(builder -> builder.factoryNMS(properties -> new CattailStalkBlock(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "cattail_top")), properties)))
+        .properties(() -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.PLANT)
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.GRASS)
+            .pushReaction(PushReaction.POPPED)
+            .offsetType(BlockBehaviour.OffsetType.XZ)
+        ).update(blockType -> {
+            if (!DataGenerationFlag.isDataGeneration) {
+                BlockStateProperties.WATERLOGGED.getPossibleValues().forEach(waterlogged ->
+                    blockType.blockStateMappingAdd((block, builder) -> {
+                        builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(BlockStateProperties.WATERLOGGED) == waterlogged).toList());
+                        builder.setToNMS(Blocks.STAINED_GLASS_PANE.green().defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, waterlogged));
+                    })
+                );
+            }
+        })
+        .flammableLikeFlower();
+
+    public static final SuCraftBlockType CATTAIL_TOP = blockTypeWithoutItem("cattail_top")
+        .blockBuild(builder -> builder.factoryNMS(properties -> new CattailTopBlock(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "cattail_stalk")), properties) {
+
+            @Override
+            public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
+                super.performBonemeal(level, random, pos, state, source);
+                popResource(level, pos, new ItemStack(SuCraftItems.CATTAIL));
+            }
+
+        }))
+        .properties(() -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.PLANT)
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.GRASS)
+            .pushReaction(PushReaction.POPPED)
+            .offsetType(BlockBehaviour.OffsetType.XZ)
+        ).update(blockType -> {
+            if (!DataGenerationFlag.isDataGeneration) {
+                CattailTopBlock.COUNT.getPossibleValues().forEach(count ->
+                    CattailTopBlock.FLUFFY.getPossibleValues().forEach(fluffy ->
+                        blockType.blockStateMappingAdd((block, builder) -> {
+                            builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(CattailTopBlock.COUNT) == count && state.getValue(CattailTopBlock.FLUFFY) == fluffy).toList());
+                            builder.setToNMS((fluffy ? Blocks.CANDLE : Blocks.DYED_CANDLE.brown()).defaultBlockState().setValue(CandleBlock.WATERLOGGED, false).setValue(CandleBlock.CANDLES, count).setValue(CandleBlock.LIT, false));
+                        })
+                    )
+                );
+            }
+        })
+        .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
+        .flammableLikeFlower();
+
     // Flora / Duckweed
 
     public static final SuCraftBlockType DUCKWEED = blockType("duckweed")
@@ -108,17 +214,20 @@ public final class SuCraftBlocks {
 
             @Override
             protected void tick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
+                if (!this.canSurvive(state, level, pos)) {
+                    level.destroyBlock(pos, true);
+                }
             }
 
         }))
         .propertiesFull(Blocks.FROGSPAWN)
-        .blockStateMappingBuild((block, builder) -> {
+        .blockStateMappingAdd((block, builder) -> {
             builder.setFromNMS(block.defaultBlockState());
-            builder.setToNMS(Blocks.GLOW_LICHEN.defaultBlockState().setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(Direction.DOWN), true));
+            // builder.setToNMS(Blocks.GLOW_LICHEN.defaultBlockState().setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(Direction.DOWN), true));
+            builder.setToNMS(Blocks.AIR.defaultBlockState());
         })
         .updateItem(itemType -> {
-            itemType.itemBuild(builder -> builder.factoryForBlockNMS(PlaceOnWaterBlockItem::new));
-            itemType.itemStackMappingBuild((item, builder) -> {
+            itemType.itemStackMappingAdd((item, builder) -> {
                 builder.setFromNMS(item);
                 builder.setToNMS(Items.GLOW_LICHEN);
             });
@@ -129,8 +238,25 @@ public final class SuCraftBlocks {
                 generators.registerSimpleFlatItemModel(block, "");
             });
         })
-        .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
+        .dataGenerateBlockLootTableForDropSelf()
+        .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS, BlockTags.REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES, BlockTags.REPLACEABLE_BY_MUSHROOMS)
         .compostable(ContextIntProviders.COMPOSTABLE_LOW);
+
+    // Flora / Hydrangea
+
+    public static final SuCraftBlockType BLUE_HYDRANGEA = blockType("blue_hydrangea")
+        .doubleFlower(Blocks.PEONY)
+        .dataGenerateModel((factory, block) ->
+            factory.addBlock(generators -> {
+                generators.createDoublePlant(block, BlockModelGenerators.PlantType.NOT_TINTED);
+            })
+        ).updateItem(itemType ->
+            itemType.dataGenerateModel((factory, item) ->
+                factory.addItem(generators ->
+                    PlatformDependent.ItemModelGenerators.generateFlatItem(generators, item)
+                )
+            )
+        );
 
     // Flora / Lavender
 
@@ -151,6 +277,147 @@ public final class SuCraftBlocks {
 
     public static final SuCraftBlockType WHITE_TALL_LAVENDER = blockType("white_tall_lavender")
         .doubleFlower(Blocks.PEONY);
+
+    // Flora / Swamp oats
+
+    public static final SuCraftBlockType SWAMP_OATS_STALK = blockTypeWithoutItem("swamp_oats_stalk")
+        .blockBuild(builder -> builder.factoryNMS(properties -> new BreathingAmphibiousStalkedPlantStalkBlock(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "swamp_oats_top")), new BlockStateFunction.Single<>(new AABB(0.0D, 0.0D, -2.0D, 21.0D, 16.0D, 19.0D)), properties) {
+
+            @Override
+            public int getMinHeight() {
+                return 3;
+            }
+
+            @Override
+            public int getMaxHeight() {
+                return 3;
+            }
+
+            @Override
+            public boolean canMiddleBeWater() {
+                return false;
+            }
+
+        }))
+        .properties(() -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.PLANT)
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.GRASS)
+            .pushReaction(PushReaction.POPPED)
+            .offsetType(BlockBehaviour.OffsetType.XZ)
+        ).update(blockType -> {
+            if (!DataGenerationFlag.isDataGeneration) {
+                BlockStateProperties.WATERLOGGED.getPossibleValues().forEach(waterlogged ->
+                    blockType.blockStateMappingAdd((block, builder) -> {
+                        builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(BlockStateProperties.WATERLOGGED) == waterlogged).toList());
+                        builder.setToNMS(waterlogged ? Blocks.TALL_SEAGRASS.defaultBlockState().setValue(TallSeagrassBlock.HALF, DoubleBlockHalf.LOWER) : Blocks.TALL_DRY_GRASS.defaultBlockState());
+                    })
+                );
+            }
+        })
+        .flammableLikeFlower();
+
+    public static final SuCraftBlockType SWAMP_OATS_TOP = blockTypeWithoutItem("swamp_oats_top")
+        .blockBuild(builder -> builder.factoryNMS(properties -> new BreathingAmphibiousStalkedPlantTopBlock(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "swamp_oats_stalk")), new BlockStateFunction.Single<>(new AABB(0.0D, 0.0D, -2.0D, 21.0D, 13.0D, 19.0D)), properties) {
+
+            @Override
+            public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos) {
+                return true;
+            }
+
+            @Override
+            public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
+                popResource(level, pos, new ItemStack(SuCraftItems.SWAMP_OATS));
+            }
+
+        }))
+        .properties(() -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.PLANT)
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.GRASS)
+            .pushReaction(PushReaction.POPPED)
+            .offsetType(BlockBehaviour.OffsetType.XZ)
+        ).update(blockType -> {
+            if (!DataGenerationFlag.isDataGeneration) {
+                blockType.blockStateMappingAdd((block, builder) -> {
+                    builder.setFromEveryStateOfNMS(block);
+                    builder.setToNMS(Blocks.TALL_DRY_GRASS.defaultBlockState());
+                });
+            }
+        })
+        .dataGenerateBlockLootTableForDrop(SuCraftItems.SWAMP_OATS::getNMS)
+        .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
+        .flammableLikeFlower();
+
+    // Flora / Roses
+
+    public static final SuCraftBlockType PINK_ROSE_BUSH = blockType("pink_rose_bush")
+        .doubleFlower(Blocks.PEONY);
+
+    public static final SuCraftBlockType WHITE_ROSE_BUSH = blockType("white_rose_bush")
+        .doubleFlower(Blocks.PEONY);
+
+    // Flora / Water lilies
+
+    public static final SuCraftBlockType BLUE_LOTUS_LILY_PAD = blockTypeWithoutItem("blue_lotus_lily_pad")
+        .lotusLilyPad();
+
+    public static final SuCraftBlockType PINK_LOTUS_LILY_PAD = blockTypeWithoutItem("pink_lotus_lily_pad")
+        .lotusLilyPad();
+
+    public static final SuCraftBlockType WHITE_LOTUS_LILY_PAD = blockTypeWithoutItem("white_lotus_lily_pad")
+        .lotusLilyPad();
+
+    public static final SuCraftBlockType YELLOW_LOTUS_LILY_PAD = blockTypeWithoutItem("yellow_lotus_lily_pad")
+        .lotusLilyPad();
+
+    // Flora / Wisteria
+
+    public static final SuCraftBlockType WISTERIA = blockType("wisteria")
+        .update(blockType -> blockType.blockBuild(builder -> builder.factoryNMS(properties -> new LongHangingPlantBlock(BlockStateFunction.wrap(() -> blockType.getNMS(), (Function<BlockState, AABB>) (state -> new AABB(2.0D, state.getValue(LongHangingPlantBlock.PART) == LongPlantPart.BOTTOM ? 4.0D : 0.0D, 2.0D, 14.0D, 16.0D, 14.0D))), true, properties))))
+        .properties(() -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.PLANT)
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.GRASS)
+            .pushReaction(PushReaction.POPPED)
+            .offsetType(BlockBehaviour.OffsetType.NONE)
+        )
+        .dataGenerateBlockLootTableForDropSelf()
+        .update(blockType -> {
+            if (!DataGenerationFlag.isDataGeneration) {
+                blockType.blockStateMappingAdd((block, builder) -> {
+                    builder.setFromEveryStateOfNMS(block);
+                    builder.setToNMS(Blocks.LILAC.defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
+                });
+            }
+        })
+        .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
+        .dataGenerateTag(BlockTags.BEE_ATTRACTIVE)
+        .dataGenerateTag(BlockItemTags.FLOWERS)
+        .dataGenerateItemTag(ItemTags.BEE_FOOD)
+        .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
+        .flammableLikeFlower();
+
+    public static final SuCraftBlockType WISTERIA_LITTER = blockType("wisteria_litter")
+        .leafLitter();
+
+    public static final SuCraftBlockType WISTERIA_OAK_SAPLING = blockType("wisteria_oak_sapling")
+        .sapling(null, () -> SuCraftTreeGrowers.WISTERIA_OAK, Blocks.OAK_SAPLING, true);
+
+    public static final SuCraftBlockType WISTERIA_OAK_LEAVES = blockType("wisteria_oak_leaves")
+        .tintedLeaves(
+            FoliageColor.FOLIAGE_DEFAULT,
+            Blocks.OAK_LEAVES,
+            Blocks.OAK_LEAVES,
+            null,
+            MapColor.PLANT,
+            null,
+            WISTERIA_OAK_SAPLING::getNMS,
+            null
+        ).dataGenerateModel((Consumer<Models.CollectedFactory>) null);
 
     // Mineral / Amethyst
 
@@ -328,10 +595,23 @@ public final class SuCraftBlocks {
             .stairs().stairsFallback(Blocks.CONCRETE_STAIRS.gray())
             .build();
 
+    // Organic - Paper
+
+    public static final BlockSet.WithFullBlockAndSlabAndStairs PAPER_BLOCK =
+        BlockSet.builder("paper_block").tag(BlockItemTags.DAMPENS_VIBRATIONS).tag(BlockTags.SHEARS_MAJOR_BREAKING_SPEED)
+            .fullBlock().vanilla(Blocks.WOOL.white()).fullBlockFinalizer(SuCraftBlockType::flammableLikeLeaves).fullBlockFinalizer(type -> type.cookingFuel(ContextIntProviders.COOKING_TIME_WOOL))
+            .fullBlockBlockBuild(builder -> builder.factoryNMS(RotatedPillarBlock::new))
+            .fullBlockConstructorForDataGeneration(RotatedPillarBlock::new)
+            .fullBlockModelProvider(block -> TexturedModel.COLUMN.get(block))
+            .fullBlockModelCustomGenerator(PlatformDependent.BlockModelGenerators::createColumnGenerator)
+            .slab().slabFinalizer(SuCraftBlockType::flammableLikeLeaves).slabFinalizer(type -> type.cookingFuel(ContextIntProviders.COOKING_TIME_WOOL_SLABS))
+            .stairs().stairsFinalizer(SuCraftBlockType::flammableLikeLeaves).stairsFinalizer(type -> type.cookingFuel(ContextIntProviders.COOKING_TIME_WOOL))
+            .build();
+
     // Soil / Clay
 
     public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate CLAY =
-        BlockSet.builder("clay").mineableWithShovel().nonVolatileShapeTag(BlockTags.SUPPORTS_AZALEA).nonVolatileShapeTag(BlockTags.SUPPORTS_SMALL_DRIPLEAF).nonVolatileShapeTag(BlockTags.SUPPORTS_MANGROVE_PROPAGULE)
+        BlockSet.builder("clay").mineableWithShovel().nonVolatileShapeTag(BlockTags.SUPPORTS_AZALEA).nonVolatileShapeTag(BlockTags.SUPPORTS_SMALL_DRIPLEAF).nonVolatileShapeTag(BlockTags.SUPPORTS_MANGROVE_PROPAGULE).nonVolatileShapeTag(SpoutBlockTags.SUPPORTS_AMPHIBIOUS_STALKED_PLANTS)
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.CLAY)
             .slab().slabFallback(Blocks.ANDESITE_SLAB)
             .slabFinalizer(type -> type.dataGenerateBlockLootTable(factory -> factory.add(provider -> provider.add(type.getNMS(),
@@ -2446,7 +2726,7 @@ public final class SuCraftBlocks {
     public static final StrippableFamily<BlockSet.WithFullBlockAndSlabAndStairsAndWallAndButtonAndPressurePlate> SWAMP_WOOD = swampLogsOrWood(true);
 
     public static final SuCraftBlockType SWAMP_SAPLING = blockType("swamp_sapling")
-        .sapling(null, () -> SuCraftTreeGrowers.SWAMP, Blocks.OAK_SAPLING, false);
+        .sapling(null, () -> SuCraftTreeGrowers.SWAMP, Blocks.OAK_SAPLING, true);
 
     public static final SuCraftBlockType SWAMP_LEAVES = tintedLeaves(
         "swamp_leaves",

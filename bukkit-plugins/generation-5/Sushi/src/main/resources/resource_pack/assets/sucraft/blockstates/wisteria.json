@@ -1,0 +1,84 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_single"
+      },
+      "when": {
+        "part": "single"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_single_backdrop"
+      },
+      "when": {
+        "part": "single"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_foliage"
+      },
+      "when": {
+        "part": "single"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_top"
+      },
+      "when": {
+        "part": "top"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_top_backdrop"
+      },
+      "when": {
+        "part": "top"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_foliage"
+      },
+      "when": {
+        "part": "top"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_middle"
+      },
+      "when": {
+        "part": "middle"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_middle_backdrop"
+      },
+      "when": {
+        "part": "middle"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_bottom"
+      },
+      "when": {
+        "part": "bottom"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/wisteria_bottom_backdrop"
+      },
+      "when": {
+        "part": "bottom"
+      }
+    }
+  ]
+}

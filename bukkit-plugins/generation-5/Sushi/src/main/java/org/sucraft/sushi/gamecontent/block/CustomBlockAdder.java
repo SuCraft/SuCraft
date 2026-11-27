@@ -17,12 +17,13 @@ public final class CustomBlockAdder {
     public static void register(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(RegistryEvents.BLOCK_TYPE.compose(), event -> {
             Arrays.stream(SuCraftBlocks.types()).forEach(block -> {
-                if (block.definedByCode) {
+                var builderData = block.builderData();
+                if (builderData.definedByCode) {
                     event.registry().register(block.registryKey(), builder ->
                         block.applyToBlockBuilder((BlockTypeRegistryEntryBuilderNMS) builder)
                     );
-                    if (block.postConstruction != null) {
-                        block.postConstruction.accept(block, BuiltInRegistries.BLOCK.getValueForCopying(ResourceKey.create(Registries.BLOCK, block.identifier)).get());
+                    if (builderData.postConstruction != null) {
+                        builderData.postConstruction.accept(block, BuiltInRegistries.BLOCK.getValueForCopying(ResourceKey.create(Registries.BLOCK, block.identifier)).get());
                     }
                 }
             });

@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:stonehenge",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "separation": 42,
+    "spacing": 102,
+    "salt": 234869,
+    "predicate": "sucraft:no_water"
+  }
+}

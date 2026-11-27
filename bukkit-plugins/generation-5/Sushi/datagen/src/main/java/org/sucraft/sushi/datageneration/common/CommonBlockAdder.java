@@ -15,7 +15,7 @@ public final class CommonBlockAdder {
 
     public static void add(CollectedFactories factories) {
         for (var type : SuCraftBlocks.types()) {
-            if (type.definedByCode) {
+            if (type.builderData().definedByCode) {
                 type.applyDataGeneration(factories);
             }
         }

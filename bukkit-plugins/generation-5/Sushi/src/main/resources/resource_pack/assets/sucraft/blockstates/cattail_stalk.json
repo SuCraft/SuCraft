@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "waterlogged=false,bottom=false,count=1": {
+      "model": "sucraft:block/cattail_stalk_middle_one"
+    },
+    "waterlogged=false,bottom=false,count=2": {
+      "model": "sucraft:block/cattail_stalk_middle_two"
+    },
+    "waterlogged=false,bottom=false,count=3": {
+      "model": "sucraft:block/cattail_stalk_middle_three"
+    },
+    "waterlogged=false,bottom=true,count=1": {
+      "model": "sucraft:block/cattail_stalk_bottom_one"
+    },
+    "waterlogged=false,bottom=true,count=2": {
+      "model": "sucraft:block/cattail_stalk_bottom_two"
+    },
+    "waterlogged=false,bottom=true,count=3": {
+      "model": "sucraft:block/cattail_stalk_bottom_three"
+    },
+    "waterlogged=true,count=1": {
+      "model": "sucraft:block/cattail_stalk_bottom_one"
+    },
+    "waterlogged=true,count=2": {
+      "model": "sucraft:block/cattail_stalk_bottom_two"
+    },
+    "waterlogged=true,count=3": {
+      "model": "sucraft:block/cattail_stalk_bottom_three"
+    }
+  }
+}

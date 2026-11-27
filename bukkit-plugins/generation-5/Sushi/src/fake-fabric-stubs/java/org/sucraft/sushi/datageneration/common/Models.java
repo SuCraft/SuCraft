@@ -62,6 +62,8 @@ public interface Models {
 
         void addBlockPressurePlate(Block pressurePlate);
 
+        void addBlockLeafLitter(Block block, boolean tinted);
+
         void addItem(ItemModelGenerator generator);
 
     }

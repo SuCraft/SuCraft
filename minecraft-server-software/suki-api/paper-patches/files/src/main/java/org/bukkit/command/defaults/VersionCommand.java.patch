@@ -1,0 +1,55 @@
+--- a/src/main/java/org/bukkit/command/defaults/VersionCommand.java
++++ b/src/main/java/org/bukkit/command/defaults/VersionCommand.java
+@@ -73,7 +_,7 @@
+ 
+             String pluginName = name.toString();
+             Plugin exactPlugin = Bukkit.getPluginManager().getPlugin(pluginName);
+-            if (exactPlugin != null) {
++            if (exactPlugin != null && org.sucraft.suki.bukkit.plugin.hide.HidePlugins.canBeSeenBy(exactPlugin, sender)) { // Suki - Hide plugins
+                 describeToSender(exactPlugin, sender);
+                 return true;
+             }
+@@ -81,6 +_,7 @@
+             boolean found = false;
+             pluginName = pluginName.toLowerCase(Locale.ROOT);
+             for (Plugin plugin : Bukkit.getPluginManager().getPlugins()) {
++                if (org.sucraft.suki.bukkit.plugin.hide.HidePlugins.canBeSeenBy(plugin, sender)) // Suki - Hide plugins
+                 if (plugin.getName().toLowerCase(Locale.ROOT).contains(pluginName)) {
+                     describeToSender(plugin, sender);
+                     found = true;
+@@ -101,18 +_,20 @@
+         sender.sendMessage(
+             Component.text()
+                 .append(Component.text(desc.getName(), NamedTextColor.GREEN))
+-                .append(Component.text(" version "))
+-                .append(Component.text(desc.getVersion(), NamedTextColor.GREEN)
+-                    .hoverEvent(Component.text("Click to copy to clipboard", NamedTextColor.WHITE))
+-                    .clickEvent(ClickEvent.copyToClipboard(desc.getVersion()))
+-                )
++                // Suki start - Hide plugin information
++                // .append(Component.text(" version "))
++                // .append(Component.text(desc.getVersion(), NamedTextColor.GREEN)
++                //     .hoverEvent(Component.text("Click to copy to clipboard", NamedTextColor.WHITE))
++                //     .clickEvent(ClickEvent.copyToClipboard(desc.getVersion()))
++                // )
++                // Suki end - Hide plugin information
+         );
+         // Paper end - version command 2.0
+-        if (desc.getDescription() != null) {
++        if (false && desc.getDescription() != null) { // Suki - Hide plugin information
+             sender.sendMessage(desc.getDescription());
+         }
+ 
+-        if (desc.getWebsite() != null) {
++        if (false && desc.getWebsite() != null) { // Suki - Hide plugin information
+             sender.sendMessage("Website: " + ChatColor.GREEN + desc.getWebsite());
+         }
+ 
+@@ -162,6 +_,7 @@
+             List<String> completions = new ArrayList<String>();
+             String toComplete = args[0].toLowerCase(Locale.ROOT);
+             for (Plugin plugin : Bukkit.getPluginManager().getPlugins()) {
++                if (org.sucraft.suki.bukkit.plugin.hide.HidePlugins.canBeSeenBy(plugin, sender)) // Suki - Hide plugins
+                 if (StringUtil.startsWithIgnoreCase(plugin.getName(), toComplete)) {
+                     completions.add(plugin.getName());
+                 }

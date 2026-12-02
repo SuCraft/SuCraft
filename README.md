@@ -6,20 +6,26 @@ All features are listed [here](docs/Features.md).
 
 ## Structure
 
-The file structure consists of multiple modules in their own directory, with different purposes:
+There are several directories, with their own purpose:
 
+- `scaffolding`\
+  Scripts to set up, update and start the full server infrastructure from scratch,
+  which includes all configuration files (such as for plugins).
 - `bukkit-plugins`\
   The code for the Bukkit plugins used on the server.
 - `minecraft-server-software`\
   The customized Minecraft server software.
-- `scaffolding`\
-  Scripts to set up, update and start the full server infrastructure from scratch,
-  which includes all configuration files (such as for plugins).
+- `docs`\
+  Documentation about the project.
 - `development`\
   Files that are not used on the server, but that were used in development,
   such as draft textures or scripts used to generate files for the server.
 
 ## Setting up
+
+You can use Windows, Linux (including WSL) or macOS.\
+WSL is recommended over Windows, because Windows has issues with long paths.
+If you use WSL, follow the instructions for Linux below.
 
 1. Install Java JDK 25\
    (*must be JDK*, and versions other than 25 may not work)
@@ -55,9 +61,13 @@ The file structure consists of multiple modules in their own directory, with dif
 1. Install Maven
    * Windows: in Windows Terminal or PowerShell run:
      ```powershell
-     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser irm get.scoop.sh | iex
+     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
      ```
-     and then
+     then enter Y and press enter, and then run
+     ```powershell
+     irm get.scoop.sh | iex
+     ```
+     and then run
      ```powershell
      scoop install main/maven
      ```
@@ -81,12 +91,36 @@ The file structure consists of multiple modules in their own directory, with dif
    * In IntelliJ, click **File** > **New** > **Project from Version Control...**
    * In the **URL**, enter `https://github.com/SuCraft/Sucraft.git`
    * In the **Directory**, choose a folder to clone the code to\
-     (for example: `C:/Users/Martijn/Documents/SuCraft`)
+     (for example: `C:/Users/Martijn/Documents/SuCraft`)\
+     For Windows users only:
+     * Windows runs into issues with long paths.\
+       So, you must enable long paths, or prevent long paths.
+       * To enable long paths:\
+         Open PowerShell with administrator priviliges, and run:
+         ```powershell
+         New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+         ```
+         You may need to restart Windows for the change to have effect.
+       * Alternatively, to prevent long paths:
+         * Clone the repository into a very short path (like `C:/su`)
+         * Create a symlink from `<repo root>/minecraft-server-software/./gradle/caches/repo`\
+           to a very short path, like `C:/su-r`\
+           You can create a symlink from `a` to `b` by starting a terminal with admin permissions and executing
+           `mklink /D a b` where `a` and `b` should use backslashes (`\`) instead of forward slashes (`/`)).\
+           For example, if you cloned the repository to `C:/su`, you need to run:
+           ```
+           mklink /D C:\su\minecraft-server-software\.gradle\caches\repo C:\su-r
+           ```
+         * Create a symlink from `<repo root>/minecraft-server-software/./gradle/caches/upstreams`\
+           to a very short path, like `C:/su-u`\
+           For example, if you cloned the repository to `C:/su`, you need to run:
+           ```
+           mklink /D C:\su\minecraft-server-software\.gradle\caches\upstreams C:\su-u
+           ```
    * Click **Clone**
    * When a popup appears, click **Trust Project**
 1. Wait for the project to be imported.\
-   Importing is indicated by a loading bar in the bottom-right of the screen
-   that says *Importing ...*\
+   Importing is indicated by a loading bar in the bottom-right of the screen.\
    If you get an error about a missing `JAVA_HOME` variable,
    you can usually safely ignore it.
 1. The project should now be imported.\
@@ -96,7 +130,9 @@ The file structure consists of multiple modules in their own directory, with dif
    * Go to **File** (or **IntelliJ IDEA** on macOS) > **Settings** > **Build, Execution, Deployment** > **Build Tools**
    * In **Build Tools**, navigate to **Maven** > **Runner** and make sure that **JRE** is set to a Java 25 installation
    * In **Build Tools**, navigate to **Gradle** and make sure that **Gradle JVM** is set to a Java 25 installation
-   * Go to **File** > **Project Structure...** > **SDKs** and confirm that there is at least a Java 25 installation
+   * Go to **File** > **Project Structure...**
+   * In **Project**, set the language level to exactly **25**
+   * In **SDKs**, confirm that there is at least a Java 25 installation
      (there may also be other Java installations, which is okay)
 1. Open the Gradle window by clicking the Gradle icon on the right side.\
    It is the icon of the small elephant.
@@ -126,7 +162,9 @@ The file structure consists of multiple modules in their own directory, with dif
 
 ## How to modify
 
-`scaffolding` creates the entire server structure inside the `run` folder.
+Coming soon.
+
+[//]: # (`scaffolding` creates the entire server structure inside the `run` folder.)
 
 [//]: # (After making changes &#40;to a plugin or something else&#41;, you can re-run `:scaffolding:update`)
 

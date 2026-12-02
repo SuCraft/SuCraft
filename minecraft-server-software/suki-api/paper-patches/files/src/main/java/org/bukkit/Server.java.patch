@@ -1,0 +1,15 @@
+--- a/src/main/java/org/bukkit/Server.java
++++ b/src/main/java/org/bukkit/Server.java
+@@ -137,6 +_,12 @@
+     String getMinecraftVersion();
+     // Paper end
+ 
++    // Suki start - Hide plugins
++    boolean getHidePlugins();
++
++    boolean getHideLegacyPluginAsterisk();
++    // Suki end - Hide plugins
++
+     /**
+      * Gets a view of all currently logged in players. This {@linkplain
+      * Collections#unmodifiableCollection(Collection) view} is a reused

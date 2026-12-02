@@ -1,9 +1,10 @@
-
+import java.io.InputStream
 import java.net.URI
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.nio.file.attribute.PosixFilePermission
 import java.security.MessageDigest
+import java.util.Scanner
 import kotlin.io.path.createParentDirectories
 import kotlin.io.path.exists
 import kotlin.io.path.fileSize
@@ -12,6 +13,21 @@ import kotlin.io.path.inputStream
 import kotlin.io.path.pathString
 import kotlin.io.path.relativeTo
 import kotlin.io.path.writeBytes
+
+fun InputStream.redirectTo(consumer: (String) -> Unit) {
+    Thread {
+        Scanner(this@redirectTo).apply {
+            while (hasNextLine()) consumer(nextLine())
+        }
+    }.start()
+}
+
+fun Process.redirectOutputToGradleOutput() = apply {
+    inputStream.redirectTo(logger::lifecycle)
+    errorStream.redirectTo(logger::warn)
+}
+
+val isWindows = System.getProperty("os.name").lowercase().contains("win")
 
 fun sha256(data: ByteArray): String {
     val digest = MessageDigest.getInstance("SHA-256")
@@ -125,10 +141,10 @@ class FileToUpdateByGradleTask(
 
     override fun createSourceFile() {
         logger.lifecycle("Performing Gradle task: $gradleTask")
-        ProcessBuilder("./gradlew", gradleTask)
+        (if (isWindows) ProcessBuilder("cmd.exe", "/c", "gradlew.bat", gradleTask) else ProcessBuilder("./gradlew", gradleTask))
             .directory(project.layout.projectDirectory.asFile.parentFile)
-            .inheritIO()
             .start()
+            .redirectOutputToGradleOutput()
             .waitFor()
             .let { if (it != 0) throw IllegalStateException("Gradle task \"$gradleTask\" was not successful") }
     }
@@ -144,10 +160,10 @@ class FileToUpdateByMavenPackage(
 
     override fun createSourceFile() {
         logger.lifecycle("Performing Maven package: $mavenDirectory")
-        ProcessBuilder("mvn", "package")
+        (if (isWindows) ProcessBuilder("cmd.exe", "/c", "mvn.cmd", "package") else ProcessBuilder("mvn", "package"))
             .directory(project.layout.projectDirectory.asFile.parentFile.resolve(mavenDirectory))
-            .inheritIO()
             .start()
+            .redirectOutputToGradleOutput()
             .waitFor()
             .let { if (it != 0) throw IllegalStateException("Maven package task \"$mavenDirectory\" was not successful") }
     }
@@ -323,11 +339,13 @@ tasks.register("update") {
                 targetFile.update()
                 if (targetFile.targetFile().pathString.endsWith(".sh") || targetFile.targetFile().fileName.equals("server.jar")) {
                     // Make executable
-                    logger.lifecycle("Making executable: ${targetFile.targetFile().pathString}")
-                    val permissions = Files.getPosixFilePermissions(targetFile.targetFile()).toMutableSet()
-                    permissions.add(PosixFilePermission.OWNER_EXECUTE)
-                    permissions.add(PosixFilePermission.OTHERS_EXECUTE)
-                    Files.setPosixFilePermissions(targetFile.targetFile(), permissions)
+                    if (!isWindows) {
+                        logger.lifecycle("Making executable: ${targetFile.targetFile().pathString}")
+                        val permissions = Files.getPosixFilePermissions(targetFile.targetFile()).toMutableSet()
+                        permissions.add(PosixFilePermission.OWNER_EXECUTE)
+                        permissions.add(PosixFilePermission.OTHERS_EXECUTE)
+                        Files.setPosixFilePermissions(targetFile.targetFile(), permissions)
+                    }
                 }
             } else {
                 logger.lifecycle("Skipping (already up-to-date): ${targetFile.targetFile().pathString}")
@@ -348,6 +366,11 @@ tasks.register<Exec>("updateAndRun") {
     group = "scaffolding"
     dependsOn("update")
     workingDir = project.layout.projectDirectory.dir("../run/minecraft-server").asFile
-    commandLine("./start_without_screen.sh")
+    if (isWindows) {
+        commandLine("cmd.exe", "/c", "start_without_screen.sh")
+    } else {
+        commandLine("./start_without_screen.sh")
+
+    }
     standardInput = System.`in`
 }

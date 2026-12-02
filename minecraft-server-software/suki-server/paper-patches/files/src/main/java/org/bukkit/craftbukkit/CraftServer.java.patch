@@ -1,5 +1,13 @@
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
+@@ -154,7 +_,6 @@
+ import org.bukkit.craftbukkit.ban.CraftProfileBanList;
+ import org.bukkit.craftbukkit.block.data.CraftBlockData;
+ import org.bukkit.craftbukkit.boss.CraftBossBar;
+-import org.bukkit.craftbukkit.boss.CraftKeyedBossbar;
+ import org.bukkit.craftbukkit.command.CraftCommandMap;
+ import org.bukkit.craftbukkit.command.VanillaCommandWrapper;
+ import org.bukkit.craftbukkit.entity.CraftEntityFactory;
 @@ -1209,7 +_,7 @@
              .orElse(null);
          RegistryAccess contextRegistryAccess = registryAccess;
@@ -9,3 +17,22 @@
  
              String flatGenSettings = creator.generatorSettings();
              if (flatGenSettings.isEmpty()) {
+@@ -2765,6 +_,18 @@
+             }
+         }
+     };
++
++    // Suki start - Hide plugins
++    @Override
++    public boolean getHidePlugins() {
++        return org.sucraft.suki.bukkit.plugin.hide.HidePluginsSettings.enabled;
++    }
++
++    @Override
++    public boolean getHideLegacyPluginAsterisk() {
++        return org.sucraft.suki.bukkit.plugin.hide.HidePluginsSettings.hideLegacyAsterisk;
++    }
++    // Suki end - Hide plugins
+ 
+     public org.bukkit.Server.Spigot spigot() {
+         return this.spigot;

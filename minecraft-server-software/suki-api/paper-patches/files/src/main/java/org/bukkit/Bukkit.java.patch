@@ -1,0 +1,11 @@
+--- a/src/main/java/org/bukkit/Bukkit.java
++++ b/src/main/java/org/bukkit/Bukkit.java
+@@ -123,7 +_,7 @@
+     @NotNull
+     public static String getVersionMessage() {
+         final io.papermc.paper.ServerBuildInfo version = io.papermc.paper.ServerBuildInfo.buildInfo();
+-        return "This server is running " + getName() + " version " + version.asString(io.papermc.paper.ServerBuildInfo.StringRepresentation.VERSION_FULL) + " (Implementing API version " + getBukkitVersion() + ")";
++        return "This server is running SuCraft version " + version.asString(io.papermc.paper.ServerBuildInfo.StringRepresentation.VERSION_FULL) + " (Implementing API version " + getBukkitVersion() + ")"; // Suki - Branding changes - Rename server brand - Send "SuCraft" instead of "Suki" because it's more presentable to players
+         // Paper end
+     }
+ 

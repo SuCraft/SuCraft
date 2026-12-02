@@ -48,45 +48,15 @@ groups:
   default:
     permissions:
       minecraft.command.seed: false
-      bukkit.seeplugin.asyncworldedit: true
-      bukkit.seeplugin.coloredbooks: true
-      bukkit.seeplugin.coloredsigns: true
-      bukkit.seeplugin.coreprotect: true
-      bukkit.seeplugin.editarmorstands: true
-      bukkit.seeplugin.fastasyncworldedit: true
-      bukkit.seeplugin.geyserspigot: true
-      bukkit.seeplugin.inventoryrollback: true
-      bukkit.seeplugin.inventoryrollbackplus: true
-      bukkit.seeplugin.lwc: true
-      bukkit.seeplugin.lwcx: true
-      bukkit.seeplugin.martijnsachievements: true
-      bukkit.seeplugin.martijnseconomy: true
-      bukkit.seeplugin.martijnshomes: true
-      bukkit.seeplugin.martijnsprotectnonblockthings: true
-      bukkit.seeplugin.martijnsrewardtokens: true
-      bukkit.seeplugin.martijnsshops: true
-      bukkit.seeplugin.martijnsteleport: true
-      bukkit.seeplugin.martijnstimeandweather: true
-      bukkit.seeplugin.martijnstrust: true
-      bukkit.seeplugin.martijnsvotes: true
-      bukkit.seeplugin.martijnswarps: true
-      bukkit.seeplugin.multiversecore: true
-      bukkit.seeplugin.multiversenetherportals: true
-      bukkit.seeplugin.nocheat: true
-      bukkit.seeplugin.nocheatplus: true
-      bukkit.seeplugin.skinsrestorer: true
-      bukkit.seeplugin.viabackwards: true
-      bukkit.seeplugin.viaversion: true
-      bukkit.seeplugin.votifier: true
-      bukkit.seeplugin.worldedit: true
-      bukkit.seeplugin.worldguard: true
       suki.seeplugin.asyncworldedit: true
       suki.seeplugin.coloredbooks: true
       suki.seeplugin.coloredsigns: true
+      suki.seeplugin.colortext: true
       suki.seeplugin.coreprotect: true
       suki.seeplugin.editarmorstands: true
       suki.seeplugin.fastasyncworldedit: true
       suki.seeplugin.geyserspigot: true
+      suki.seeplugin.imageframe: true
       suki.seeplugin.inventoryrollback: true
       suki.seeplugin.inventoryrollbackplus: true
       suki.seeplugin.lwc: true
@@ -104,8 +74,10 @@ groups:
       suki.seeplugin.martijnswarps: true
       suki.seeplugin.multiversecore: true
       suki.seeplugin.multiversenetherportals: true
+      suki.seeplugin.nuvotifier: true
       suki.seeplugin.nocheat: true
       suki.seeplugin.nocheatplus: true
+      suki.seeplugin.seeu: true
       suki.seeplugin.skinsrestorer: true
       suki.seeplugin.viabackwards: true
       suki.seeplugin.viaversion: true
@@ -379,7 +351,6 @@ groups:
     permissions:
       bukkit.seerealgamemodes: true
       suki.seerealgamemodes: true
-      bukkit.seeplugin.*: true
       suki.seeplugin.*: true
       minecraft.command.trigger: true
       editarmorstands.*: true

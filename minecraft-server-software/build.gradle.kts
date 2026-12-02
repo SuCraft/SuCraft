@@ -7,10 +7,12 @@ plugins {
     id("io.papermc.paperweight.patcher") version "2.0.0-beta.24"
 }
 
+val cachedSpoutRepoPath = "./gradlew/caches/repo"
+
 paperweight {
     upstreams.register("spout") {
 
-        repo = project.file(".gradle/caches/repo/${providers.gradleProperty("spoutRepoSubdirectory").get()}/.git").path
+        repo = project.file("$cachedSpoutRepoPath/${providers.gradleProperty("spoutRepoSubdirectory").get()}/.git").path
         ref = "HEAD"
 
         patchFile {
@@ -105,7 +107,7 @@ subprojects {
 tasks.register("clean") {
     group = "build"
     doFirst {
-        delete(project.file(".gradle/caches/repo"))
+        delete(project.file(cachedSpoutRepoPath))
     }
 }
 
@@ -121,8 +123,8 @@ tasks.register("viewSpoutPaperFolder") {
             "spout/paper/spout-server/src/api",
             "spout/paper/spout-server/src/api-impl"
         )
-        val repoDir = project.file(".gradle/caches/repo")
-        val repoDirSub = project.file(".gradle/caches/repo/$sub")
+        val repoDir = project.file(cachedSpoutRepoPath)
+        val repoDirSub = project.file("$cachedSpoutRepoPath/$sub")
         val repo = providers.gradleProperty("spoutRepo").get()
         val ref = providers.gradleProperty("spoutRef").get()
 

@@ -19,13 +19,6 @@ else
             echo "Please install screen"
             ;;
 
-        MINGW*|MSYS*|CYGWIN*)
-            # Windows from Git Bash: open two separate windows.
-            cd "$SCRIPT_DIR" || exit 1
-            cmd.exe /c start "" bash -lc "minecraft-proxy/start_without_screen.sh"
-            cmd.exe /c start "" bash -lc "minecraft-server/start_without_screen.sh"
-            ;;
-
         *)
             echo "Unsupported operating system: $(uname -s)" >&2
             exit 1

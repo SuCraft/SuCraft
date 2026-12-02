@@ -1,0 +1,53 @@
+--- a/src/main/java/io/papermc/paper/command/PaperPluginsCommand.java
++++ b/src/main/java/io/papermc/paper/command/PaperPluginsCommand.java
+@@ -39,19 +_,13 @@
+ 
+     private static final TextColor INFO_COLOR = TextColor.color(52, 159, 218);
+ 
+-    private static final Component SERVER_PLUGIN_INFO = Component.text("ℹ What is a server plugin?", INFO_COLOR)
+-        .append(asPlainComponents("""
+-                                      Server plugins can add new behavior to your server!
+-                                      You can find new plugins on Paper's plugin repository, Hangar.
+-                                      
+-                                      https://hangar.papermc.io/
+-                                      """));
++    private static final Component SERVER_PLUGIN_INFO = Component.text("ℹ Server plugins add new behavior to the server", INFO_COLOR); // Suki - Change plugins info popup text
+ 
+     private static final Component LEGACY_PLUGIN_INFO = Component.text("ℹ What is a legacy plugin?", INFO_COLOR)
+         .append(asPlainComponents("""
+                                       A legacy plugin is a plugin that was made on
+                                       very old unsupported versions of the game.
+-                                      
++
+                                       It is encouraged that you replace this plugin,
+                                       as they might not work in the future and may cause
+                                       performance issues.
+@@ -62,7 +_,7 @@
+     private static final Component PLUGIN_TICK = Component.text("- ", NamedTextColor.DARK_GRAY);
+     private static final Component PLUGIN_TICK_EMPTY = Component.text(" ");
+ 
+-    private static final Component INFO_ICON_SERVER_PLUGIN = INFO_ICON_START.hoverEvent(SERVER_PLUGIN_INFO).clickEvent(ClickEvent.openUrl("https://docs.papermc.io/paper/adding-plugins"));
++    private static final Component INFO_ICON_SERVER_PLUGIN = INFO_ICON_START.hoverEvent(SERVER_PLUGIN_INFO);//.clickEvent(ClickEvent.openUrl("https://docs.papermc.io/paper/adding-plugins")); // Suki - Disable adding plugins link
+ 
+     private static final Type JAVA_PLUGIN_PROVIDER_TYPE = new TypeToken<PluginProvider<JavaPlugin>>() {}.getType();
+ 
+@@ -106,7 +_,7 @@
+ 
+     private static Component formatProvider(final PluginProvider<?> provider) {
+         final TextComponent.Builder builder = Component.text();
+-        if (provider instanceof final SpigotPluginProvider spigotPluginProvider && CraftMagicNumbers.isLegacy(spigotPluginProvider.getMeta())) {
++        if (false && provider instanceof final SpigotPluginProvider spigotPluginProvider && CraftMagicNumbers.isLegacy(spigotPluginProvider.getMeta())) { // Suki - Hide legacy plugin popup
+             builder.append(LEGACY_PLUGIN_STAR);
+         }
+ 
+@@ -179,8 +_,10 @@
+             final PluginMeta configuration = provider.getMeta();
+ 
+             if (provider instanceof SpigotPluginProvider) {
++                if (org.sucraft.suki.bukkit.plugin.hide.HidePlugins.canBeSeenBy(provider.getMeta(), sender)) // Suki - Hide plugins
+                 spigotPlugins.put(configuration.getDisplayName(), provider);
+             } else if (provider instanceof PaperPluginParent.PaperServerPluginProvider) {
++                if (org.sucraft.suki.bukkit.plugin.hide.HidePlugins.canBeSeenBy(provider.getMeta(), sender)) // Suki - Hide plugins
+                 paperPlugins.put(configuration.getDisplayName(), provider);
+             }
+         }

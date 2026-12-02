@@ -1,0 +1,23 @@
+--- a/src/main/java/org/bukkit/command/defaults/PluginsCommand.java
++++ b/src/main/java/org/bukkit/command/defaults/PluginsCommand.java
+@@ -23,7 +_,7 @@
+     public boolean execute(@NotNull CommandSender sender, @NotNull String currentAlias, @NotNull String[] args) {
+         if (!testPermission(sender)) return true;
+ 
+-        sender.sendMessage("Plugins " + getPluginList());
++        sender.sendMessage("Plugins " + getPluginList(sender)); // Suki - Hide plugins
+         return true;
+     }
+ 
+@@ -34,9 +_,10 @@
+     }
+ 
+     @NotNull
+-    private String getPluginList() {
++    private String getPluginList(@NotNull CommandSender sender) { // Suki - Hide plugins
+         StringBuilder pluginList = new StringBuilder();
+         Plugin[] plugins = Bukkit.getPluginManager().getPlugins();
++        plugins = Arrays.stream(plugins).filter(plugin -> org.sucraft.suki.bukkit.plugin.hide.HidePlugins.canBeSeenBy(plugin, sender)).toArray(Plugin[]::new); // Suki - Hide plugins
+ 
+         for (Plugin plugin : plugins) {
+             if (pluginList.length() > 0) {

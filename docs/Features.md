@@ -37,7 +37,6 @@ End portal-based duplicators do not work.
 ### Bundle
 
 Bundles can be un-dyed in a crafting table with ice or a water bucket.
-pers, by adding a bow or surrounding them with the bow recipe.
 
 ### Campfires
 
@@ -388,6 +387,16 @@ Entities can not break item frames or paintings.
 
 Mobs are spawned per player,
 so mob spawning speed is not affected by how many other players are in the same world.
+
+### Plugins
+
+Utility and management plugins are hidden from the plugin list.
+Only plugin information that is relevant to players is shown.
+
+### Server information
+
+The server identifies itself as "SuCraft",
+which is also the name used to identify the server software.
 
 ### Skins
 
@@ -980,7 +989,7 @@ They can also be grown from [wisteria saplings](#wisteria-sapling).)
 The wood barn ruin is an abandoned barn.
 It contains a barrel and chest with some loot.
 
-## Server features
+## New mechanics
 
 ### Anti-grief
 
@@ -991,4 +1000,6 @@ CoreProtect logs all changes, and can be used to roll back.
 Images can be placed into item frames with the [ImageFrame](https://modrinth.com/plugin/imageframe) plugin.
 This feature is subject to change if incompatibilities or issues arise.
 
+### Inventory rollback
 
+Inventories are logged in detail, and can be rolled back.

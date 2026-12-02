@@ -1,7 +1,11 @@
-#!/bin/sh
+@echo off
+# 2>nul & goto run
 
-# Disable Ctrl+C interrupt (to prevent accidents)
+#!/bin/sh
+# Disable Ctrl+C interrupt on Unix (to prevent accidents)
 stty intr ''
+
+:run
 # Run the server
 java \
   --add-opens=java.base/java.util=ALL-UNNAMED \
@@ -78,5 +82,13 @@ java \
   -Dcom.sun.security.enableCRLDP=true \
   -jar server.jar \
   nogui
-# Allow the user to read the logs in the terminal before terminating
+
+# 2>nul & goto pause
+
+# Unix: allow the user to read the logs in the terminal before terminating
 read -p "Press enter to continue..."
+exit
+
+:pause
+REM Windows: allow the user to read the logs in the terminal before terminating
+set "READCMD=set /p DUMMY="Press enter to continue...""

@@ -14,6 +14,8 @@ import java.util.TreeMap
 import java.util.zip.ZipFile
 import kotlin.collections.filter
 
+val isWindows = System.getProperty("os.name").lowercase().contains("win")
+
 fun JsonArray.insert(index: Int, element: JsonElement) {
     if (index == size()) {
         add(element)
@@ -135,7 +137,7 @@ val generateResources by tasks.registering {
 val runDatagen = tasks.register<Exec>("runDatagen") {
     group = "data generation"
     workingDir = file("../../..")
-    commandLine("./gradlew", ":plugins:Sushi:datagen:runDatagen") // Windows
+    commandLine("./gradlew${if (isWindows) ".bat" else ""}", ":plugins:Sushi:datagen:runDatagen") // Windows
 }
 
 tasks {

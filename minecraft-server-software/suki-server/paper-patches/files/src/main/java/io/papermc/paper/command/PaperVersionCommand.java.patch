@@ -1,0 +1,47 @@
+--- a/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
++++ b/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
+@@ -97,19 +_,22 @@
+ 
+         final TextComponent.Builder builder = Component.text()
+             .append(Component.text(meta.getName()))
+-            .append(Component.text(" version "))
+-            .append(Component.text(meta.getVersion(), NamedTextColor.GREEN)
+-                .hoverEvent(Component.translatable("chat.copy.click"))
+-                .clickEvent(ClickEvent.copyToClipboard(meta.getVersion()))
+-            );
++            // Suki start - Hide plugin information
++            ;
++            // .append(Component.text(" version "))
++            // .append(Component.text(meta.getVersion(), NamedTextColor.GREEN)
++            //     .hoverEvent(Component.translatable("chat.copy.click"))
++            //     .clickEvent(ClickEvent.copyToClipboard(meta.getVersion()))
++            // );
++            // Suki end - Hide plugin information
+ 
+-        if (meta.getDescription() != null) {
++        if (false && meta.getDescription() != null) { // Suki - Hide plugin information
+             builder
+                 .appendNewline()
+                 .append(Component.text(meta.getDescription()));
+         }
+ 
+-        if (meta.getWebsite() != null) {
++        if (false && meta.getWebsite() != null) { // Suki - Hide plugin information
+             Component websiteComponent = Component.text(meta.getWebsite(), NamedTextColor.GREEN).clickEvent(ClickEvent.openUrl(meta.getWebsite()));
+             builder.appendNewline().append(Component.text("Website: ").append(websiteComponent));
+         }
+@@ -165,9 +_,11 @@
+     private CompletableFuture<ComputedVersion> fetchVersionMessage() {
+        return CompletableFuture.supplyAsync(() -> {
+            final Component message = Component.textOfChildren(
+-               Component.text(Bukkit.getVersionMessage(), NamedTextColor.WHITE),
+-               Component.newline(),
+-               this.versionFetcher.getVersionMessage()
++               // Suki start - Branding changes - Skip Paper version information
++               Component.text(Bukkit.getVersionMessage(), NamedTextColor.WHITE)
++               // Component.newline(),
++               // this.versionFetcher.getVersionMessage()
++               // Suki end - Branding changes - Skip Paper version information
+            );
+ 
+            return new ComputedVersion(

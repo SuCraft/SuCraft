@@ -1,0 +1,11 @@
+--- a/src/main/java/org/bukkit/craftbukkit/help/SimpleHelpMap.java
++++ b/src/main/java/org/bukkit/craftbukkit/help/SimpleHelpMap.java
+@@ -169,7 +_,7 @@
+         this.fillPluginIndexes(pluginIndexes, this.server.getCommandMap().getCommands());
+ 
+         for (Map.Entry<String, Set<HelpTopic>> entry : pluginIndexes.entrySet()) {
+-            this.addTopic(new IndexHelpTopic(entry.getKey(), "All commands for " + entry.getKey(), null, entry.getValue(), "Below is a list of all " + entry.getKey() + " commands:"));
++            this.addTopic(new IndexHelpTopic(entry.getKey(), "All commands for " + entry.getKey(), org.sucraft.suki.bukkit.plugin.hide.HidePluginsSettings.enabled ? org.sucraft.suki.bukkit.plugin.hide.HidePlugins.getSeePermissionName(entry.getKey()) : null, entry.getValue(), "Below is a list of all " + entry.getKey() + " commands:")); // Suki - Hide plugins
+         }
+ 
+         // Amend help topics from the help.yml file

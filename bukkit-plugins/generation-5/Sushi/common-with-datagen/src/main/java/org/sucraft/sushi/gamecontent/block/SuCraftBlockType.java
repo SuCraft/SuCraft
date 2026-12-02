@@ -471,6 +471,10 @@ public final class SuCraftBlockType implements ItemLike {
         return this.flammable(60, 100);
     }
 
+    public SuCraftBlockType flammableLikeHay() {
+        return this.flammable(60, 20);
+    }
+
     public SuCraftBlockType flammableLikeLeaves() {
         return this.flammable(30, 60);
     }

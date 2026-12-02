@@ -19,7 +19,77 @@
       "term": {
         "condition": "minecraft:location_check",
         "predicate": {
+          "offset_y": -3,
+          "block": {
+            "blocks": [
+              "minecraft:water"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "minecraft:not",
+      "term": {
+        "condition": "minecraft:location_check",
+        "predicate": {
+          "offset_y": -2,
+          "block": {
+            "blocks": [
+              "minecraft:water"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "minecraft:not",
+      "term": {
+        "condition": "minecraft:location_check",
+        "predicate": {
+          "offset_y": -1,
+          "block": {
+            "blocks": [
+              "minecraft:water"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "minecraft:not",
+      "term": {
+        "condition": "minecraft:location_check",
+        "predicate": {
           "offset_y": 1,
+          "block": {
+            "blocks": [
+              "minecraft:water"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "minecraft:not",
+      "term": {
+        "condition": "minecraft:location_check",
+        "predicate": {
+          "offset_y": 2,
+          "block": {
+            "blocks": [
+              "minecraft:water"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "minecraft:not",
+      "term": {
+        "condition": "minecraft:location_check",
+        "predicate": {
+          "offset_y": 3,
           "block": {
             "blocks": [
               "minecraft:water"

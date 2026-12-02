@@ -25,7 +25,9 @@ import org.sucraft.sushi.datageneration.mineral.Gunpowder;
 import org.sucraft.sushi.datageneration.mineral.UnpackingStorageBlocks;
 import org.sucraft.sushi.datageneration.mineral.iron.Minecarts;
 import org.sucraft.sushi.datageneration.organic.Bone;
+import org.sucraft.sushi.datageneration.organic.NetherWart;
 import org.sucraft.sushi.datageneration.organic.Paper;
+import org.sucraft.sushi.datageneration.organic.Thatch;
 import org.sucraft.sushi.datageneration.organic.hide.Bundles;
 import org.sucraft.sushi.datageneration.organic.shulker.ShulkerBoxes;
 import org.sucraft.sushi.datageneration.organic.wax.Candles;
@@ -111,8 +113,10 @@ public class SushiDataGenerator implements DataGeneratorEntrypoint {
         Bone.add(factories);
         Bundles.add(factories);
         Candles.add(factories);
+        NetherWart.add(factories);
         Paper.add(factories);
         ShulkerBoxes.add(factories);
+        Thatch.add(factories);
 
         // Redstone
         Dispenser.add(factories);

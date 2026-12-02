@@ -1,0 +1,10 @@
+--- a/net/minecraft/world/level/block/PressurePlateBlock.java
++++ b/net/minecraft/world/level/block/PressurePlateBlock.java
+@@ -32,6 +_,7 @@
+     @Override
+     protected int getSignalStrength(final Level level, final BlockPos pos) {
+         Class<? extends Entity> entityClass = switch (this.type.pressurePlateSensitivity()) {
++            case PLAYERS -> net.minecraft.world.entity.player.Player.class; // Suki - Pressure plates only triggered by players
+             case EVERYTHING -> Entity.class;
+             case MOBS -> LivingEntity.class;
+         };

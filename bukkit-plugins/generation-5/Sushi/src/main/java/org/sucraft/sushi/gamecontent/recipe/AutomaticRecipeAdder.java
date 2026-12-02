@@ -73,6 +73,8 @@ public final class AutomaticRecipeAdder {
 
     public static final int STAIRS_CRAFTING_OUTPUT_COUNT = 6;
 
+    public static final List<String> DEFAULT_BASE_SUFFIXES = List.of("_planks", "_plank", "s_block", "_block", "s", "");
+
     /**
      * Blocks that have a block item with a path similar to them, but without some suffix (like "s" or "_block"),
      * which may accidentally get picked up as the base block for some shaped block.
@@ -968,7 +970,7 @@ public final class AutomaticRecipeAdder {
     }
 
     private static @Nullable Item getSuffixBase(Item item, String suffix) {
-        return getSuffixBase(item, suffix, List.of("_planks", "_plank", "s_block", "_block", "s", ""));
+        return getSuffixBase(item, suffix, DEFAULT_BASE_SUFFIXES);
     }
 
     private static @Nullable Item getSuffixBase(Item item, String suffix, List<String> baseSuffixes) {
@@ -992,7 +994,7 @@ public final class AutomaticRecipeAdder {
     }
 
     private static @Nullable Item getStartOrMiddleBase(Item item, String substring) {
-        return getStartOrMiddleBase(item, substring, List.of("_planks", "_plank", "s_block", "_block", "s", ""));
+        return getStartOrMiddleBase(item, substring, DEFAULT_BASE_SUFFIXES);
     }
 
     private static @Nullable Item getStartOrMiddleBase(Item item, String substring, List<String> baseSuffixes) {
@@ -1006,7 +1008,7 @@ public final class AutomaticRecipeAdder {
     }
 
     private static @Nullable Item getMiddleOrEndBase(Item item, String substring) {
-        return getMiddleOrEndBase(item, substring, List.of("_planks", "_plank", "s_block", "_block", "s", ""));
+        return getMiddleOrEndBase(item, substring, DEFAULT_BASE_SUFFIXES);
     }
 
     private static @Nullable Item getMiddleOrEndBase(Item item, String substring, List<String> baseSuffixes) {
@@ -1024,7 +1026,7 @@ public final class AutomaticRecipeAdder {
     }
 
     public static @Nullable Item getSuffixShape(@Nullable String preferredNamespace, Item base, String suffix) {
-        return getSuffixShape(preferredNamespace, base, suffix, List.of("_planks", "_plank", "s_block", "_block", "s", ""));
+        return getSuffixShape(preferredNamespace, base, suffix, DEFAULT_BASE_SUFFIXES);
     }
 
     public static @Nullable Item getSuffixShape(Item base, String suffix, List<String> baseSuffixes) {
@@ -1063,7 +1065,7 @@ public final class AutomaticRecipeAdder {
     }
 
     public static @Nullable Item getPrefixShape(@Nullable String preferredNamespace, Item base, String prefix) {
-        return getPrefixShape(preferredNamespace, base, prefix, List.of("_planks", "_plank", "s_block", "_block", "s", ""));
+        return getPrefixShape(preferredNamespace, base, prefix, DEFAULT_BASE_SUFFIXES);
     }
 
     public static @Nullable Item getPrefixShape(Item base, String prefix, List<String> baseSuffixes) {

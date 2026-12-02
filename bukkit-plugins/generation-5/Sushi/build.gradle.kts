@@ -943,7 +943,7 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                 removeAll { true }
                 add(createMakeCattailFluffyBlockTransformer())
             } + listOf(
-                StructureSet("abandoned_camp", -1, -10),
+                StructureSet("abandoned_camp", -1, -8),
                 StructureSet("ancient_cities", -1, -6),
                 StructureSet("buried_treasures", 0, 0),
                 StructureSet("desert_pyramids", -1, -3),

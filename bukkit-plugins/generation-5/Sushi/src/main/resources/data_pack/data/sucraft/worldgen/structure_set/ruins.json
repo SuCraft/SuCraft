@@ -31,7 +31,7 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 78,
+    "spacing": 98,
     "separation": 2,
     "spread_type": "linear",
     "salt": 231131,

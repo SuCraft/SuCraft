@@ -2,7 +2,7 @@
   "type": "minecraft:jigsaw",
   "biomes": "#sucraft:has_structure/graveyard",
   "step": "surface_structures",
-  "terrain_adaptation": "beard_box",
+  "terrain_adaptation": "beard_thin",
   "spawn_overrides": {},
   "start_pool": "sucraft:graveyard",
   "size": 1,

@@ -7,8 +7,8 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 80,
-    "separation": 40,
+    "spacing": 120,
+    "separation": 60,
     "spread_type": "linear",
     "salt": 652739,
     "predicate": [

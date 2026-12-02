@@ -1,0 +1,37 @@
+--- a/net/minecraft/world/level/block/state/properties/BlockSetType.java
++++ b/net/minecraft/world/level/block/state/properties/BlockSetType.java
+@@ -197,6 +_,26 @@
+             SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_ON
+         )
+     );
++    // Suki start - Add custom block set types
++    public static final BlockSetType OBSIDIAN = register(
++        new BlockSetType(
++            "obsidian",
++            true,
++            true,
++            false,
++            BlockSetType.PressurePlateSensitivity.PLAYERS,
++            SoundType.GLASS,
++            SoundEvents.IRON_DOOR_CLOSE,
++            SoundEvents.IRON_DOOR_OPEN,
++            SoundEvents.IRON_TRAPDOOR_CLOSE,
++            SoundEvents.IRON_TRAPDOOR_OPEN,
++            SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF,
++            SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON,
++            SoundEvents.STONE_BUTTON_CLICK_OFF,
++            SoundEvents.STONE_BUTTON_CLICK_ON
++        )
++    );
++    // Suki end - Add custom block set types
+ 
+     public BlockSetType(final String name) {
+         this(
+@@ -227,6 +_,7 @@
+     }
+ 
+     public enum PressurePlateSensitivity {
++        PLAYERS, // Suki - Pressure plates only triggered by players
+         EVERYTHING,
+         MOBS;
+     }

@@ -54,6 +54,7 @@ The following files (referenced relative to the parent folder of the folder this
 * `assets/sucraft/textures/block/spruce_ladder.png`
 * `assets/sucraft/textures/block/stripped_azalea_log_top.png`
 * `assets/sucraft/textures/block/stripped_azalea_log.png`
+* `assets/sucraft/textures/block/thatch.png`
 * `assets/sucraft/textures/block/tuff_bricks.png`
 * `assets/sucraft/textures/block/tuff_pillar.png`
 * `assets/sucraft/textures/block/tuff_pillar_top.png`

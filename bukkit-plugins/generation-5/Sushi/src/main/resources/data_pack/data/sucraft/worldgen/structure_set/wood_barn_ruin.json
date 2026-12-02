@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "sucraft:wood_barn_ruin",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "separation": 65,
+    "spacing": 130,
+    "salt": 57923,
+    "predicate": "sucraft:no_water"
+  }
+}

@@ -22,6 +22,7 @@ anticheat:
       - diamond_ore
       - redstone_ore
       - clay
+      - spawner
     lava-obscures: false
     max-block-height: 128
     max-chunk-section-index: 3

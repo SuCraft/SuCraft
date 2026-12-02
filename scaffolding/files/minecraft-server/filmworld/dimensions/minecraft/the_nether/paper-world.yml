@@ -18,6 +18,7 @@ anticheat:
       - nether_quartz_ore
       - polished_blackstone_bricks
       - gold_block
+      - spawner
     max-block-height: 128
     max-chunk-section-index: 7
     replacement-blocks:

@@ -47,6 +47,7 @@ anticheat:
     - andesite
     - granite
     - tuff
+    - spawner
     lava-obscures: false
     max-block-height: 256
     max-chunk-section-index: 3
@@ -107,7 +108,6 @@ entities:
       husk:
       - HARD
       vindicator:
-      - NORMAL
       - HARD
       zombie:
       - HARD
@@ -141,7 +141,7 @@ entities:
     should-remove-dragon: false
     spawner-nerfed-mobs-should-jump: false
     stuck-entity-poi-retry-delay: 200
-    zombie-villager-infection-chance: 75.0
+    zombie-villager-infection-chance: 100.0
     zombies-target-turtle-eggs: true
   markers:
     tick: true
@@ -159,19 +159,60 @@ entities:
       enabled: true
       items:
         ancient_debris: 2147483647
-        andesite: 4000
+        "sucraft:ancient_debris_slab": 2147483647
+        "sucraft:ancient_debris_stairs": 2147483647
         anvil: 2147483647
         armor_stand: 18000
         beacon: 2147483647
         bee_nest: 18000
         beehive: 18000
         bell: 18000
-        blackstone: 4000
         blast_furnace: 18000
         blaze_powder: 18000
         blaze_rod: 18000
         book: 18000
         bookshelf: 18000
+        "sucraft:oak_bookshelf_slab": 18000
+        "sucraft:oak_bookshelf_stairs": 18000
+        "sucraft:acacia_bookshelf": 18000
+        "sucraft:acacia_bookshelf_slab": 18000
+        "sucraft:acacia_bookshelf_stairs": 18000
+        "sucraft:azalea_bookshelf": 18000
+        "sucraft:azalea_bookshelf_slab": 18000
+        "sucraft:azalea_bookshelf_stairs": 18000
+        "sucraft:bamboo_bookshelf": 18000
+        "sucraft:bamboo_bookshelf_slab": 18000
+        "sucraft:bamboo_bookshelf_stairs": 18000
+        "sucraft:birch_bookshelf": 18000
+        "sucraft:birch_bookshelf_slab": 18000
+        "sucraft:birch_bookshelf_stairs": 18000
+        "sucraft:cherry_bookshelf": 18000
+        "sucraft:cherry_bookshelf_slab": 18000
+        "sucraft:cherry_bookshelf_stairs": 18000
+        "sucraft:crimson_bookshelf": 18000
+        "sucraft:crimson_bookshelf_slab": 18000
+        "sucraft:crimson_bookshelf_stairs": 18000
+        "sucraft:dark_oak_bookshelf": 18000
+        "sucraft:dark_oak_bookshelf_slab": 18000
+        "sucraft:dark_oak_bookshelf_stairs": 18000
+        "sucraft:jungle_bookshelf": 18000
+        "sucraft:jungle_bookshelf_slab": 18000
+        "sucraft:jungle_bookshelf_stairs": 18000
+        "sucraft:mangrove_bookshelf": 18000
+        "sucraft:mangrove_bookshelf_slab": 18000
+        "sucraft:mangrove_bookshelf_stairs": 18000
+        "sucraft:maple_bookshelf": 18000
+        "sucraft:maple_bookshelf_slab": 18000
+        "sucraft:maple_bookshelf_stairs": 18000
+        "sucraft:spruce_bookshelf": 18000
+        "sucraft:spruce_bookshelf_slab": 18000
+        "sucraft:spruce_bookshelf_stairs": 18000
+        "sucraft:swamp_bookshelf": 18000
+        "sucraft:swamp_bookshelf_slab": 18000
+        "sucraft:swamp_bookshelf_stairs": 18000
+        "sucraft:warped_bookshelf": 18000
+        "sucraft:warped_bookshelf_slab": 18000
+        "sucraft:warped_bookshelf_stairs": 18000
         brewing_stand: 18000
         cake: 18000
         carrot_on_a_stick: 18000
@@ -203,10 +244,20 @@ entities:
         copper_nugget: 18000
         copper_trapdoor: 18000
         crying_obsidian: 18000
+        "sucraft:crying_obsidian_slab": 18000
+        "sucraft:crying_obsidian_stairs": 18000
+        "sucraft:crying_obsidian_wall": 18000
+        "sucraft:crying_obsidian_button": 18000
+        "sucraft:crying_obsidian_pressure_plate": 18000
         damaged_anvil: 18000
         diamond: 2147483647
         diamond_axe: 2147483647
         diamond_block: 2147483647
+        "sucraft:diamond_slab": 2147483647
+        "sucraft:diamond_stairs": 2147483647
+        "sucraft:diamond_wall": 2147483647
+        "sucraft:diamond_button": 2147483647
+        "sucraft:diamond_pressure_plate": 2147483647
         diamond_boots: 2147483647
         diamond_chestplate: 2147483647
         diamond_helmet: 2147483647
@@ -217,19 +268,22 @@ entities:
         diamond_pickaxe: 2147483647
         diamond_shovel: 2147483647
         diamond_sword: 2147483647
-        diorite: 4000
         dirt: 3000
         dragon_breath: 18000
         dragon_egg: 2147483647
         elytra: 2147483647
         emerald: 18000
         emerald_block: 18000
+        "sucraft:emerald_slab": 18000
+        "sucraft:emerald_stairs": 18000
+        "sucraft:emerald_wall": 18000
+        "sucraft:emerald_button": 18000
+        "sucraft:emerald_pressure_plate": 18000
         emerald_ore: 18000
         enchanted_book: 18000
         enchanted_golden_apple: 2147483647
         enchanting_table: 18000
         end_crystal: 18000
-        end_stone: 4000
         ender_chest: 18000
         ender_eye: 18000
         experience_bottle: 18000
@@ -238,7 +292,17 @@ entities:
         firework_star: 18000
         ghast_tear: 18000
         gilded_blackstone: 18000
+        "sucraft:gilded_blackstone_slab": 18000
+        "sucraft:gilded_blackstone_stairs": 18000
+        "sucraft:gilded_blackstone_wall": 18000
+        "sucraft:gilded_blackstone_button": 18000
+        "sucraft:gilded_blackstone_pressure_plate": 18000
         gold_block: 2147483647
+        "sucraft:gold_slab": 2147483647
+        "sucraft:gold_stairs": 2147483647
+        "sucraft:gold_wall": 2147483647
+        "sucraft:gold_button": 2147483647
+        "sucraft:gold_pressure_plate": 2147483647
         gold_ingot: 72000
         golden_apple: 18000
         golden_axe: 18000
@@ -253,9 +317,13 @@ entities:
         golden_shovel: 18000
         golden_sword: 18000
         gold_nugget: 18000
-        granite: 4000
-        gravel: 4000
         gunpowder: 18000
+        "sucraft:gunpowder_block": 72000
+        "sucraft:gunpowder_slab": 72000
+        "sucraft:gunpowder_stairs": 72000
+        "sucraft:gunpowder_wall": 72000
+        "sucraft:gunpowder_button": 72000
+        "sucraft:gunpowder_pressure_plate": 72000
         heart_of_the_sea: 72000
         honey_block: 18000
         honeycomb_block: 18000
@@ -264,6 +332,11 @@ entities:
         iron_axe: 18000
         iron_bars: 18000
         iron_block: 18000
+        "sucraft:iron_slab": 18000
+        "sucraft:iron_stairs": 18000
+        "sucraft:iron_wall": 18000
+        "sucraft:iron_button": 18000
+        "sucraft:iron_pressure_plate": 18000
         iron_boots: 18000
         iron_chestplate: 18000
         iron_door: 18000
@@ -280,11 +353,16 @@ entities:
         item_frame: 18000
         jukebox: 2147483647
         lapis_block: 72000
+        "sucraft:lapis_slab": 72000
+        "sucraft:lapis_stairs": 72000
+        "sucraft:lapis_wall": 72000
+        "sucraft:lapis_button": 72000
+        "sucraft:lapis_pressure_plate": 72000
         lapis_lazuli: 72000
         lava_bucket: 18000
         lead: 18000
         lingering_potion: 18000
-        lodestone: 72000
+        lodestone: 2147483647
         music_disc_5: 2147483647
         music_disc_11: 2147483647
         music_disc_13: 2147483647
@@ -311,6 +389,11 @@ entities:
         nether_star: 2147483647
         netherite_axe: 2147483647
         netherite_block: 2147483647
+        "sucraft:netherite_slab": 2147483647
+        "sucraft:netherite_stairs": 2147483647
+        "sucraft:netherite_wall": 2147483647
+        "sucraft:netherite_button": 2147483647
+        "sucraft:netherite_pressure_plate": 2147483647
         netherite_boots: 2147483647
         netherite_chestplate: 2147483647
         netherite_helmet: 2147483647
@@ -323,19 +406,37 @@ entities:
         netherite_sword: 2147483647
         netherrack: 3000
         obsidian: 18000
+        "sucraft:obsidian_slab": 18000
+        "sucraft:obsidian_stairs": 18000
+        "sucraft:obsidian_wall": 18000
+        "sucraft:obsidian_button": 18000
+        "sucraft:obsidian_pressure_plate": 18000
         phantom_membrane: 18000
         potion: 18000
         prismarine_crystals: 18000
         rabbit_foot: 18000
         raw_copper_block: 18000
+        "sucraft:raw_copper_slab": 18000
+        "sucraft:raw_copper_stairs": 18000
+        "sucraft:raw_copper_wall": 18000
+        "sucraft:raw_copper_button": 18000
+        "sucraft:raw_copper_pressure_plate": 18000
         raw_gold_block: 18000
+        "sucraft:raw_gold_slab": 18000
+        "sucraft:raw_gold_stairs": 18000
+        "sucraft:raw_gold_wall": 18000
+        "sucraft:raw_gold_button": 18000
+        "sucraft:raw_gold_pressure_plate": 18000
         raw_iron_block: 18000
-        red_sand: 4000
+        "sucraft:raw_iron_slab": 18000
+        "sucraft:raw_iron_stairs": 18000
+        "sucraft:raw_iron_wall": 18000
+        "sucraft:raw_iron_button": 18000
+        "sucraft:raw_iron_pressure_plate": 18000
         redstone_block: 18000
         redstone_ore: 18000
         respawn_anchor: 18000
         saddle: 18000
-        sand: 4000
         turtle_scute: 18000
         armadillo_scute: 18000
         shulker_shell: 18000
@@ -426,6 +527,34 @@ entities:
         golden_spear: 72000
         diamond_spear: 2147483647
         netherite_spear: 2147483647
+        ender_pearl: 3600
+        "sucraft:flint_block": 72000
+        "sucraft:flint_slab": 72000
+        "sucraft:flint_stairs": 72000
+        "sucraft:flint_tiles": 72000
+        "sucraft:flint_tile_slab": 72000
+        "sucraft:flint_tile_stairs": 72000
+        "sucraft:flint_pillar": 72000
+        "sucraft:flint_pillar_slab": 72000
+        "sucraft:flint_pillar_stairs": 72000
+        bone_block: 18000
+        "sucraft:bone_slab": 18000
+        "sucraft:bone_stairs": 18000
+        "sucraft:wither_bone_block": 18000
+        "sucraft:wither_bone_slab": 18000
+        "sucraft:wither_bone_stairs": 18000
+        coal_block: 18000
+        "sucraft:coal_slab": 18000
+        "sucraft:coal_stairs": 18000
+        "sucraft:coal_wall": 18000
+        "sucraft:coal_button": 18000
+        "sucraft:coal_pressure_plate": 18000
+        "sucraft:charcoal_block": 18000
+        "sucraft:charcoal_slab": 18000
+        "sucraft:charcoal_stairs": 18000
+        "sucraft:charcoal_wall": 18000
+        "sucraft:charcoal_button": 18000
+        "sucraft:charcoal_pressure_plate": 18000
     count-all-mobs-for-spawning: false
     creative-arrow-despawn-rate: default
     despawn-range-shape: ELLIPSOID

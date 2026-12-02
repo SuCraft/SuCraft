@@ -465,6 +465,30 @@ public final class SuCraftBlocks {
             .stonePressurePlate().pressurePlateFallback(Blocks.ACACIA_PRESSURE_PLATE)
             .build();
 
+    // Mineral - Diamond
+
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate DIAMOND_BLOCK =
+        BlockSet.builder("diamond_block").mineableWithPickaxe()
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.DIAMOND_BLOCK)
+            .slab().slabFallback(Blocks.PRISMARINE_BRICK_SLAB)
+            .stairs().stairsFallback(Blocks.PRISMARINE_BRICK_STAIRS).stairsTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneWall().wallFallback(Blocks.PRISMARINE_WALL).wallTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.WARPED_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.WARPED_PRESSURE_PLATE)
+            .build();
+
+    // Mineral - Emerald
+
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate EMERALD_BLOCK =
+        BlockSet.builder("emerald_block").mineableWithPickaxe()
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.EMERALD_BLOCK)
+            .slab().slabFallback(Blocks.CUT_COPPER_SLAB.waxed().oxidized())
+            .stairs().stairsFallback(Blocks.CUT_COPPER_STAIRS.waxed().oxidized()).stairsTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneWall().wallFallback(Blocks.PRISMARINE_WALL).wallTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.WARPED_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.WARPED_PRESSURE_PLATE)
+            .build();
+
     // Mineral / Flint
 
     private static void finalizeFlintBlockProperties(BlockBehaviour.Properties properties) {
@@ -520,6 +544,16 @@ public final class SuCraftBlocks {
 
     // Mineral - Gold
 
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate GOLD_BLOCK =
+        BlockSet.builder("gold_block").mineableWithPickaxe().tag(BlockTags.GUARDED_BY_PIGLINS).itemTag(ItemTags.PIGLIN_LOVED)
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.GOLD_BLOCK)
+            .slab().slabFallback(Blocks.POLISHED_SULFUR_SLAB)
+            .stairs().stairsFallback(Blocks.POLISHED_SULFUR_STAIRS).stairsTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneWall().wallFallback(Blocks.POLISHED_SULFUR_WALL).wallTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.BAMBOO_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.BAMBOO_PRESSURE_PLATE)
+            .build();
+
     public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate RAW_GOLD_BLOCK =
         BlockSet.builder("raw_gold_block").mineableWithPickaxe().tag(BlockTags.GUARDED_BY_PIGLINS).itemTag(ItemTags.PIGLIN_LOVED)
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.RAW_GOLD_BLOCK)
@@ -544,6 +578,16 @@ public final class SuCraftBlocks {
 
     // Mineral - Iron
 
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate IRON_BLOCK =
+        BlockSet.builder("iron_block").mineableWithPickaxe()
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.IRON_BLOCK)
+            .slab().slabFallback(Blocks.POLISHED_DIORITE_SLAB)
+            .stairs().stairsFallback(Blocks.POLISHED_DIORITE_STAIRS).stairsTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneWall().wallFallback(Blocks.DIORITE_WALL).wallTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.PALE_OAK_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.PALE_OAK_PRESSURE_PLATE)
+            .build();
+
     public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate RAW_IRON_BLOCK =
         BlockSet.builder("raw_iron_block").mineableWithPickaxe()
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.RAW_IRON_BLOCK)
@@ -554,7 +598,30 @@ public final class SuCraftBlocks {
             .stonePressurePlate().pressurePlateFallback(Blocks.JUNGLE_PRESSURE_PLATE)
             .build();
 
+    // Mineral - Lapis lazuli
+
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate LAPIS_BLOCK =
+        BlockSet.builder("lapis_block").mineableWithPickaxe()
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.LAPIS_BLOCK)
+            .shapeIdentifierSuffixFunction(suffix -> "s" + suffix)
+            .slab().slabFallback(Blocks.WOOL_SLAB.blue())
+            .stairs().stairsFallback(Blocks.WOOL_STAIRS.blue())
+            .stoneWall().wallFallback(Blocks.PRISMARINE_WALL)
+            .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.WARPED_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.WARPED_PRESSURE_PLATE)
+            .build();
+
     // Mineral - Netherite
+
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate NETHERITE_BLOCK =
+        BlockSet.builder("netherite_block").mineableWithPickaxe()
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.NETHERITE_BLOCK)
+            .slab().slabFallback(Blocks.DEEPSLATE_BRICK_SLAB)
+            .stairs().stairsFallback(Blocks.DEEPSLATE_BRICK_STAIRS).stairsTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneWall().wallFallback(Blocks.DEEPSLATE_BRICK_WALL).wallTag(BlockTags.BEACON_BASE_BLOCKS)
+            .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.POLISHED_BLACKSTONE_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE)
+            .build();
 
     public static final BlockSet.WithSlabAndStairs ANCIENT_DEBRIS =
         BlockSet.builder("ancient_debris").mineableWithPickaxe()
@@ -595,6 +662,32 @@ public final class SuCraftBlocks {
             .stairs().stairsFallback(Blocks.CONCRETE_STAIRS.gray())
             .build();
 
+    // Organic / Hay
+
+    public static final BlockSet.WithSlabAndStairs HAY_BLOCK =
+        BlockSet.builder("hay_block").mineableWithHoe()
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.HAY_BLOCK)
+            .fullBlockModelProvider(block -> TexturedModel.COLUMN.get(block).updateTextures(mappings -> {
+                mappings.put(TextureSlot.END, TextureMapping.getBlockTexture(Blocks.HAY_BLOCK, "_top"));
+                mappings.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(Blocks.HAY_BLOCK, "_side"));
+            }))
+            .slab().slabFallback(Blocks.OAK_SLAB).slabFinalizer(SuCraftBlockType::flammableLikeHay).slabFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW))
+            .stairs().stairsFallback(Blocks.OAK_STAIRS).stairsFinalizer(SuCraftBlockType::flammableLikeHay).stairsItemTag(ItemTags.LLAMA_FOOD).stairsItemTag(ItemTags.HORSE_FOOD).stairsItemTag(ItemTags.LLAMA_TEMPT_ITEMS).stairsFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH))
+            // .wall().wallFallback(Blocks.SULFUR_WALL).wallFinalizer(SuCraftBlockType::flammableLikeHay).wallItemTag(ItemTags.LLAMA_FOOD).wallItemTag(ItemTags.HORSE_FOOD).wallItemTag(ItemTags.LLAMA_TEMPT_ITEMS).stairsFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH))
+            // .button().blockSetType(BlockSetType.OAK).buttonFallback(Blocks.OAK_BUTTON).buttonFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM))
+            // .pressurePlate().pressurePlateFallback(Blocks.OAK_PRESSURE_PLATE).pressurePlateFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH))
+            .build();
+
+    public static final BlockSet.WithFullBlockAndSlabAndStairsAndWallAndButtonAndPressurePlate THATCH =
+        BlockSet.builder("thatch").mineableWithHoe()
+            .fullBlock().vanilla(Blocks.HAY_BLOCK).fullBlockFinalizer(SuCraftBlockType::flammableLikeHay)
+            .slab().slabFallback(Blocks.OAK_SLAB).slabFinalizer(SuCraftBlockType::flammableLikeHay)
+            .stairs().stairsFallback(Blocks.OAK_STAIRS).stairsFinalizer(SuCraftBlockType::flammableLikeHay)
+            .wall().wallFallback(Blocks.SULFUR_WALL).wallFinalizer(SuCraftBlockType::flammableLikeHay)
+            .button().blockSetType(BlockSetType.OAK).buttonFallback(Blocks.OAK_BUTTON)
+            .pressurePlate().pressurePlateFallback(Blocks.OAK_PRESSURE_PLATE)
+            .build();
+
     // Organic - Paper
 
     public static final BlockSet.WithFullBlockAndSlabAndStairs PAPER_BLOCK =
@@ -606,6 +699,26 @@ public final class SuCraftBlocks {
             .fullBlockModelCustomGenerator(PlatformDependent.BlockModelGenerators::createColumnGenerator)
             .slab().slabFinalizer(SuCraftBlockType::flammableLikeLeaves).slabFinalizer(type -> type.cookingFuel(ContextIntProviders.COOKING_TIME_WOOL_SLABS))
             .stairs().stairsFinalizer(SuCraftBlockType::flammableLikeLeaves).stairsFinalizer(type -> type.cookingFuel(ContextIntProviders.COOKING_TIME_WOOL))
+            .build();
+
+    // Organic / Wart
+
+    public static final BlockSet.WithSlabAndStairsAndButtonAndPressurePlate NETHER_WART_BLOCK =
+        BlockSet.builder("nether_wart_block").mineableWithHoe()
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.NETHER_WART_BLOCK)
+            .slab().slabFallback(Blocks.RED_NETHER_BRICK_SLAB).slabFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW))
+            .stairs().stairsFallback(Blocks.RED_NETHER_BRICK_STAIRS).stairsFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH))
+            .button().blockSetType(BlockSetType.STONE).buttonFallback(Blocks.MANGROVE_BUTTON).buttonFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM))
+            .pressurePlate().pressurePlateFallback(Blocks.MANGROVE_PRESSURE_PLATE).pressurePlateFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH))
+            .build();
+
+    public static final BlockSet.WithSlabAndStairsAndButtonAndPressurePlate WARPED_WART_BLOCK =
+        BlockSet.builder("warped_wart_block").mineableWithHoe()
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.WARPED_WART_BLOCK)
+            .slab().slabFallback(Blocks.WOOL_SLAB.cyan()).slabFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW))
+            .stairs().stairsFallback(Blocks.WOOL_STAIRS.cyan()).stairsFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH))
+            .button().blockSetType(BlockSetType.STONE).buttonFallback(Blocks.WARPED_BUTTON).buttonFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM))
+            .pressurePlate().pressurePlateFallback(Blocks.WARPED_PRESSURE_PLATE).pressurePlateFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH))
             .build();
 
     // Soil / Clay
@@ -701,6 +814,28 @@ public final class SuCraftBlocks {
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.GRAVEL)
             .slab().slabFactoryConstructor(properties -> new ColoredFallingSlabBlock(((ColoredFallingBlock) Blocks.GRAVEL).dustColor, properties)).slabFallback(Blocks.ANDESITE_SLAB)
             .stairs().stairsFactoryConstructor((properties, baseState) -> new ColoredFallingStairBlock(baseState, ((ColoredFallingBlock) Blocks.GRAVEL).dustColor, properties)).stairsFallback(Blocks.ANDESITE_STAIRS)
+            .build();
+
+    // Soil / Moss
+
+    public static final BlockSet.WithSlabAndStairsAndButtonAndPressurePlate MOSS_BLOCK =
+        BlockSet.builder("moss_block").mineableWithHoe().nonVolatileShapeTag(BlockTags.SNIFFER_EGG_HATCH_BOOST).nonVolatileShapeTag(BlockTags.SUPPORTS_BIG_DRIPLEAF).nonVolatileShapeTag(BlockTags.SUPPORTS_SMALL_DRIPLEAF).nonVolatileShapeTag(BlockTags.SUPPORTS_VEGETATION)
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.MOSS_BLOCK)
+            .shapeIdentifierSuffixFunction(suffix -> "s" + suffix)
+            .slab().slabFallback(Blocks.WOOL_SLAB.green()).slabFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW))
+            .stairs().stairsFallback(Blocks.WOOL_STAIRS.green()).stairsFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM))
+            .button().blockSetType(BlockSetType.STONE).buttonFallback(Blocks.WARPED_BUTTON).buttonFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW))
+            .pressurePlate().pressurePlateFallback(Blocks.WARPED_PRESSURE_PLATE).pressurePlateFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM))
+            .build();
+
+    public static final BlockSet.WithSlabAndStairsAndButtonAndPressurePlate PALE_MOSS_BLOCK =
+        BlockSet.builder("pale_moss_block").mineableWithHoe().nonVolatileShapeTag(BlockTags.SNIFFER_EGG_HATCH_BOOST).nonVolatileShapeTag(BlockTags.SUPPORTS_BIG_DRIPLEAF).nonVolatileShapeTag(BlockTags.SUPPORTS_SMALL_DRIPLEAF).nonVolatileShapeTag(BlockTags.SUPPORTS_VEGETATION)
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.PALE_MOSS_BLOCK)
+            .shapeIdentifierSuffixFunction(suffix -> "s" + suffix)
+            .slab().slabFallback(Blocks.WOOL_SLAB.lightGray()).slabFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW))
+            .stairs().stairsFallback(Blocks.WOOL_STAIRS.lightGray()).stairsFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM))
+            .button().blockSetType(BlockSetType.STONE).buttonFallback(Blocks.POPLAR_BUTTON).buttonFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_LOW))
+            .pressurePlate().pressurePlateFallback(Blocks.POPLAR_PRESSURE_PLATE).pressurePlateFinalizer(type -> type.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM))
             .build();
 
     // Soil - Mud
@@ -1117,6 +1252,16 @@ public final class SuCraftBlocks {
             .slab().slabFallback(Blocks.POLISHED_BLACKSTONE_BRICK_SLAB)
             .stairs().stairsFallback(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS)
             .stoneWall().wallFallback(Blocks.POLISHED_BLACKSTONE_BRICK_WALL)
+            .stoneButton(BlockSetType.POLISHED_BLACKSTONE).buttonFallback(Blocks.POLISHED_BLACKSTONE_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE)
+            .build();
+
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate GILDED_BLACKSTONE =
+        BlockSet.builder("gilded_blackstone").mineableWithPickaxe().tag(BlockTags.GUARDED_BY_PIGLINS).itemTag(ItemTags.PIGLIN_LOVED)
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.GILDED_BLACKSTONE)
+            .slab().slabFallback(Blocks.BLACKSTONE_SLAB)
+            .stairs().stairsFallback(Blocks.BLACKSTONE_STAIRS)
+            .stoneWall().wallFallback(Blocks.BLACKSTONE_WALL)
             .stoneButton(BlockSetType.POLISHED_BLACKSTONE).buttonFallback(Blocks.POLISHED_BLACKSTONE_BUTTON)
             .stonePressurePlate().pressurePlateFallback(Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE)
             .build();
@@ -1589,6 +1734,28 @@ public final class SuCraftBlocks {
         .fullBlock(Blocks.RED_NETHER_BRICKS)
         .mineableWithPickaxe()
         .dataGenerateItemTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY);
+
+    // Stone / Obsidian
+
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate CRYING_OBSIDIAN =
+        BlockSet.builder("crying_obsidian").mineableWithPickaxe().nonVolatileShapeTag(BlockTags.DRAGON_IMMUNE)
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.CRYING_OBSIDIAN)
+            .slab().slabFallback(Blocks.BLACKSTONE_SLAB)
+            .stairs().stairsFallback(Blocks.BLACKSTONE_STAIRS)
+            .stoneWall().wallFallback(Blocks.BLACKSTONE_WALL)
+            .stoneButton(SuCraftBlockSetTypes.OBSIDIAN).buttonFallback(Blocks.POLISHED_BLACKSTONE_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE)
+            .build();
+
+    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate OBSIDIAN =
+        BlockSet.builder("obsidian").mineableWithPickaxe().nonVolatileShapeTag(BlockTags.NETHER_PORTAL_FRAME).nonVolatileShapeTag(BlockTags.DRAGON_IMMUNE)
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.OBSIDIAN)
+            .slab().slabFallback(Blocks.BLACKSTONE_SLAB)
+            .stairs().stairsFallback(Blocks.BLACKSTONE_STAIRS)
+            .stoneWall().wallFallback(Blocks.BLACKSTONE_WALL)
+            .stoneButton(SuCraftBlockSetTypes.OBSIDIAN).buttonFallback(Blocks.POLISHED_BLACKSTONE_BUTTON)
+            .stonePressurePlate().pressurePlateFallback(Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE)
+            .build();
 
     // Stone / Prismarine
 

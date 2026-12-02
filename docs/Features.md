@@ -1,0 +1,994 @@
+# Features
+
+This is a list of all features that are currently included, and are supposed to be working,
+in this repository.
+
+## Custom content
+
+The server contains plenty of custom content, including [custom blocks](#new-blocks) and [items](#new-items).
+To use all of these blocks and items fully,
+the [Spoutcraft client mod](https://modrinth.com/mod/spout-client) is needed.
+However, vanilla clients can also join. They will be able to enjoy all vanilla content fully.
+Custom content is available to a limited degree: currently most full-sized blocks and a few other blocks
+work with the resource pack. Incompatible blocks and items are shown as their closest vanilla equivalent.
+
+## Changes to blocks
+
+### Barrier
+
+Barrier blocks can be crafted from 1 diamond and 8 red wool.
+They can be broken while holding another barrier block.
+
+### Blockcutter
+
+The stonecutter has been renamed to the blockcutter,
+because it can now cut all blocks into their shapes, including wood.
+
+### Block breaking
+
+Unbreakable block exploits (to break bedrock or end portal frames) are patched.
+That means bedrock and end portal frames cannot be broken in any way.
+
+### Block duplication
+
+Slime block and coral-based duplicators work, including TNT and rails.
+End portal-based duplicators do not work.
+
+### Bundle
+
+Bundles can be un-dyed in a crafting table with ice or a water bucket.
+pers, by adding a bow or surrounding them with the bow recipe.
+
+### Campfires
+
+Campfires always drop themselves.
+
+### Candle
+
+Candles can be re-dyed in a crafting table.
+Candles can be un-dyed in a crafting table with ice or a water bucket.
+
+### Chests
+
+Chests can be crafted directly from 8 logs.
+Trapped chests can be crafted from 8 planks with a tripwire hook in the middle.
+
+### Clay
+
+Clay blocks can be crafted into 4 clay balls.
+
+### Clay bricks
+
+Clay bricks can be crafted into 4 brick items.
+
+### Concrete
+
+Concrete and concrete powder can be re-dyed in a crafting table.
+
+### Copper
+
+Copper grates, cut copper and chiseled copper and be cut into each other using a [blockcutter](#blockcutter).
+Crafting copper grates or cut copper using the crafting tables yields an amount of 16.
+
+### Coral
+
+Coral blocks can be crafted from 2x2 of their respective coral (fan).
+
+### Crops
+
+Crops are not trampled by players or mobs.
+
+### Dispenser
+
+Dispensers can be crafted from droppers, by adding a bow or surrounding them with the bow recipe.
+
+### Dragon egg
+
+A dragon egg is spawned for every dragon death (not just the first).
+
+### Glass
+
+Glass (panes) always drop themselves.
+They can be re-dyed in a crafting table.
+Glass can be un-dyed in a crafting table with ice or a water bucket.
+
+### Ice
+
+Packed and blue ice always drop themselves.
+
+### Ladders
+
+Ladders do not beed a block behind them:
+they can also be supported by a ladder or block above or below.
+
+### Light
+
+Light blocks can be crafted from 1 diamond and 8 glass.
+They can be broken while holding another light.
+
+### Nether bricks
+
+Nether bricks can be crafted into 4 nether brick items.
+
+### Repeater
+
+Repeaters can be crafted directly by replacing each redstone torch
+with the redstone torch crafting recipe.
+
+### Sculk
+
+Sculk growth is disabled.
+
+### Shulker box
+
+Shulker boxes can be un-dyed in a crafting table with ice or a water bucket.
+
+### Snow
+
+Snow blocks can be crafted into 4 snowballs.
+
+### Stairs
+
+Crafting stairs using the crafting table yields an amount of 6.
+
+### Terracotta
+
+Sugar cane can be placed on terracotta.
+Stained terracotta can be re-dyed in a crafting table.
+Stained terracotta can be un-dyed in a crafting table with ice or a water bucket.
+
+### Uncrafting shapes
+
+Stairs and walls can be re-cut using a [blockcutter](#blockcutter).
+Slabs can be combined into their full block in a crafting table
+(unless a special recipe, like for chiseled bricks, already exists).
+Modified versions of a block, like bricks or a chiseled variant,
+can be re-cut into other versions using the blockcutter.
+
+### Vegetation
+
+Vegetation can be placed on additional blocks, for decorative purposes:
+* Andesite
+* Blackstone
+* Calcite
+* Cobbled deepslate
+* Cobblestone
+* Concrete (powder)
+* Deepslate
+* Diorite
+* Dripstone
+* Granite
+* Gravel
+* Sand
+* Stone
+* Stone bricks
+* (Stained) terracotta
+* Tuff
+
+### Water cover
+
+Leaf litter, pink petals, wildflowers and moss carpets
+can be placed on water.
+However, the orientation of the placed block is not always correct,
+so a [debug stick](#debug-stick) may be used to adjust them.
+
+### Wood
+
+Stripped wood, including [shapes](#additional-shapes), can be unstripped using bone meal.
+This will consume a bone meal 1/8th of the time.
+
+### Wool
+
+Wool blocks can be re-dyed in a crafting table.
+
+### X-ray obfuscation
+
+Ores and other loot or vault blocks (obsidian, gold blocks, chests, monster spawners) are obfuscated
+when not visible.
+
+## Changes to items
+
+### Despawning
+
+Despawning times are modified:
+
+* Ender pearls: 3 minutes
+* Regular items: 10 minutes
+* Slightly valuable items (such as emeralds or saddles): 15 minutes
+* Valuable items (such as filled maps or sniffer eggs): 1 hour
+* Very valuable items (such as diamonds or netherite): over 3 years
+
+### Minecart
+
+Minecarts with a block can be crafted by combining the recipe of the minecart (5 iron ingot)
+with the block in the middle.
+
+## Changes to world generation
+
+### Azalea tree
+
+Azalea trees are now made of [azalea wood](#azalea-wood).
+It has its own type of logs and planks.
+
+### Clay
+
+Clay now spawns in irregular shapes rather than perfect circles.
+
+### Dappled forest
+
+Dappled forests are slightly lager.
+
+### Flower forest
+
+Flower forests contain small or large patches of [wisteria trees](#wisteria-tree).
+
+### Flowers in forests
+
+[Blue hydrangeas, pink roses and white roses](#flowers) can spawn as tall flowers in various forest biomes.
+
+### Ice spikes
+
+[Frost trees](#frost-tree) can be found in ice spikes biomes.
+
+### More common features
+
+Rooms with monster spawners (historically called "dungeons") and amethyst geodes spawn more frequently.
+
+### More common structures
+
+To make the world more full of challenges and adventure without having to traverse endless terrain,
+most structures generate slightly more commonly.
+The following structures generate significantly more commonly:
+* Abandoned camp
+* Igloo
+* Jungle temple
+* Ruined portal
+* Swamp hut
+* Trail ruins
+* Trial chambers
+* Woodland mansion
+
+Structures can also spawn in additional biomes, such as villages being able to spawn in cherry groves.
+
+### Mountain biomes
+
+[Frost trees](#frost-tree) can rarely be found in snowy mountain biomes.
+
+### Pale garden
+
+Pale gardens are slightly lager.
+
+### Seed
+
+The world seed is modified to be resistant to any method of seed cracking.
+
+### Snow and ice
+
+Snow and ice generates not only on the top layer,
+but also on layers below that are obscured by leaves.
+This makes trees in frozen biomes much prettier.
+
+### Stronghold
+
+Strongholds generate infinitely, just like other structures.
+So you will be able to find them at approximately the same distance, no matter how far away you are from spawn.
+
+Half of strongholds are surface strongholds, which have a few special properties:
+* They may reach all the way to the surface\
+  (Sometimes they may not reach all the way in hilly or mountainous terrain)
+* When reaching the surface, they may be covered in snow, moss or vegetation
+* Water is spread from outside to inside (so rooms may be waterlogged)
+* They are larger, especially vertically, with a potential for additional libraries
+* They do not replace caves: instead, they leave open gaping holes toward caves,
+  allowing them to be spontaneously discovered and walked straight into
+
+Libraries can be made of various types of wood.
+Water fountains are occasionally lava fountains.
+Stronghold rooms sometimes contain cobwebs.
+Floors and ceilings have gaps and irregularities.
+Strongholds in snowy biomes have [snowy stone bricks](#stone-bricks).
+Walls can be made of [dirty stone bricks](#stone-bricks).
+Stronghold chests have a higher chance of containing ender pearls.
+
+### Sunflower plains
+
+Sunflowers are slightly more common.
+
+### Swamp
+
+The biome now includes [lily pads with flowers](#lily-pad-flowers), [oat reeds](#swamp-oats)
+[cattails](#cattail), [duckweed](#duckweed) and fallen trees.
+The oak trees have been replaced by [swamp trees](#swamp-tree).
+Below the water, you will find the substrate is mostly [peat](#peat).
+
+### Terrain height
+
+The absolute maximum height of generated terrain is increased from y = 256 to y = 296
+(this does not affect what the terrain looks like, only what the maximum theoretical cutoff is).
+
+### Woodland mansion
+
+Wood-including rooms, such as a bookshelves room or a tree room, can be made of various wood types.
+
+## Changes to mechanics
+
+### Books
+
+You can use color codes when writing books.
+
+### Chat
+
+Donators can chat with color codes.
+
+### Crafting
+
+Crafting book recipes are more grouped into groups where possible.
+
+### Crop growth
+
+The following crops grow/spread 20% faster:
+* Mushroom
+* Sapling
+
+The following crops grow/spread 50% faster:
+* Beetroot
+* Cactus
+* Carrot
+* Cocoa beans
+* Melon
+* Nether wart
+* Potato
+* Pumpkin
+* Sugar cane
+* Sweet berries
+* Wheat
+
+### Difficulty
+
+Zombies and illagers cannot break doors.
+Villagers always turn into zombie villagers when killed by a zombie.
+
+### Enchanting
+
+The enchanting seed is hidden from clients.
+Preview hints still work.
+
+### Entity cramming
+
+Players do not take damage from entity cramming.
+
+### Entity visibility
+
+Players are visible from an extra long distance (166 blocks),
+and even longer with the [SeeU mod](https://modrinth.com/plugin/seeu) (480 blocks).
+
+### Fire spreading
+
+Fire spreading is off.
+
+### Fireworks
+
+Fireworks do not deal damage.
+
+### Item and experience orb merging
+
+Items and experience orbs merge from larger distances:
+items from 2 blocks, experience orbs from 1.6 blocks.
+
+### Leads
+
+The lead snapping distance is increased from 12 to 14 blocks.
+
+### Mob griefing
+
+Endermen, ravagers and the ender dragon cannot break blocks.
+Entities can not break item frames or paintings.
+
+### Mob spawning
+
+Mobs are spawned per player,
+so mob spawning speed is not affected by how many other players are in the same world.
+
+### Skins
+
+You can change your skin with [SkinsRestorer](https://skinsrestorer.net/docs/features/change-skin) commands.
+
+### Snowing
+
+Snowing weather does not freeze ice or place snow.
+
+### Stonecutting
+
+Transitive stonecutting recipes (renamed to the [blockcutter](#blockcutter)) are automatically added.
+For example, if stone can be cut into stone bricks, and stone bricks can be cut into stone brick stairs,
+then stone can be cut into stone brick stairs directly.
+
+### Trident
+
+Tridents despawn after 40 minutes.
+
+### Worlds
+
+These are the regular worlds:
+* Overworld (`overworld`), the default overworld
+* Nether (`filmworld_nether_2`), the default nether
+* End (`the_end`), the default end
+
+In addition, there are several legacy worlds:
+* FuglyVille World (`nworld`), the world used when SkyDawn was the server spawn
+  (this world can be accessed via several warps, such as FuglyVille and SkyDawn)
+* CapeTown World (`neb`), the world used when CapeTown was the server spawn
+  (this world can be accessed via the CapeTown warp)
+* 2011 Rewind World (`repaulfilmworld`),
+  a version of the default overworld using the Minecraft beta 1.7 generation and same seed,
+  released during the 10-year anniversary celebration
+  (this world can be accessed by using one of the Rewind warps)
+* Old Nether (`the_nether`), the old nether world,
+  which was replaced (but not deleted) after new generation was added in Minecraft 1.16
+  (this world can only be accessed by some specific portals that still lead there)
+* Beta 1.6 World (`paulworld2`), a world used in Minecraft beta 1.6
+  (this world cannot be accessed)
+* Sky Dimension (`skydimension`),
+  a world that uses the Minecraft beta 1.7 [sky dimension](https://minecraft.wiki/w/Sky_dimension) generation
+  (this world cannot be accessed)
+
+Nether portals always lead to the default nether (or default overworld from the nether),
+and end portals always lead to the default end (or default overworld from the end).
+
+## New blocks
+
+Every block (unless mentioned otherwise) also has an item form.
+
+### Additional shapes
+
+For many blocks, new shapes have been added. These can include (different per block type):
+* Slab
+* Stairs
+* Fence
+* Wall
+* Button
+* Pressure plate
+
+These shapes are craftable using the crafting table and [blockcutter](#blockcutter).
+In some cases, buttons are crafted with a blockcutter instead of a crafting table,
+because the block already has a vanilla crafting recipe (for example oak wood, or a diamond block).
+For wool, pressure plates are crafted using carpets.
+
+Shapes inherit the properties of their full blocks, including but not limited to:
+* Breaking speed
+* Explosion resistance
+* Flammability
+* Gravity
+* Piston pushability
+* Right tool to break
+* Soul speed
+* Sounds
+
+For example, this means that you can now
+* use soul speed on slabs and stairs made of ([soul sandstone](#soul-sandstone)
+* create new redstone machines using slabs that cannot be pushed by pistons (obsidian)
+* have falling stairs made of sand
+
+The blocks that have some custom shapes include:
+* Ancient debris
+* Andesite
+* Basalt
+* Blackstone
+* Block of amethyst
+* Block of coal
+* Block of diamond
+* Block of emerald
+* Block of gold
+* Block of iron
+* Block of lapis lazuli
+* Block of netherite
+* Block of quartz
+* Block of raw copper
+* Block of raw gold
+* Block of raw iron
+* Bone block
+* Bookshelf
+* Bricks
+* Calcite
+* Chiseled quart block
+* Chiseled stone bricks
+* Cinnabar
+* Cinnabar bricks
+* Clay
+* Coarse dirt
+* Cobbled deepslate
+* Cobblestone
+* Concrete
+* Concrete powder
+* Cracked deepslate bricks
+* Cracked deepslate tiles
+* Cracked polished blackstone bricks
+* Cracked stone bricks
+* Crying obsidian
+* Cut red sandstone
+* Cut sandstone
+* Dark prismarine
+* Deepslate
+* Deepslate bricks
+* Deepslate tiles
+* Diorite
+* Dirt
+* Dripstone block
+* End stone
+* End stone bricks
+* Gilded blackstone
+* Granite
+* Gravel
+* Hay bale
+* Hyphae
+* Logs
+* Moss block
+* Mossy cobblestone
+* Mossy stone bricks
+* Netherrack
+* Nether bricks
+* Nether stems
+* Nether wart block
+* Obsidian
+* Packed mud
+* Pale moss block
+* Planks
+* Polished andesite
+* Polished basalt
+* Polished blackstone bricks
+* Polished cinnabar
+* Polished deepslate
+* Polished diorite
+* Polished granite
+* Polished sulfur
+* Polished tuff
+* Prismarine
+* Prismarine bricks
+* Purpur block
+* Purpur pillar
+* Quartz bricks
+* Quartz pillar
+* Red nether bricks
+* Red sand
+* Sand
+* Smooth basalt
+* Smooth quartz
+* Smooth red sandstone
+* Smooth sandstone
+* Stone
+* Stone bricks
+* Soul soil
+* Stained terracotta
+* Sulfur
+* Sulfur bricks
+* Terracotta
+* Tuff
+* Tuff bricks
+* Warped wart block
+* Wood
+* Wool
+
+### Azalea wood
+
+A new wood type, obtained from [azalea trees](#azalea-tree).
+
+The wood type has:
+* (Stripped) logs, including slab and stairs
+* (Stripped) wood, including slab, stairs, wall, fence, fence gate, button and pressure plate
+* Planks, including slab, stairs, wall, fence, fence gate, button and pressure plate
+* Door
+* Trapdoor
+* Bookshelf
+* Ladder
+
+### Barrels
+
+Unique barrels are added for most wood types.
+The vanilla barrel becomes the spruce barrel.
+
+### Bookshelves
+
+Unique bookshelves are added for most wood types.
+The vanilla bookshelf becomes the oak bookshelf.
+
+Bookshelves also have slabs and stairs variants, which also provide power to enchanting tables
+(with a slab providing half a blocks' worth).
+
+### Cattail
+
+A plant that grows naturally in [swamps](#swamp).
+It can be placed on dry land or in still water.
+If placed in water, it will grow so that its top is higher than the water surface.
+Up to 3 cattails can be placed within the same block.
+
+It can be cloned and grown taller with bone meal.
+Cattails can be made be fluffy by cutting their top with a sword, shears, hoe or axe.
+Cattail can be crafted into brown dye.
+
+### Charcoal block
+
+A storage block for charcoal.
+It also serves decorative uses, especially as type of ground.
+
+### Chiseled end stone bricks
+
+Two decorative variants of end stone bricks: one with an enderman and one with a dragon.
+
+### Chiseled mud bricks
+
+A fitting decorative variant of mud bricks.
+
+### Chiseled purpur
+
+Two decorative variants of purpur: one with an enderman and one with a shulker.
+
+### Chiseled quartz
+
+Two new variants of chiseled quartz:
+* Quartz spiral meander, which uses the top texture of chiseled quartz on all sides
+* Ghastly quartz, which depicts a ghast
+
+### Chiseled red nether bricks
+
+A fitting decorative variant of red nether bricks.
+
+### Colored soul fire
+
+Soul fire can be colored into any color by using a dye onto it.
+This block does not have an item form.
+
+### Dirt bricks
+
+A bricks variant of dirt.
+
+### Duckweed
+
+Duckweed is a layer covering water in [swamps](#swamp).
+It can be picked up and placed on water.
+It does not have a collision box.
+
+### Flint block
+
+A storage block for flint.
+It is highly decorative, providing an industrial look.
+
+It can also be [cut](#blockcutter) into tiles and pillar variants.
+The pillar can be placed in 6 orientations.
+
+### Flowers
+
+There are various new flowers, both short (1 block high) and tall (2 blocks high).
+All flowers can be crafted into a dye.
+Tall flowers can be cloned with bone meal.
+Bone meal used in [lavender plains](#lavender-plains) or [bluebell forests](#bluebell-forest)
+sometimes grows their respective flowers.
+
+The flowers are:
+* Short astilbe, astilbe and tall astilbe: pink flowers found in [lavender plains](#lavender-plains)
+* Bluebell: a blue flower found in [bluebell forests](#bluebell-forest)
+* Blue hydrangea: a tall blue flower found in [forests](#flowers-in-forests)
+* Fringed, twisted and tall lavender: purple flowers found in [lavender plains](#lavender-plains)
+* White fringed, twisted and tall lavender: a white variant of the above
+* Pink and white rose bush: colored variants of the regular rose bush, found in [forests](#flowers-in-forests)
+
+### Frost wood
+
+A new wood type, obtained from [frost trees](#frost-tree).
+The leaves are a snowy white, and the wood is an icy teal.
+
+The wood type has:
+* (Stripped) logs, including slab and stairs
+* (Stripped) wood, including slab, stairs, wall, fence, fence gate, button and pressure plate
+* Planks, including slab, stairs, wall, fence, fence gate, button and pressure plate
+* Door
+* Trapdoor
+* Leaves
+* Sapling
+
+Frost saplings can be placed on regular substrate,
+and on snow blocks, ice, packed ice and blue ice.
+
+### Gunpowder block
+
+A storage block for gunpowder.
+It is purely decorative.
+
+### Igneous stone variants
+
+Andesite, diorite and granite and tuff all have the following new variants:
+* Bricks
+* Chiseled bricks
+* Pillar, which can be placed in 3 orientations
+* Small bricks
+
+The small bricks are well suited for when you prefer an alternative to clay bricks.
+
+Calcite and tuff have the following new variants:
+* Polished
+* Bricks
+* Chiseled bricks
+* Pillar, which can be placed in 3 orientations
+
+The existing vanilla variants of tuff and calcite are identified as "beveled"
+whereas the custom variants are identified as "stone",
+for example: "Tuff Beveled Bricks" versus "Tuff Stone Bricks".
+
+Dripstone has the following new variants:
+* Polished
+* Bricks
+* Chiseled bricks
+* Pillar, which can be placed in 3 orientations
+
+### Ladders
+
+Unique ladders are added for most wood types.
+The vanilla ladder becomes the oak ladder.
+
+To craft a ladder of a particular type, replace the stick in the middle of the crafting recipe
+by planks fo that type.
+To compensate for the increased cost, this recipe gives 4 ladders (which is also possible for oak).
+
+### Lily pad flowers
+
+Lily pads with flowers in 4 possible colors: white, pink, blue and yellow.
+They naturally spawn in [swamps](#swamp),
+but can also be created by using bone meal on lily pads.
+When broken, they drop [lotus pistils](#lotus-pistils) (in addition to their lily pad).
+They do not have an item form.
+
+### Maple wood
+
+A new wood type, obtained from [maple trees](#maple-tree).
+
+The wood type has:
+* (Stripped) logs, including slab and stairs
+* (Stripped) wood, including slab, stairs, wall, fence, fence gate, button and pressure plate
+* Planks, including slab, stairs, wall, fence, fence gate, button and pressure plate
+* Door
+* Trapdoor
+* Bookshelf
+* 3 colors of leaves: yellow, orange and red
+* 3 saplings: one for each color of leaves
+
+### Obsidian pressure plate
+
+(Crying) obsidian pressure plates are only activated by players.
+
+### Painted planks
+
+Planks can be painted (with 1 dye and 8 planks in the crafting table) into each color.
+Each color has two variants: regular (with a more vibrant flat color)
+and abraded (with a more dull contrasted color).
+
+### Paper block
+
+A storage block for paper. It can be placed in 3 orientations.
+Paper blocks and slabs can be found in cartographer villagers' chests.
+
+### Peat
+
+A soil types found in [swamps](#swamp).
+It can be crafted from leaves (or leaf litter) and dirt.
+It is a good fuel source for furnaces.
+
+Peat can be turned to smoldering peat by lighting it with flint and steel.
+
+### Prismarine
+
+There are various new prismarine variants that can cut using a [blockcutter](#blockcutter):
+* Chiseled bricks
+* Diagonal tiles
+* Elder bricks
+* Engraved bricks
+* Scales
+* Stone bricks
+
+### Recessed bricks
+
+A variant of clay bricks, that has dark gaps instead of mortar.
+It can be cut using a [blockcutter](#blockcutter).
+
+### Rough sandstone
+
+A variant of (red/[soul](#soul-sandstone)) sandstone,
+which uses the bottom texture of regular sandstone on all sides.
+It can be cut using a [blockcutter](#blockcutter).
+
+### Sandstone bricks
+
+A bricks variant of (red/[soul](#soul-sandstone)) sandstone.
+
+### Soul sandstone
+
+A form of sandstone for soul sand.
+It comes with cut, smooth, [rough](#rough-sandstone), [bricks](#sandstone-bricks) and chiseled variants.
+They support soul speed and soul fire.
+
+### Stone bricks
+
+There are new variants of stone bricks:
+* Mossy cracked stone bricks, crafted from cracked stone bricks and a vine or moss block
+* Mossy chiseled stone bricks, crafted from chiseled stone bricks and a vine or moss block
+* Sculpted stone bricks, a variant of chiseled stone bricks that depicts a villager
+* Dirty stone bricks, crafted using stone bricks and dirt
+* Snowy stone bricks, crafted using stone bricks and a snowball or snow block
+* Infested variants of dirt and snowy stone bricks can spawn in [strongholds](#stronghold)
+
+### Swamp oats
+
+A reed that grows in swamps.
+It can be cloned using bone meal.
+It can be placed on dry land or in 1-block high still water.
+
+### Swamp wood
+
+A new wood type, obtained from [swamp trees](#swamp-tree).
+
+The wood type has:
+* (Stripped) logs, including slab and stairs
+* (Stripped) wood, including slab, stairs, wall, fence, fence gate, button and pressure plate
+* Planks, including slab, stairs, wall, fence, fence gate, button and pressure plate
+* Door
+* Trapdoor
+* Bookshelf
+* Ladder
+* Leaves
+* Sapling
+
+### Thatch
+
+A decorative variant of hay bales that doesn't include the red twine, crafted using 2x2 wheat.
+
+### Warden chiseled deepslate
+
+An extra decorative variant of chiseled deepslate.
+
+### Wisteria
+
+A hanging plant, that can be placed below almost any block.
+It can be extended by placing additional wisteria below, or by using bone meal on it.
+It is found naturally hanging below [wisteria trees](#wisteria-tree).
+Wisteria can be crafted into dye.
+
+### Wisteria litter
+
+A colorful variant of leaf litter that is found below [wisteria trees](#wisteria-tree).
+It can be [placed on water](#water-cover).
+It can be crafted into dye.
+
+### Wisteria leaves
+
+A variant of oak leaves, adorned with violet flowers.
+It is found naturally as part of [wisteria trees](#wisteria-tree).
+When broken, it sometimes drops a [wisteria sapling](#wisteria-sapling).
+
+### Wisteria sapling
+
+A sapling that grows a [wisteria tree](#wisteria-tree).
+
+### Wither bone block
+
+A dark variant of the regular bone block.
+It can be smelted from a regular block.
+
+## New items
+
+All items have a custom name in English.
+Other languages (currently Chinese, Dutch, French, German, Japanese and Turkish) are still incomplete.
+
+### Lotus pistils
+
+Lotus pistils are obtained from [lily pad flowers](#lily-pad-flowers).
+They currently have no use apart from composting.
+
+## New biomes
+
+### Bluebell forest
+
+The bluebell forest is a variation of the regular forest
+that is densely packed with [bluebell flowers](#flowers),
+has winding paths and an increased chance of beehives.
+
+### Frost forest
+
+Full of [frost trees](#frost-tree) and the occasional ice spike.
+
+### Lavender plains
+
+A variation of regular plains
+that are densely covered in a palette of [astilbe, lavender and white lavender](#flowers).
+
+### Orange forest
+
+The orange forest is a variation of the dappled forest
+that includes [maple trees](#maple-tree), additional green trees and more grass.
+The forest floor is slightly darker than the dappled forest.
+
+## New world features and structures
+
+## New world features
+
+### Frost tree
+
+A tree made out of [frost wood](#frost-wood).
+Its wood is not flammable.
+They can be found commonly in [frost forests](#frost-forest), but also rarely in some other snowy biomes.
+They can also be grown using a frost sapling.
+
+### Graveyard
+
+The graveyard structure occasionally spawns in [swamps](#swamp).
+
+### Logs
+
+Piles of logs generate occasionally.
+They are accompanied by a chest containing mostly logs and saplings.
+
+### Maple tree
+
+A large tree made out of [maple wood](#maple-wood), and with yellow, orange or red maple leaves.
+Each color of leaves has its own sapling.
+They can be found in [orange forests](#orange-forest).
+
+### Oasis
+
+The oasis structure occasionally spawns in deserts.
+
+### Small camps
+
+Various types of small camps with campfires generate,
+some with and some without chests.
+
+### Small ruins
+
+Various shapes of small ruins generate,
+typically made of stone bricks.
+
+### Statues
+
+Various ancient statues can generate.
+
+### Stonehenge
+
+Stonehenge is a structure consisting of some stone pillars, with basic loot
+in a chest and suspicious gravel.
+The suspicious gravel rarely contains the Relic music disc.
+
+### Swamp tree
+
+A variation on the vanilla oak tree found in swamps. It is made of [swamp wood](#swamp-wood).
+They can be found in [swamps](#swamp).
+They can also be grown using a swamp sapling.
+
+### Well
+
+Small wells generate in various biomes,
+with a warm, regular and cold variant.
+The well is lit up by a copper lantern.
+
+### Wisteria tree
+
+Wisteria trees are a variant of oak trees.
+Their foliage is made up mostly oak leaves, with some [wisteria leaves](#wisteria-leaves).
+Below their leaves and logs hang branches of [wisteria](#wisteria).
+Below them, the ground is covered with [wisteria litter](#wisteria-litter).
+When generated naturally, wisteria trees have a very high chance of holding a bee nest.
+They can also be grown from [wisteria saplings](#wisteria-sapling).)
+
+### Wood barn ruin
+
+The wood barn ruin is an abandoned barn.
+It contains a barrel and chest with some loot.
+
+## Server features
+
+### Anti-grief
+
+CoreProtect logs all changes, and can be used to roll back.
+
+### Images in item frames
+
+Images can be placed into item frames with the [ImageFrame](https://modrinth.com/plugin/imageframe) plugin.
+This feature is subject to change if incompatibilities or issues arise.
+
+

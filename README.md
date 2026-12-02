@@ -2,7 +2,11 @@
 
 This repository contains the full SuCraft source code.
 
-It consists of multiple modules in their own directory, with different purposes:
+All features are listed [here](docs/Features.md).
+
+## Structure
+
+The file structure consists of multiple modules in their own directory, with different purposes:
 
 - `bukkit-plugins`\
   The code for the Bukkit plugins used on the server.
@@ -11,6 +15,9 @@ It consists of multiple modules in their own directory, with different purposes:
 - `scaffolding`\
   Scripts to set up, update and start the full server infrastructure from scratch,
   which includes all configuration files (such as for plugins).
+- `development`\
+  Files that are not used on the server, but that were used in development,
+  such as draft textures or scripts used to generate files for the server.
 
 ## Setting up
 

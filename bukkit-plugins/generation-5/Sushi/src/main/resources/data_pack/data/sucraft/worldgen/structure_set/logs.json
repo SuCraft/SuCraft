@@ -15,7 +15,7 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "separation": 2,
+    "separation": 1,
     "spacing": 50,
     "salt": 989581,
     "predicate": "sucraft:no_water"

@@ -17,6 +17,7 @@ else
         Linux)
             # Linux: open two separate GNOME Terminal windows.
             echo "Please install screen"
+            exit 1
             ;;
 
         *)

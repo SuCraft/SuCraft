@@ -91,7 +91,7 @@ If you use WSL, follow the instructions for Linux below.
    * In IntelliJ, click **File** > **New** > **Project from Version Control...**
    * In the **URL**, enter `https://github.com/SuCraft/Sucraft.git`
    * In the **Directory**, choose a folder to clone the code to\
-     (for example: `C:/Users/Martijn/Documents/SuCraft`)\
+     For example, on Linux or macOS, this can be `~/sucraft`\
      For Windows users only:
      * Windows runs into issues with long paths.\
        So, you must enable long paths, or prevent long paths.
@@ -100,23 +100,55 @@ If you use WSL, follow the instructions for Linux below.
          ```powershell
          New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
          ```
-         You may need to restart Windows for the change to have effect.
+         You may need to restart Windows for the change to have effect.\
+         Afterward, you can choose any directory you like to clone to,
+         for example `C:/Users/Martijn/Documents/SuCraft`.\
+         If you still run into problems (typically, a task will fail and you will see a `git commit` error somewhere),
+         delete the cloned repository and then follow the alternative solution to prevent long paths below.
        * Alternatively, to prevent long paths:
          * Clone the repository into a very short path (like `C:/su`)
-         * Create a symlink from `<repo root>/minecraft-server-software/./gradle/caches/repo`\
-           to a very short path, like `C:/su-r`\
-           You can create a symlink from `a` to `b` by starting a terminal with admin permissions and executing
-           `mklink /D a b` where `a` and `b` should use backslashes (`\`) instead of forward slashes (`/`)).\
-           For example, if you cloned the repository to `C:/su`, you need to run:
-           ```
-           mklink /D C:\su\minecraft-server-software\.gradle\caches\repo C:\su-r
-           ```
-         * Create a symlink from `<repo root>/minecraft-server-software/./gradle/caches/upstreams`\
-           to a very short path, like `C:/su-u`\
-           For example, if you cloned the repository to `C:/su`, you need to run:
-           ```
-           mklink /D C:\su\minecraft-server-software\.gradle\caches\upstreams C:\su-u
-           ```
+         * Create sylinks for the `repo` and `upstreams` directories (see the 2 steps below).\
+           For both directories, example commands are provided.
+           > *Background info*:
+           >
+           > You can create a symlink from `a` to `b`
+           > by starting a `cmd` command prompt with admin permissions and executing
+           > ```
+           > mkdir <parent of a>
+           > ```
+           > ```
+           > mkdir b
+           > ```
+           > ```
+           > mklink /D a b
+           > ```
+           > where `a` and `b` should use backslashes (`\`) instead of forward slashes (`/`)).
+           1. Create a symlink from `<repo root>/minecraft-server-software/./gradle/caches/repo`\
+              to a very short path, like `C:/su-r`\
+              \
+              For example, if you cloned the repository to `C:/su`, you need to run\
+              (in a `cmd` command prompt with admin permissions):
+              ```
+              mkdir C:\su\minecraft-server-software\.gradle\caches
+              ```
+              ```
+              mkdir C:\su-r
+              ```
+              ```
+              mklink /D C:\su\minecraft-server-software\.gradle\caches\repo C:\su-r
+              ```
+           1. Create a symlink from `<repo root>/minecraft-server-software/./gradle/caches/upstreams`\
+              to a very short path, like `C:/su-u`\
+              For example, if you cloned the repository to `C:/su`, you need to run:
+              ```
+              mkdir C:\su\minecraft-server-software\.gradle\caches\paperweight
+              ```
+              ```
+              mkdir C:\su-u
+              ```
+              ```
+              mklink /D C:\su\minecraft-server-software\.gradle\caches\paperweight\upstreams C:\su-u
+              ```
    * Click **Clone**
    * When a popup appears, click **Trust Project**
 1. Wait for the project to be imported.\

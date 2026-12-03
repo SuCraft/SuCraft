@@ -15,6 +15,11 @@ import java.util.zip.ZipFile
 import kotlin.collections.filter
 
 val isWindows = System.getProperty("os.name").lowercase().contains("win")
+val isMac = System.getProperty("os.name").lowercase().contains("mac")
+val runDatagenWithXVFB = !isWindows && !isMac && providers.exec { // Check if xvfb exists, only if on Linux
+    commandLine("sh", "-c", "command -v xvfb-run")
+    isIgnoreExitValue = true
+}.result.get().exitValue == 0
 
 fun JsonArray.insert(index: Int, element: JsonElement) {
     if (index == size()) {
@@ -137,7 +142,7 @@ val generateResources by tasks.registering {
 val runDatagen = tasks.register<Exec>("runDatagen") {
     group = "data generation"
     workingDir = file("../../..")
-    commandLine("./gradlew${if (isWindows) ".bat" else ""}", ":plugins:Sushi:datagen:runDatagen") // Windows
+    commandLine(*((if (runDatagenWithXVFB) arrayOf("xvfb-run", "-a") else emptyArray()) + arrayOf("./gradlew${if (isWindows) ".bat" else ""}", ":plugins:Sushi:datagen:runDatagen"))) // Windows
 }
 
 tasks {

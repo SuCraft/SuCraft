@@ -215,7 +215,7 @@ tasks.register("viewSpoutPaperFolder") {
 
         // Commit
         runGit("add", ".", inSub = true)
-        runGit("commit", "-a", "-m", "\"spout\"", "--allow-empty", inSub = true)
+        runGit("commit", "-a", "-m", "\"spout\"", "--allow-empty", "--author=\"No-one <noone@nowhere.com>\"", inSub = true)
 
     }
 }

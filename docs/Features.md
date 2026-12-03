@@ -187,6 +187,14 @@ when not visible.
 
 ## Changes to items
 
+### Bow
+
+Bows can be enchanted with looting.
+
+### Crossbow
+
+Crossbows can be enchanted with looting.
+
 ### Despawning
 
 Despawning times are modified:
@@ -197,10 +205,34 @@ Despawning times are modified:
 * Valuable items (such as filled maps or sniffer eggs): 1 hour
 * Very valuable items (such as diamonds or netherite): over 3 years
 
+### Elytra
+
+An elytra can be enchanted with thorns and every type of protection.
+
+### Hoe
+
+Hoes can be enchanted with bane of arthropods, fire aspect, knockback, sharpness and smite.
+
 ### Minecart
 
 Minecarts with a block can be crafted by combining the recipe of the minecart (5 iron ingot)
 with the block in the middle.
+
+### Pickaxe
+
+Pickaxes can be enchanted with bane of arthropods, fire aspect, knockback, sharpness and smite.
+
+### Shovel
+
+Shovels can be enchanted with bane of arthropods, fire aspect, knockback, sharpness and smite.
+
+### Sword
+
+Swords can be enchanted with efficiency, fortune and silk touch.
+
+### Trident
+
+Tridents can be enchanted with looting.
 
 ## Changes to world generation
 

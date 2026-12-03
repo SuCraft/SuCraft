@@ -1515,9 +1515,7 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                         addProperty("from_coordinate", 270)
                         addProperty("to_coordinate", 296)
                     }
-            }/* + includedVanillaJSONObjectFileMutated(
-                "minecraft/worldgen/density_function/overworld/factor.json"
-            ) {
+            }/* + includedVanillaJSONObjectFileMutated("minecraft/worldgen/density_function/overworld/factor.json") {
                 fun multiplyValues(obj: JsonElement, factor: Double) {
                     if (obj.isJsonObject) {
                         obj.asJsonObject.keySet().forEach { key ->
@@ -1542,7 +1540,43 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                 for (i in 2 until points.size()) {
                     multiplyValues(points[i], 0.85)
                 }
-            }*/
+            }*/ + listOf(
+                "bane_of_arthropods" to listOf("#minecraft:hoes", "#minecraft:pickaxes", "#minecraft:shovels"),
+                "blast_protection" to listOf("minecraft:elytra"),
+                "efficiency" to listOf("#minecraft:swords"),
+                "fire_aspect" to listOf("#minecraft:hoes", "#minecraft:pickaxes", "#minecraft:shovels"),
+                "fire_protection" to listOf("minecraft:elytra"),
+                "fortune" to listOf("#minecraft:swords"),
+                "knockback" to listOf("#minecraft:hoes", "#minecraft:pickaxes", "#minecraft:shovels"),
+                "looting" to listOf("#minecraft:enchantable/bow", "#minecraft:enchantable/crossbow", "#minecraft:enchantable/trident"),
+                "projectile_protection" to listOf("minecraft:elytra"),
+                "protection" to listOf("minecraft:elytra"),
+                "sharpness" to listOf("#minecraft:hoes", "#minecraft:pickaxes", "#minecraft:shovels"),
+                "silk_touch" to listOf("#minecraft:swords"),
+                "smite" to listOf("#minecraft:hoes", "#minecraft:pickaxes", "#minecraft:shovels"),
+                "thorns" to listOf("minecraft:elytra"),
+            ).flatMap { (name, additionalValues) ->
+                var originalSupportedItems: String? = null
+                listOf(
+                    includedVanillaJSONObjectFileMutated("minecraft/enchantment/$name.json") {
+                        originalSupportedItems = get("supported_items").asString
+                        addProperty("supported_items", "#sucraft:enchantable/$name")
+                        if (!has("primary_items")) {
+                            addProperty("primary_items", originalSupportedItems)
+                        }
+                    },
+                    includedVanillaJSONObjectFileMutated(
+                        "minecraft/tags/item/swords.json", // Just used as a template
+                        "sucraft/tags/item/enchantable/$name.json"
+                    ) {
+                        getAsJsonArray("values").apply {
+                            removeAll { true }
+                            add(originalSupportedItems)
+                            additionalValues.forEach(this::add)
+                        }
+                    }
+                )
+            }
         )
     }
 }

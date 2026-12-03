@@ -7,7 +7,7 @@ plugins {
     id("io.papermc.paperweight.patcher") version "2.0.0-beta.24"
 }
 
-val cachedSpoutRepoPath = "./gradlew/caches/repo"
+val cachedSpoutRepoPath = "./gradle/caches/repo"
 
 paperweight {
     upstreams.register("spout") {

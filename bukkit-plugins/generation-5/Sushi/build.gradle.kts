@@ -16,10 +16,10 @@ import kotlin.collections.filter
 
 val isWindows = System.getProperty("os.name").lowercase().contains("win")
 val isMac = System.getProperty("os.name").lowercase().contains("mac")
-val runDatagenWithXVFB = !isWindows && !isMac && providers.exec { // Check if xvfb exists, only if on Linux
+val runDatagenWithXVFB = false/*!isWindows && !isMac && providers.exec { // Check if xvfb exists, only if on Linux
     commandLine("sh", "-c", "command -v xvfb-run")
     isIgnoreExitValue = true
-}.result.get().exitValue == 0
+}.result.get().exitValue == 0*/
 
 fun JsonArray.insert(index: Int, element: JsonElement) {
     if (index == size()) {

@@ -213,8 +213,7 @@ val targetFiles = arrayListOf(
     FileToUpdateByGradleTask(
         "minecraft-server/plugins/Sushi.jar",
         "bukkit-plugins/generation-5/Sushi/build/libs/Sushi-0.1-SNAPSHOT-all.jar",
-        ":plugins:Sushi:shadowJar",
-        alwaysUpdate = true
+        ":plugins:Sushi:shadowJar"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/ColorText.jar",

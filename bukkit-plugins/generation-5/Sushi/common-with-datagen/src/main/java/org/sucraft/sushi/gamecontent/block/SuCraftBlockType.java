@@ -96,7 +96,7 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntSupplier;
-import java.util.function.Supplier;
+import java.util.function.Supplier;import java.util.stream.Stream;
 
 public final class SuCraftBlockType implements ItemLike {
 
@@ -117,8 +117,8 @@ public final class SuCraftBlockType implements ItemLike {
         public final boolean definedByCode;
         private List<Consumer<BlockTypeRegistryEntryBuilderNMS>> blockBuilding = new ArrayList<>();
         public @Nullable BiConsumer<SuCraftBlockType, Block> postConstruction;
-        public List<Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS>> blockStateMappingMacroBuilding = new ArrayList<>(1);
-        public List<Consumer<BlockStateMappingRegistryEntryNMS.Builder>> blockStateMappingBuilders = new ArrayList<>(0);
+        public List<Supplier<List<Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS>>>> blockStateMappingMacroBuilding = new ArrayList<>(1);
+        public List<Supplier<List<Consumer<BlockStateMappingRegistryEntryNMS.Builder>>>> blockStateMappingBuilders = new ArrayList<>(0);
         private @Nullable Function<BlockBehaviour.Properties, Block> constructorForDataGeneration = Block::new;
         private List<Consumer<CollectedFactories>> dataGenerating = new ArrayList<>();
         private @Nullable Consumer<Models.CollectedFactory> dataGeneratingModel;
@@ -503,30 +503,31 @@ public final class SuCraftBlockType implements ItemLike {
         return this.properties(() -> BlockBehaviour.Properties.ofFullCopy(block));
     }
 
-    public void applyToBlockStateMappingMacroBuilder(BlockStateMappingMacroRegistryEntryBuilderNMS builder) {
+    public List<Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS>> computeBlockStateMappingMacroBuilding() {
         var builderData = this.builderData();
         if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        builderData.blockStateMappingMacroBuilding.forEach(it -> it.accept(builder));
+        var result = builderData.blockStateMappingMacroBuilding.stream().flatMap(it -> it.get().stream()).toList();
         builderData.blockStateMappingMacroBuilding = null;
+        return result;
     }
 
-    public void applyToBlockStateMappingBuilder(BlockStateMappingRegistryEntryNMS.Builder builder, int i) {
+    public SuCraftBlockType blockStateMappingMacroBuildLater(Supplier<List<Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS>>> builderConsumersSupplier) {
         var builderData = this.builderData();
         if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        builderData.blockStateMappingBuilders.get(i).accept(builder);
+        builderData.blockStateMappingMacroBuilding.add(builderConsumersSupplier);
+        return this;
+    }
+
+    public SuCraftBlockType blockStateMappingMacroBuildLater(Function<Block, List<Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS>>> builderConsumersFunction) {
+        return this.blockStateMappingMacroBuildLater(() -> builderConsumersFunction.apply(this.getNMS()));
     }
 
     public SuCraftBlockType blockStateMappingMacroBuild(Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS> builderConsumer) {
-        var builderData = this.builderData();
-        if (!builderData.definedByCode) {
-            throw new IllegalStateException();
-        }
-        builderData.blockStateMappingMacroBuilding.add(builderConsumer);
-        return this;
+        return this.blockStateMappingMacroBuildLater(() -> List.of(builderConsumer));
     }
 
     public SuCraftBlockType macro(Supplier<BlockStateMappingMacro> macro) {
@@ -599,13 +600,31 @@ public final class SuCraftBlockType implements ItemLike {
         ));
     }
 
-    public SuCraftBlockType blockStateMappingAdd(Consumer<BlockStateMappingRegistryEntryNMS.Builder> builderConsumer) {
+    public List<Consumer<BlockStateMappingRegistryEntryNMS.Builder>> computeBlockStateMappingBuilding() {
         var builderData = this.builderData();
         if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        builderData.blockStateMappingBuilders.add(builderConsumer);
+        var result = builderData.blockStateMappingBuilders.stream().flatMap(it -> it.get().stream()).toList();
+        builderData.blockStateMappingBuilders = null;
+        return result;
+    }
+
+    public SuCraftBlockType blockStateMappingAddLater(Supplier<List<Consumer<BlockStateMappingRegistryEntryNMS.Builder>>> builderConsumersSupplier) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
+            throw new IllegalStateException();
+        }
+        builderData.blockStateMappingBuilders.add(builderConsumersSupplier);
         return this;
+    }
+
+    public SuCraftBlockType blockStateMappingAddLater(Function<Block, List<Consumer<BlockStateMappingRegistryEntryNMS.Builder>>> builderConsumersFunction) {
+        return this.blockStateMappingAddLater(() -> builderConsumersFunction.apply(this.getNMS()));
+    }
+
+    public SuCraftBlockType blockStateMappingAdd(Consumer<BlockStateMappingRegistryEntryNMS.Builder> builderConsumer) {
+        return this.blockStateMappingAddLater(() -> List.of(builderConsumer));
     }
 
     public SuCraftBlockType blockStateMappingAdd(BiConsumer<Block, BlockStateMappingRegistryEntryNMS.Builder> builderConsumer) {
@@ -1205,16 +1224,12 @@ public final class SuCraftBlockType implements ItemLike {
             factory.addBlockLeafLitter(this.getNMS(), tinted)
         );
         this.dataGenerateBlockLootTable((block, factory) -> factory.add(provider -> provider.add(block, provider::createSegmentedBlockDrops)));
-        this.update(blockType -> {
-            if (!DataGenerationFlag.isDataGeneration) {
-                blockType.getNMS().getStateDefinition().getPossibleStates().forEach(state ->
-                    blockType.blockStateMappingAdd((block, builder) -> {
-                        builder.setFromNMS(state);
-                        builder.setToNMS(fallback.defaultBlockState().withPropertiesOf(state));
-                    })
-                );
-            }
-        });
+        this.blockStateMappingAddLater(block ->
+            block.getStateDefinition().getPossibleStates().stream().map(state -> (Consumer<BlockStateMappingRegistryEntryNMS.Builder>) (builder -> {
+                builder.setFromNMS(state);
+                builder.setToNMS(fallback.defaultBlockState().withPropertiesOf(state));
+            })).toList()
+        );
         this.dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS, BlockTags.REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES, BlockTags.REPLACEABLE_BY_MUSHROOMS, BlockTags.INSIDE_STEP_SOUND_BLOCKS);
         this.compostable(ContextIntProviders.COMPOSTABLE_LOW);
         this.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS);

@@ -15,15 +15,14 @@ public final class CustomItemStackMappingAdder {
     public static void register(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.ITEM_STACK_MAPPING.compose(), event -> {
             Arrays.stream(SuCraftItems.types()).forEach(item -> {
-                var builderData = item.builderData();
-                if (builderData.itemStackMappingBuilders != null) {
-                    for (int i = 0; i < builderData.itemStackMappingBuilders.size(); i++) {
+                if (item.builderData().itemStackMappingBuilders != null) {
+                    var building = item.computeItemStackMappingBuilding();
+                    for (int i = 0; i < building.size(); i++) {
                         int finalI = i;
-                        event.registry().register(builderData.itemStackMappingBuilders.size() == 1 ? item.mappingRegistryKey() : item.mappingRegistryKey(i), builder ->
-                            item.applyToItemStackMappingBuilder((ItemStackMappingRegistryEntryNMS.Builder) builder, finalI)
-                        );
+                        event.registry().register(building.size() == 1 ? item.mappingRegistryKey() : item.mappingRegistryKey(i), builder -> {
+                            building.get(finalI).accept((ItemStackMappingRegistryEntryNMS.Builder) builder);
+                        });
                     }
-                    builderData.itemStackMappingBuilders = null;
                 }
             });
         });

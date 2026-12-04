@@ -11,7 +11,7 @@
     {
       "type": "noise_based_count",
       "noise_factor": 700,
-      "noise_offset": -0.7,
+      "noise_offset": -0.71,
       "noise_to_count_ratio": 1
     },
     {

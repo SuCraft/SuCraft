@@ -71,6 +71,7 @@ import org.sucraft.sushi.gamecontent.common.SuCraftBlockItemTags;
 import org.sucraft.sushi.gamecontent.item.SuCraftItems;
 import org.sucraft.sushi.gamecontent.technical.SuCraftContextIntProviders;
 import org.sucraft.sushi.gamecontent.worldgen.tree.SuCraftTreeGrowers;
+import spout.api.clientview.packetmapping.blockstate.registry.BlockStateMappingRegistryEntryNMS;
 import spout.gamecontent.builtin.block.BreathingAmphibiousStalkedPlantStalkBlock;
 import spout.gamecontent.builtin.block.BreathingAmphibiousStalkedPlantTopBlock;
 import spout.gamecontent.builtin.block.CattailStalkBlock;
@@ -87,6 +88,7 @@ import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -159,16 +161,12 @@ public final class SuCraftBlocks {
             .sound(SoundType.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.XZ)
-        ).update(blockType -> {
-            if (!DataGenerationFlag.isDataGeneration) {
-                BlockStateProperties.WATERLOGGED.getPossibleValues().forEach(waterlogged ->
-                    blockType.blockStateMappingAdd((block, builder) -> {
-                        builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(BlockStateProperties.WATERLOGGED) == waterlogged).toList());
-                        builder.setToNMS(Blocks.STAINED_GLASS_PANE.green().defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, waterlogged));
-                    })
-                );
-            }
-        })
+        ).blockStateMappingAddLater(block ->
+            BlockStateProperties.WATERLOGGED.getPossibleValues().stream().map(waterlogged -> (Consumer<BlockStateMappingRegistryEntryNMS.Builder>) (builder -> {
+                builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(BlockStateProperties.WATERLOGGED) == waterlogged).toList());
+                builder.setToNMS(Blocks.STAINED_GLASS_PANE.green().defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, waterlogged));
+            })).toList()
+        )
         .flammableLikeFlower();
 
     public static final SuCraftBlockType CATTAIL_TOP = blockTypeWithoutItem("cattail_top")
@@ -188,18 +186,14 @@ public final class SuCraftBlocks {
             .sound(SoundType.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.XZ)
-        ).update(blockType -> {
-            if (!DataGenerationFlag.isDataGeneration) {
-                CattailTopBlock.COUNT.getPossibleValues().forEach(count ->
-                    CattailTopBlock.FLUFFY.getPossibleValues().forEach(fluffy ->
-                        blockType.blockStateMappingAdd((block, builder) -> {
-                            builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(CattailTopBlock.COUNT) == count && state.getValue(CattailTopBlock.FLUFFY) == fluffy).toList());
-                            builder.setToNMS((fluffy ? Blocks.CANDLE : Blocks.DYED_CANDLE.brown()).defaultBlockState().setValue(CandleBlock.WATERLOGGED, false).setValue(CandleBlock.CANDLES, count).setValue(CandleBlock.LIT, false));
-                        })
-                    )
-                );
-            }
-        })
+        ).blockStateMappingAddLater(block ->
+            CattailTopBlock.COUNT.getPossibleValues().stream().flatMap(count ->
+                CattailTopBlock.FLUFFY.getPossibleValues().stream().map(fluffy -> (Consumer<BlockStateMappingRegistryEntryNMS.Builder>) (builder -> {
+                    builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(CattailTopBlock.COUNT) == count && state.getValue(CattailTopBlock.FLUFFY) == fluffy).toList());
+                    builder.setToNMS((fluffy ? Blocks.CANDLE : Blocks.DYED_CANDLE.brown()).defaultBlockState().setValue(CandleBlock.WATERLOGGED, false).setValue(CandleBlock.CANDLES, count).setValue(CandleBlock.LIT, false));
+                }))
+            ).toList()
+        )
         .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
         .flammableLikeFlower();
 
@@ -306,16 +300,12 @@ public final class SuCraftBlocks {
             .sound(SoundType.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.XZ)
-        ).update(blockType -> {
-            if (!DataGenerationFlag.isDataGeneration) {
-                BlockStateProperties.WATERLOGGED.getPossibleValues().forEach(waterlogged ->
-                    blockType.blockStateMappingAdd((block, builder) -> {
-                        builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(BlockStateProperties.WATERLOGGED) == waterlogged).toList());
-                        builder.setToNMS(waterlogged ? Blocks.TALL_SEAGRASS.defaultBlockState().setValue(TallSeagrassBlock.HALF, DoubleBlockHalf.LOWER) : Blocks.TALL_DRY_GRASS.defaultBlockState());
-                    })
-                );
-            }
-        })
+        ).blockStateMappingAddLater(block ->
+            BlockStateProperties.WATERLOGGED.getPossibleValues().stream().map(waterlogged -> (Consumer<BlockStateMappingRegistryEntryNMS.Builder>) (builder -> {
+                builder.setFromNMS(block.getStateDefinition().getPossibleStates().stream().filter(state -> state.getValue(BlockStateProperties.WATERLOGGED) == waterlogged).toList());
+                builder.setToNMS(waterlogged ? Blocks.TALL_SEAGRASS.defaultBlockState().setValue(TallSeagrassBlock.HALF, DoubleBlockHalf.LOWER) : Blocks.TALL_DRY_GRASS.defaultBlockState());
+            })).toList()
+        )
         .flammableLikeFlower();
 
     public static final SuCraftBlockType SWAMP_OATS_TOP = blockTypeWithoutItem("swamp_oats_top")
@@ -339,14 +329,13 @@ public final class SuCraftBlocks {
             .sound(SoundType.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.XZ)
-        ).update(blockType -> {
-            if (!DataGenerationFlag.isDataGeneration) {
-                blockType.blockStateMappingAdd((block, builder) -> {
-                    builder.setFromEveryStateOfNMS(block);
-                    builder.setToNMS(Blocks.TALL_DRY_GRASS.defaultBlockState());
-                });
-            }
-        })
+        )
+        .blockStateMappingAddLater(block -> List.of(
+            builder -> {
+                builder.setFromEveryStateOfNMS(block);
+                builder.setToNMS(Blocks.TALL_DRY_GRASS.defaultBlockState());
+            })
+        )
         .dataGenerateBlockLootTableForDrop(SuCraftItems.SWAMP_OATS::getNMS)
         .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
         .flammableLikeFlower();
@@ -386,14 +375,12 @@ public final class SuCraftBlocks {
             .offsetType(BlockBehaviour.OffsetType.NONE)
         )
         .dataGenerateBlockLootTableForDropSelf()
-        .update(blockType -> {
-            if (!DataGenerationFlag.isDataGeneration) {
-                blockType.blockStateMappingAdd((block, builder) -> {
-                    builder.setFromEveryStateOfNMS(block);
-                    builder.setToNMS(Blocks.LILAC.defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-                });
-            }
-        })
+        .blockStateMappingAddLater(block -> List.of(
+            builder -> {
+                builder.setFromEveryStateOfNMS(block);
+                builder.setToNMS(Blocks.LILAC.defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
+            })
+        )
         .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
         .dataGenerateTag(BlockTags.BEE_ATTRACTIVE)
         .dataGenerateTag(BlockItemTags.FLOWERS)

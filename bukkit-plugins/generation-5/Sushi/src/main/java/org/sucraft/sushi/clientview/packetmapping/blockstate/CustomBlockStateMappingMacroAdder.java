@@ -18,7 +18,7 @@ public final class CustomBlockStateMappingMacroAdder {
                 var builderData = block.builderData();
                 if (builderData.blockStateMappingMacroBuilding != null && !builderData.blockStateMappingMacroBuilding.isEmpty()) {
                     event.registry().register(block.mappingMacroRegistryKey(), builder ->
-                        block.applyToBlockStateMappingMacroBuilder((BlockStateMappingMacroRegistryEntryBuilderNMS) builder)
+                        block.computeBlockStateMappingMacroBuilding().forEach(it -> it.accept((BlockStateMappingMacroRegistryEntryBuilderNMS) builder))
                     );
                 }
             });

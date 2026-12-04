@@ -31,8 +31,8 @@ If you use WSL, follow the instructions for Linux below.
    (*must be JDK*, and versions other than 25 may not work)
    * Windows: in Windows Terminal or PowerShell run\
      `winget install EclipseAdoptium.Temurin.25.JDK`
-   * Linux:\
-     `sudo apt-get install -y openjdk-25-jdk`
+   * Linux (Debian):\
+     `sudo apt install -y openjdk-25-jdk`
    * macOS:\
      `brew install openjdk@25`\
 \
@@ -47,7 +47,7 @@ If you use WSL, follow the instructions for Linux below.
 1. Install Git
    * Windows: [Download](https://gitforwindows.org/)\
      _Note_: you should also have Git Bash. The download link above includes it.
-   * Linux:\
+   * Linux (Debian):\
      `sudo apt install git`
    * macOS:\
      `brew install git`\
@@ -71,7 +71,7 @@ If you use WSL, follow the instructions for Linux below.
      ```powershell
      scoop install main/maven
      ```
-   * Linux:\
+   * Linux (Debian):\
      `sudo apt install maven`
    * macOS:\
      `brew install maven`\

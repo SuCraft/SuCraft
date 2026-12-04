@@ -15,15 +15,14 @@ public final class CustomBlockStateMappingAdder {
     public static void register(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.BLOCK_STATE_MAPPING.compose(), event -> {
             Arrays.stream(SuCraftBlocks.types()).forEach(block -> {
-                var builderData = block.builderData();
-                if (builderData.blockStateMappingBuilders != null) {
-                    for (int i = 0; i < builderData.blockStateMappingBuilders.size(); i++) {
+                if (block.builderData().blockStateMappingBuilders != null) {
+                    var building = block.computeBlockStateMappingBuilding();
+                    for (int i = 0; i < building.size(); i++) {
                         int finalI = i;
-                        event.registry().register(builderData.blockStateMappingBuilders.size() == 1 ? block.mappingRegistryKey() : block.mappingRegistryKey(i), builder -> {
-                            block.applyToBlockStateMappingBuilder((BlockStateMappingRegistryEntryNMS.Builder) builder, finalI);
+                        event.registry().register(building.size() == 1 ? block.mappingRegistryKey() : block.mappingRegistryKey(i), builder -> {
+                            building.get(finalI).accept((BlockStateMappingRegistryEntryNMS.Builder) builder);
                         });
                     }
-                    builderData.blockStateMappingBuilders = null;
                 }
             });
         });

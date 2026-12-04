@@ -57,7 +57,7 @@ public final class SuCraftItemType implements ItemLike {
         public final boolean definedByCode;
         private List<Consumer<ItemTypeRegistryEntryBuilderNMS>> itemBuilding = new ArrayList<>();
         public @Nullable BiConsumer<SuCraftItemType, Item> postConstruction;
-        public List<Consumer<ItemStackMappingRegistryEntryNMS.Builder>> itemStackMappingBuilders = new ArrayList<>(0);
+        public List<Supplier<List<Consumer<ItemStackMappingRegistryEntryNMS.Builder>>>> itemStackMappingBuilders = new ArrayList<>(0);
         private @Nullable Function<Item.Properties, Item> constructorForDataGeneration = Item::new;
         private List<Consumer<CollectedFactories>> dataGenerating = new ArrayList<>();
         private @Nullable Consumer<Models.CollectedFactory> dataGeneratingModel;
@@ -237,25 +237,35 @@ public final class SuCraftItemType implements ItemLike {
         return this.properties(properties -> properties.component(DataComponents.COMPOSTABLE, new Compostable(layers)));
     }
 
-    public SuCraftItemType itemStackMappingAdd(Consumer<ItemStackMappingRegistryEntryNMS.Builder> builderConsumer) {
+    public List<Consumer<ItemStackMappingRegistryEntryNMS.Builder>> computeItemStackMappingBuilding() {
         var builderData = this.builderData();
         if (!builderData.definedByCode) {
             throw new IllegalStateException();
         }
-        builderData.itemStackMappingBuilders.add(builderConsumer);
+        var result = builderData.itemStackMappingBuilders.stream().flatMap(it -> it.get().stream()).toList();
+        builderData.itemStackMappingBuilders = null;
+        return result;
+    }
+
+    public SuCraftItemType itemStackMappingAddLater(Supplier<List<Consumer<ItemStackMappingRegistryEntryNMS.Builder>>> builderConsumersSupplier) {
+        var builderData = this.builderData();
+        if (!builderData.definedByCode) {
+            throw new IllegalStateException();
+        }
+        builderData.itemStackMappingBuilders.add(builderConsumersSupplier);
         return this;
+    }
+
+    public SuCraftItemType itemStackMappingAddLater(Function<Item, List<Consumer<ItemStackMappingRegistryEntryNMS.Builder>>> builderConsumersFunction) {
+        return this.itemStackMappingAddLater(() -> builderConsumersFunction.apply(this.getNMS()));
+    }
+
+    public SuCraftItemType itemStackMappingAdd(Consumer<ItemStackMappingRegistryEntryNMS.Builder> builderConsumer) {
+        return this.itemStackMappingAddLater(() -> List.of(builderConsumer));
     }
 
     public SuCraftItemType itemStackMappingAdd(BiConsumer<Item, ItemStackMappingRegistryEntryNMS.Builder> builderConsumer) {
         return this.itemStackMappingAdd(builder -> builderConsumer.accept(this.getNMS(), builder));
-    }
-
-    public void applyToItemStackMappingBuilder(ItemStackMappingRegistryEntryNMS.Builder builder, int i) {
-        var builderData = this.builderData();
-        if (!builderData.definedByCode) {
-            throw new IllegalStateException();
-        }
-        builderData.itemStackMappingBuilders.get(i).accept(builder);
     }
 
     public SuCraftItemType constructorForDataGeneration(Function<Item.Properties, Item> constructor) {

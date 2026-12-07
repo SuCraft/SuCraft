@@ -41,7 +41,8 @@ public final class Ladders {
                             .pattern("SPS")
                             .pattern("S S")
                             .define('S', Items.STICK)
-                            .define('P', planks),
+                            .define('P', planks)
+                            .group("ladder"),
                         "_using_planks"
                     )
                 )

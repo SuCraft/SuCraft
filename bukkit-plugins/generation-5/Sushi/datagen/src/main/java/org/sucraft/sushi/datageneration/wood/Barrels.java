@@ -41,7 +41,8 @@ public final class Barrels {
                             .pattern("P P")
                             .pattern("PSP")
                             .define('P', planks)
-                            .define('S', slab),
+                            .define('S', slab)
+                            .group("barrel"),
                         barrel.builtInRegistryHolder().key().identifier()
                     )
                 )

@@ -42,6 +42,7 @@ public final class Bookshelves {
                     .pattern("###")
                     .define('#', planks)
                     .define('X', Items.BOOK)
+                    .group("bookshelf")
                 )
             );
         });

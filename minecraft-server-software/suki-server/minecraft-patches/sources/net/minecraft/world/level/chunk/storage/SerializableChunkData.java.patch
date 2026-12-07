@@ -1,0 +1,15 @@
+--- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
++++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
+@@ -303,8 +_,11 @@
+ 
+     public ProtoChunk read(final ServerLevel level, final PoiManager poiManager, final RegionStorageInfo regionInfo, final ChunkPos pos) {
+         if (!Objects.equals(pos, this.chunkPos)) {
+-            LOGGER.error("Chunk file at {} is in the wrong location; relocating. (Expected {}, got {})", pos, pos, this.chunkPos);
++            // Suki start - Stop the server when corrupted chunks are observed
++            LOGGER.error("Chunk file at {} is in the wrong location; stopping the server. (Expected {}, got {})", pos, pos, this.chunkPos);
+             level.getServer().reportMisplacedChunk(this.chunkPos, pos, regionInfo);
++            System.exit(1);
++            // Suki end - Stop the server when corrupted chunks are observed
+         }
+ 
+         int sectionCount = level.getSectionsCount();

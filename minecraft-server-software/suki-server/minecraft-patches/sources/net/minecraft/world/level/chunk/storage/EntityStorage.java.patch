@@ -1,0 +1,23 @@
+--- a/net/minecraft/world/level/chunk/storage/EntityStorage.java
++++ b/net/minecraft/world/level/chunk/storage/EntityStorage.java
+@@ -59,12 +_,18 @@
+             try {
+                 ChunkPos storedPos = tag.get().read("Position", ChunkPos.CODEC).orElseThrow();
+                 if (!Objects.equals(pos, storedPos)) {
+-                    LOGGER.error("Chunk file at {} is in the wrong location. (Expected {}, got {})", pos, pos, storedPos);
++                    // Suki start - Stop the server when corrupted chunks are observed
++                    LOGGER.error("Chunk file at {} is in the wrong location; stopping the server. (Expected {}, got {})", pos, pos, storedPos);
+                     this.level.getServer().reportMisplacedChunk(storedPos, pos, this.simpleRegionStorage.storageInfo());
++                    System.exit(1);
++                    // Suki end - Stop the server when corrupted chunks are observed
+                 }
+             } catch (Exception e) {
+-                LOGGER.warn("Failed to parse chunk {} position info", pos, e);
++                // Suki start - Stop the server when corrupted chunks are observed
++                LOGGER.warn("Failed to parse chunk {} position info; stopping the server", pos, e);
+                 this.level.getServer().reportChunkLoadFailure(e, this.simpleRegionStorage.storageInfo(), pos);
++                System.exit(1);
++                // Suki end - Stop the server when corrupted chunks are observed
+             }
+ 
+             CompoundTag upgradedChunkTag = this.simpleRegionStorage.upgradeChunkTag(tag.get(), -1);

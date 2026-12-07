@@ -381,6 +381,12 @@ public final class SuCraftBlocks {
                 builder.setToNMS(Blocks.LILAC.defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
             })
         )
+        .updateItem(itemType ->
+            itemType.itemStackMappingAdd((item, builder) -> {
+                builder.setFromNMS(item);
+                builder.setToNMS(Items.LILAC);
+            })
+        )
         .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
         .dataGenerateTag(BlockTags.BEE_ATTRACTIVE)
         .dataGenerateTag(BlockItemTags.FLOWERS)
@@ -915,9 +921,10 @@ public final class SuCraftBlocks {
 
     public static final BlockSet.WithWallAndButtonAndPressurePlate SMOOTH_RED_SANDSTONE =
         BlockSet.builder("smooth_red_sandstone").mineableWithPickaxe()
-            .fullBlockOnlyForDataGeneration().vanilla(Blocks.SMOOTH_RED_SANDSTONE).fullBlockModelProvider(block -> TexturedModel.CUBE.get(block).updateTextures(mappings ->
-                mappings.put(TextureSlot.WALL, TextureMapping.getBlockTexture(Blocks.RED_SANDSTONE, "_top"))
-            ))
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.SMOOTH_RED_SANDSTONE).fullBlockModelProvider(block -> TexturedModel.CUBE.get(block).updateTextures(mappings -> {
+                mappings.put(TextureSlot.ALL, TextureMapping.getBlockTexture(Blocks.RED_SANDSTONE, "_top"));
+                mappings.put(TextureSlot.WALL, TextureMapping.getBlockTexture(Blocks.RED_SANDSTONE, "_top"));
+            }))
             .stoneWall().wallFallback(Blocks.RED_SANDSTONE_WALL)
             .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.ACACIA_BUTTON)
             .stonePressurePlate().pressurePlateFallback(Blocks.ACACIA_PRESSURE_PLATE)
@@ -975,9 +982,10 @@ public final class SuCraftBlocks {
 
     public static final BlockSet.WithWallAndButtonAndPressurePlate SMOOTH_SANDSTONE =
         BlockSet.builder("smooth_sandstone").mineableWithPickaxe()
-            .fullBlockOnlyForDataGeneration().vanilla(Blocks.SMOOTH_SANDSTONE).fullBlockModelProvider(block -> TexturedModel.CUBE.get(block).updateTextures(mappings ->
-                mappings.put(TextureSlot.WALL, TextureMapping.getBlockTexture(Blocks.SANDSTONE, "_top"))
-            ))
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.SMOOTH_SANDSTONE).fullBlockModelProvider(block -> TexturedModel.CUBE.get(block).updateTextures(mappings -> {
+                mappings.put(TextureSlot.ALL, TextureMapping.getBlockTexture(Blocks.SANDSTONE, "_top"));
+                mappings.put(TextureSlot.WALL, TextureMapping.getBlockTexture(Blocks.SANDSTONE, "_top"));
+            }))
             .stoneWall().wallFallback(Blocks.SANDSTONE_WALL)
             .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.BIRCH_BUTTON)
             .stonePressurePlate().pressurePlateFallback(Blocks.BIRCH_PRESSURE_PLATE)
@@ -1913,6 +1921,10 @@ public final class SuCraftBlocks {
     public static final BlockSet.WithWallAndButtonAndPressurePlate SMOOTH_QUARTZ =
         BlockSet.builder("smooth_quartz").mineableWithPickaxe()
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.SMOOTH_QUARTZ)
+            .fullBlockModelProvider(block -> TexturedModel.CUBE.get(block).updateTextures(mappings -> {
+                mappings.put(TextureSlot.ALL, TextureMapping.getBlockTexture(Blocks.QUARTZ_BLOCK, "_bottom"));
+                mappings.put(TextureSlot.WALL, TextureMapping.getBlockTexture(Blocks.QUARTZ_BLOCK, "_bottom"));
+            }))
             .stoneWall().wallFallback(Blocks.DIORITE_WALL)
             .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.PALE_OAK_BUTTON)
             .stonePressurePlate().pressurePlateFallback(Blocks.PALE_OAK_PRESSURE_PLATE)
@@ -2626,7 +2638,6 @@ public final class SuCraftBlocks {
     public static final SuCraftBlockType DARK_OAK_LADDER = woodenLadder("dark_oak_ladder", () -> Blocks.DARK_OAK_PLANKS);
     public static final SuCraftBlockType JUNGLE_LADDER = woodenLadder("jungle_ladder", () -> Blocks.JUNGLE_PLANKS);
     public static final SuCraftBlockType MANGROVE_LADDER = woodenLadder("mangrove_ladder", () -> Blocks.MANGROVE_PLANKS);
-    public static final SuCraftBlockType PALE_OAK_LADDER = woodenLadder("pale_oak_ladder", () -> Blocks.PALE_OAK_PLANKS);
     public static final SuCraftBlockType SPRUCE_LADDER = woodenLadder("spruce_ladder", () -> Blocks.SPRUCE_PLANKS);
     public static final SuCraftBlockType WARPED_LADDER = woodenLadder("warped_ladder", () -> Blocks.WARPED_PLANKS);
 

@@ -47,7 +47,94 @@ groups:
       - gold_donator
   default:
     permissions:
+      minecraft.command.advancement: false
+      minecraft.command.attribute: false
+      minecraft.command.ban: false
+      minecraft.command.ban-ip: false
+      minecraft.command.banlist: false
+      minecraft.command.bossbar: false
+      minecraft.command.clear: false
+      minecraft.command.clone: false
+      minecraft.command.compute: false
+      minecraft:command.damage: false
+      minecraft.command.data: false
+      minecraft.command.datapack: false
+      minecraft.command.debug: false
+      minecraft.command.defaultgamemode: false
+      minecraft.command.deop: false
+      minecraft.command.dialog: false
+      minecraft.command.difficulty: false
+      minecraft.command.effect: false
+      minecraft.command.enchant: false
+      minecraft.command.execute: false
+      minecraft.command.experience: false
+      minecraft.command.fetchprofile: false
+      minecraft.command.fill: false
+      minecraft.command.fillbiome: false
+      minecraft.command.forceload: false
+      minecraft.command.function: false
+      minecraft.command.gamemode: false
+      minecraft.command.gamerule: false
+      minecraft.command.give: false
+      minecraft.command.item: false
+      minecraft.command.jfr: false
+      minecraft.command.kick: false
+      minecraft.command.kill: false
+      minecraft.command.locate: false
+      minecraft.command.loot: false
+      minecraft.command.op: false
+      minecraft.command.pardon: false
+      minecraft.command.pardon-ip: false
+      minecraft.command.particle: false
+      minecraft.command.perf: false
+      minecraft.command.place: false
+      minecraft.command.playsound: false
+      minecraft.command.posteffect: false
+      minecraft.command.publish: false
+      minecraft.command.random: false
+      minecraft.command.recipe: false
+      minecraft.command.reload: false
+      minecraft.command.return: false
+      minecraft.command.ride: false
+      minecraft.command.rotate: false
+      minecraft.command.save-all: false
+      minecraft.command.save-off: false
+      minecraft.command.save-on: false
+      minecraft.command.say: false
+      minecraft.command.schedule: false
+      minecraft.command.scoreboard: false
       minecraft.command.seed: false
+      minecraft.command.setblock: false
+      minecraft.command.setidletimeout: false
+      minecraft.command.setworldspawn: false
+      minecraft.command.spawnpoint: false
+      minecraft.command.spectate: false
+      minecraft.command.spreadplayers: false
+      minecraft.command.stop: false
+      minecraft.command.stopsound: false
+      minecraft.command.stopwatch: false
+      minecraft.command.summon: false
+      minecraft.command.swing: false
+      minecraft.command.tag: false
+      minecraft.command.team: false
+      minecraft.command.teleport: false
+      minecraft.command.tellraw: false
+      minecraft.command.test: false
+      minecraft.command.tick: false
+      minecraft.command.time: false
+      minecraft.command.title: false
+      minecraft.command.tp: false
+      minecraft.command.transfer: false
+      minecraft.command.trigger: false
+      minecraft.command.unpublish: false
+      minecraft.command.waypoint: false
+      minecraft.command.weather: false
+      minecraft.command.whitelist: false
+      minecraft.command.worldborder: false
+      minecraft.command.xp: false
+      bukkit.seerealgamemodes: true
+      suki.seerealgamemodes: true
+      suki.seeplugin.*: true
       suki.seeplugin.asyncworldedit: true
       suki.seeplugin.coloredbooks: true
       suki.seeplugin.coloredsigns: true
@@ -88,7 +175,6 @@ groups:
       bukkit.command.mspt: true
       minecraft.command.msg: false
       minecraft.command.me: false
-      minecraft.command.trigger: false
       minecraft.command.teammsg: false
       suki.itemsonhead.banner: true
       suki.moreitemsonhead.banner: true
@@ -253,10 +339,10 @@ groups:
       martijnsshops.unlink_others: true
       minecraft.command.ban: true
       minecraft.command.ban-ip: true
+      minecraft.command.banlist: true
       minecraft.command.kick: true
       minecraft.command.pardon: true
       minecraft.command.pardon-ip: true
-      minecraft.command.banlist: true
       idealplayerinfo.seediscordverifications: true
       coreprotect.co: true
       martijns_permissions.only_op.co: true
@@ -352,7 +438,55 @@ groups:
       bukkit.seerealgamemodes: true
       suki.seerealgamemodes: true
       suki.seeplugin.*: true
+      minecraft.command.advancement: true
+      minecraft.command.attribute: true
+      minecraft.command.bossbar: true
+      minecraft.command.clear: true
+      minecraft.command.clone: true
+      minecraft.command.compute: true
+      minecraft:command.damage: true
+      minecraft.command.data: true
+      minecraft.command.dialog: true
+      minecraft.command.effect: true
+      minecraft.command.enchant: true
+      minecraft.command.execute: true
+      minecraft.command.experience: true
+      minecraft.command.fetchprofile: true
+      minecraft.command.fill: true
+      minecraft.command.fillbiome: true
+      minecraft.command.function: true
+      minecraft.command.gamemode: true
+      minecraft.command.gamerule: true
+      minecraft.command.give: true
+      minecraft.command.item: true
+      minecraft.command.kill: true
+      minecraft.command.locate: true
+      minecraft.command.loot: true
+      minecraft.command.particle: true
+      minecraft.command.place: true
+      minecraft.command.playsound: true
+      minecraft.command.posteffect: true
+      minecraft.command.recipe: true
+      minecraft.command.return: true
+      minecraft.command.ride: true
+      minecraft.command.rotate: true
+      minecraft.command.schedule: true
+      minecraft.command.setblock: true
+      minecraft.command.spectate: true
+      minecraft.command.stopsound: true
+      minecraft.command.summon: true
+      minecraft.command.swing: true
+      minecraft.command.tag: true
+      minecraft.command.teleport: true
+      minecraft.command.tellraw: true
+      minecraft.command.time: true
+      minecraft.command.title: true
+      minecraft.command.tp: true
       minecraft.command.trigger: true
+      minecraft.command.waypoint: true
+      minecraft.command.weather: true
+      minecraft.command.xp: true
+      minecraft.command.random: true
       editarmorstands.*: true
       multiverse.access.getmountains: true
       multiverse.access.strongholds: true

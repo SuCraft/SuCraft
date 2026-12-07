@@ -1,0 +1,53 @@
+--- a/src/main/java/spout/clientview/packetmapping/blockstate/apply/BlockStateInPacketMapper.java
++++ b/src/main/java/spout/clientview/packetmapping/blockstate/apply/BlockStateInPacketMapper.java
+@@ -131,6 +_,50 @@
+                         LOGGER.warn("Stopping server because of an invalid block state mapping...");
+                         throw new IllegalStateException("Stopping server because of an invalid block state mapping for " + BlockStateStringConversion.blockStateToString(state) + " for client views of type " + awarenessLevel);
+                     }
++                    // Suki start - Check suspicious mappings
++                } else if (mapped.isAir() || mapped.is(net.minecraft.world.level.block.Blocks.STONE)) {
++                    boolean isExpected = false;
++                    {
++                        // Walls with no visible or collidable shape can be mapped to air
++                        if (state.getBlock() instanceof net.minecraft.world.level.block.WallBlock) {
++                            if (state.getValue(net.minecraft.world.level.block.WallBlock.EAST) == net.minecraft.world.level.block.state.properties.WallSide.NONE) {
++                                if (state.getValue(net.minecraft.world.level.block.WallBlock.WEST) == net.minecraft.world.level.block.state.properties.WallSide.NONE) {
++                                    if (state.getValue(net.minecraft.world.level.block.WallBlock.NORTH) == net.minecraft.world.level.block.state.properties.WallSide.NONE) {
++                                        if (state.getValue(net.minecraft.world.level.block.WallBlock.SOUTH) == net.minecraft.world.level.block.state.properties.WallSide.NONE) {
++                                            if (!state.getValue(net.minecraft.world.level.block.WallBlock.UP)) {
++                                                if (mapped.is(net.minecraft.world.level.block.Blocks.AIR) || mapped.is(net.minecraft.world.level.block.Blocks.CAVE_AIR)) {
++                                                    isExpected = true;
++                                                }
++                                            }
++                                        }
++                                    }
++                                }
++                            }
++                        }
++                    }
++                    {
++                        // Duckweed is supposed to be mapped to air
++                        if (state.getBlock().keyInBlockRegistry.getPath().equals("duckweed")) {
++                            if (mapped.is(net.minecraft.world.level.block.Blocks.AIR) || mapped.is(net.minecraft.world.level.block.Blocks.CAVE_AIR)) {
++                                // Duckweed can map to air
++                                isExpected = true;
++                            }
++                        }
++                    }
++                    {
++                        // A double slab can be mapped to stone if the single slab is mapped to stone slab
++                        if (state.getBlock() instanceof net.minecraft.world.level.block.SlabBlock && state.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.DOUBLE) {
++                            if (mapped.is(net.minecraft.world.level.block.Blocks.STONE)) {
++                                if (mapper.applyWithNonNullContext(state.setValue(net.minecraft.world.level.block.SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.BOTTOM), context).is(net.minecraft.world.level.block.Blocks.STONE_SLAB)) {
++                                    isExpected = true;
++                                }
++                            }
++                        }
++                    }
++                    if (!isExpected) {
++                        LOGGER.warn("For client views of type {}, block state {} maps to {}, which is a bit suspicious", awarenessLevel, BlockStateStringConversion.blockStateToString(state), BlockStateStringConversion.blockStateToString(mapped));
++                    }
++                    // Suki end - Check suspicious mappings
+                 }
+             }
+         }

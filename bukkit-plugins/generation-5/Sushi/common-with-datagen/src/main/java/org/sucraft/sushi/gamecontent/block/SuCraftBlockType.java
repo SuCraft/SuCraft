@@ -1230,6 +1230,12 @@ public final class SuCraftBlockType implements ItemLike {
                 builder.setToNMS(fallback.defaultBlockState().withPropertiesOf(state));
             })).toList()
         );
+        this.updateItem(itemType ->
+            itemType.itemStackMappingAdd((item, builder) -> {
+                builder.setFromNMS(item);
+                builder.setToNMS(Items.LEAF_LITTER);
+            })
+        );
         this.dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS, BlockTags.REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES, BlockTags.REPLACEABLE_BY_MUSHROOMS, BlockTags.INSIDE_STEP_SOUND_BLOCKS);
         this.compostable(ContextIntProviders.COMPOSTABLE_LOW);
         this.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS);

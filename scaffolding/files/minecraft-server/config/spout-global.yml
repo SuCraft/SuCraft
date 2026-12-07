@@ -26,6 +26,15 @@ logging:
     blocks: true
     item-count: true
     items: true
+packet-mapping:
+  block-states:
+    verify-all-non-vanilla-have-mapping:
+      stop-server-if-missing: true
+      warn-if-missing: true
+  item-stacks:
+    verify-all-non-vanilla-have-mapping:
+      stop-server-if-missing: true
+      warn-if-missing: true
 recipes:
   stonecutting:
     add-missing-transitive-recipes: true

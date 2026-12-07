@@ -1,0 +1,11 @@
+--- a/net/minecraft/server/level/ClientInformation.java
++++ b/net/minecraft/server/level/ClientInformation.java
+@@ -21,7 +_,7 @@
+     public ClientInformation(final FriendlyByteBuf input) {
+         this(
+             input.readUtf(16),
+-            input.readByte(),
++            input.readUnsignedByte(), // Suki - Read view distance as unsigned byte to support clients with very high view distance mods
+             ChatVisiblity.STREAM_CODEC.decode(input),
+             input.readBoolean(),
+             input.readUnsignedByte(),

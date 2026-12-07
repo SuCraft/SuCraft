@@ -234,6 +234,12 @@ Swords can be enchanted with efficiency, fortune and silk touch.
 
 Tridents can be enchanted with looting.
 
+## Changes to entities
+
+### Wither
+
+Withers do not despawn when players move far away.
+
 ## Changes to world generation
 
 ### Azalea tree

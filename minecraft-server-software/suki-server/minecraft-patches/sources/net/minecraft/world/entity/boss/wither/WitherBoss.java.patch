@@ -1,0 +1,13 @@
+--- a/net/minecraft/world/entity/boss/wither/WitherBoss.java
++++ b/net/minecraft/world/entity/boss/wither/WitherBoss.java
+@@ -613,4 +_,10 @@
+             return WitherBoss.this.getInvulnerableTicks() > 0;
+         }
+     }
++
++    // Suki start - Make withers persistent
++    public boolean removeWhenFarAway(final double distSqr) {
++        return false;
++    }
++    // Suki end - Make withers persistent
+ }

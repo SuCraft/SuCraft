@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/ai/behavior/BehaviorUtils.java
++++ b/net/minecraft/world/entity/ai/behavior/BehaviorUtils.java
+@@ -101,7 +_,7 @@
+         Vec3 throwVector = targetPos.subtract(thrower.position());
+         throwVector = throwVector.normalize().multiply(throwVelocity.x, throwVelocity.y, throwVelocity.z);
+         itemEntity.setDeltaMovement(throwVector);
+-        itemEntity.setDefaultPickUpDelay();
++        itemEntity.pickupDelay = 100; // Suki - Slow down villagers picking up items
+         // CraftBukkit start
+         org.bukkit.event.entity.EntityDropItemEvent event = new org.bukkit.event.entity.EntityDropItemEvent(thrower.getBukkitEntity(), (org.bukkit.entity.Item) itemEntity.getBukkitEntity());
+         itemEntity.level().getCraftServer().getPluginManager().callEvent(event);

@@ -240,6 +240,11 @@ Tridents can be enchanted with looting.
 
 Withers do not despawn when players move far away.
 
+### Villager
+
+Villagers wait for 5 seconds before picking up dropped items.
+This allows hoppers to pick up items like food before villagers do.
+
 ## Changes to world generation
 
 ### Azalea tree

@@ -1,0 +1,11 @@
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -372,7 +_,7 @@
+         }
+ 
+         if (this.server.isPaused() || !this.tickPlayer()) {
+-            this.keepConnectionAlive();
++            // this.keepConnectionAlive(); // Suki - Call keep alive asynchronously
+             this.chatSpamThrottler.tick();
+             this.commandSpamThrottler.tick();
+             this.dropSpamThrottler.tick();

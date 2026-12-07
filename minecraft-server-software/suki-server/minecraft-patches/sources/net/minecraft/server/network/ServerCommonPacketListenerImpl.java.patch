@@ -1,5 +1,14 @@
 --- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
+@@ -253,7 +_,7 @@
+         this.disconnect(DISCONNECT_UNEXPECTED_QUERY, io.papermc.paper.connection.DisconnectionReason.INVALID_COOKIE); // Paper - kick event cause
+     }
+ 
+-    protected void keepConnectionAlive() {
++    public void keepConnectionAlive() { // Suki - Call keep alive asynchronously - Make public
+         Profiler.get().push("keepAlive");
+         long now = Util.getMillis();
+         // Paper start - improve keepalives
 @@ -269,7 +_,7 @@
              }
  

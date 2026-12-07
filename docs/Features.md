@@ -423,6 +423,10 @@ Fireworks do not deal damage.
 Items and experience orbs merge from larger distances:
 items from 2 blocks, experience orbs from 1.6 blocks.
 
+### Keepalive
+
+Keepalive packets are sent asynchronously so that players don't time out even when the server lags.
+
 ### Leads
 
 The lead snapping distance is increased from 12 to 14 blocks.

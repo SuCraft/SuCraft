@@ -1,0 +1,16 @@
+--- a/net/minecraft/world/level/NaturalSpawner.java
++++ b/net/minecraft/world/level/NaturalSpawner.java
+@@ -467,8 +_,11 @@
+         final BlockPos pos, final ServerLevel level, final MobCategory category, final StructureManager structureManager
+     ) {
+         if (category == MobCategory.MONSTER && level.getBlockState(pos.below()).is(Blocks.NETHER_BRICKS)) {
+-            Structure fortress = structureManager.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BuiltinStructures.FORTRESS);
+-            return fortress != null && structureManager.getStructureAt(pos, fortress).isValid();
++            // Suki start - Do not require wither skeletons to spawn in nether fortress
++            return level.dimensionTypeRegistration().is(net.minecraft.world.level.dimension.BuiltinDimensionTypes.NETHER);
++            // Structure fortress = structureManager.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BuiltinStructures.FORTRESS);
++            // return fortress != null && structureManager.getStructureAt(pos, fortress).isValid();
++            // Suki end - Do not require wither skeletons to spawn in nether fortress
+         } else {
+             return false;
+         }

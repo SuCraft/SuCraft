@@ -236,14 +236,20 @@ Tridents can be enchanted with looting.
 
 ## Changes to entities
 
-### Wither
-
-Withers do not despawn when players move far away.
-
 ### Villager
 
 Villagers wait for 5 seconds before picking up dropped items.
 This allows hoppers to pick up items like food before villagers do.
+
+### Wither
+
+Withers do not despawn when players move far away.
+
+### Wither skeletons
+
+Wither skeletons do not only spawn in nether fortresses:
+they can spawn on nether bricks anywhere in the Nether.
+This makes building wither skeleton farms easier.
 
 ## Changes to world generation
 

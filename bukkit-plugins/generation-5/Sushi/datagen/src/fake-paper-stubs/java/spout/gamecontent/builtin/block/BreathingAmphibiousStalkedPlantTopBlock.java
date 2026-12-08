@@ -7,7 +7,11 @@ import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
 
 public class BreathingAmphibiousStalkedPlantTopBlock extends BreathingAmphibiousStalkedPlantBlock {
 
-    public BreathingAmphibiousStalkedPlantTopBlock(final ResourceKey<Block> stalk, final BlockStateFunction<AABB> shape, final Properties properties) {
+    public BreathingAmphibiousStalkedPlantTopBlock(
+        final ResourceKey<Block> stalk,
+        final BlockStateFunction<AABB> shape,
+        final Properties properties
+    ) {
         super(shape, properties);
     }
 

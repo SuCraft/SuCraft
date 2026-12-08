@@ -819,6 +819,12 @@ The wood type has:
 * 3 colors of leaves: yellow, orange and red
 * 3 saplings: one for each color of leaves
 
+### Oats
+
+A reed that grows in swamps.
+It can be cloned using bone meal.
+It can be placed on dry land or in 1-block high still water.
+
 ### Obsidian pressure plate
 
 (Crying) obsidian pressure plates are only activated by players.
@@ -882,12 +888,6 @@ There are new variants of stone bricks:
 * Dirty stone bricks, crafted using stone bricks and dirt
 * Snowy stone bricks, crafted using stone bricks and a snowball or snow block
 * Infested variants of dirt and snowy stone bricks can spawn in [strongholds](#stronghold)
-
-### Swamp oats
-
-A reed that grows in swamps.
-It can be cloned using bone meal.
-It can be placed on dry land or in 1-block high still water.
 
 ### Swamp wood
 

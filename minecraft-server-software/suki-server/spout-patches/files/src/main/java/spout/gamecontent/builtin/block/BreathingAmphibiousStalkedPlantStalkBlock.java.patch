@@ -1,13 +1,13 @@
 --- a/src/main/java/spout/gamecontent/builtin/block/BreathingAmphibiousStalkedPlantStalkBlock.java
 +++ b/src/main/java/spout/gamecontent/builtin/block/BreathingAmphibiousStalkedPlantStalkBlock.java
-@@ -353,4 +_,11 @@
+@@ -356,4 +_,11 @@
          return toModify;
      }
  
 +    // Suki start - Custom washed away by fluids (per state)
 +    @Override
 +    public boolean suki$isWashedAwayByFluids(final BlockState state) {
-+        return !(state.getValue(BOTTOM) ? this.canBottomBeWater() : this.canMiddleBeWater());
++        return !(state.getValue(BOTTOM) ? this.canBottomBeWater : this.canMiddleBeWater);
 +    }
 +    // Suki end - Custom washed away by fluids (per state)
 +

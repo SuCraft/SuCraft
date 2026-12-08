@@ -90,6 +90,7 @@ import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -153,7 +154,17 @@ public final class SuCraftBlocks {
     // Flora / Cattail
 
     public static final SuCraftBlockType CATTAIL_STALK = blockTypeWithoutItem("cattail_stalk")
-        .blockBuild(builder -> builder.factoryNMS(properties -> new CattailStalkBlock(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "cattail_top")), properties)))
+        .blockBuild(builder -> builder.factoryNMS(properties -> new CattailStalkBlock(
+            ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "cattail_top")),
+            new BlockStateFunction.Single<>(new AABB(2.0D, 0.0D, 2.0D, 14.0D, 16.0D, 14.0D)),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            properties
+        )))
         .properties(() -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .noCollision()
@@ -170,7 +181,11 @@ public final class SuCraftBlocks {
         .flammableLikeFlower();
 
     public static final SuCraftBlockType CATTAIL_TOP = blockTypeWithoutItem("cattail_top")
-        .blockBuild(builder -> builder.factoryNMS(properties -> new CattailTopBlock(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "cattail_stalk")), properties) {
+        .blockBuild(builder -> builder.factoryNMS(properties -> new CattailTopBlock(
+            ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "cattail_stalk")),
+            new BlockStateFunction.Single<>(new AABB(2.0D, 0.0D, 2.0D, 14.0D, 13.0D, 14.0D)),
+            properties
+        ) {
 
             @Override
             public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
@@ -275,24 +290,17 @@ public final class SuCraftBlocks {
     // Flora / Swamp oats
 
     public static final SuCraftBlockType SWAMP_OATS_STALK = blockTypeWithoutItem("swamp_oats_stalk")
-        .blockBuild(builder -> builder.factoryNMS(properties -> new BreathingAmphibiousStalkedPlantStalkBlock(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "swamp_oats_top")), new BlockStateFunction.Single<>(new AABB(0.0D, 0.0D, -2.0D, 21.0D, 16.0D, 19.0D)), properties) {
-
-            @Override
-            public int getMinHeight() {
-                return 3;
-            }
-
-            @Override
-            public int getMaxHeight() {
-                return 3;
-            }
-
-            @Override
-            public boolean canMiddleBeWater() {
-                return false;
-            }
-
-        }))
+        .blockBuild(builder -> builder.factoryNMS(properties -> new BreathingAmphibiousStalkedPlantStalkBlock(
+            ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "swamp_oats_top")),
+            new BlockStateFunction.Single<>(new AABB(0.0D, 0.0D, -2.0D, 21.0D, 16.0D, 19.0D)),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.of(false),
+            Optional.of(3),
+            Optional.of(3),
+            properties
+        )))
         .properties(() -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .noCollision()
@@ -309,7 +317,11 @@ public final class SuCraftBlocks {
         .flammableLikeFlower();
 
     public static final SuCraftBlockType SWAMP_OATS_TOP = blockTypeWithoutItem("swamp_oats_top")
-        .blockBuild(builder -> builder.factoryNMS(properties -> new BreathingAmphibiousStalkedPlantTopBlock(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "swamp_oats_stalk")), new BlockStateFunction.Single<>(new AABB(0.0D, 0.0D, -2.0D, 21.0D, 13.0D, 19.0D)), properties) {
+        .blockBuild(builder -> builder.factoryNMS(properties -> new BreathingAmphibiousStalkedPlantTopBlock(
+            ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("sucraft", "swamp_oats_stalk")),
+            new BlockStateFunction.Single<>(new AABB(0.0D, 0.0D, -2.0D, 21.0D, 13.0D, 19.0D)),
+            properties
+        ) {
 
             @Override
             public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos) {

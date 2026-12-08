@@ -12,6 +12,7 @@ import org.sucraft.sushi.datageneration.common.Models;
 import org.sucraft.sushi.datageneration.common.Recipes;
 import org.sucraft.sushi.datageneration.common.Tags;
 import org.sucraft.sushi.datageneration.creative.Barrier;
+import org.sucraft.sushi.datageneration.creative.DebugStick;
 import org.sucraft.sushi.datageneration.creative.Light;
 import org.sucraft.sushi.datageneration.flora.Cattail;
 import org.sucraft.sushi.datageneration.flora.Coral;
@@ -81,6 +82,7 @@ public class SushiDataGenerator implements DataGeneratorEntrypoint {
 
         // Creative
         Barrier.add(factories);
+        DebugStick.add(factories);
         Light.add(factories);
 
         // Flora

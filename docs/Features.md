@@ -195,6 +195,13 @@ Bows can be enchanted with looting.
 
 Crossbows can be enchanted with looting.
 
+### Debug stick
+
+A debug stick can be crafted from a stick and lapis lazuli.
+
+Debug sticks can be used in survival,
+but for a limited subset of properties.
+
 ### Despawning
 
 Despawning times are modified:

@@ -1,0 +1,65 @@
+--- a/net/minecraft/world/item/DebugStickItem.java
++++ b/net/minecraft/world/item/DebugStickItem.java
+@@ -51,13 +_,19 @@
+     public boolean handleInteraction(
+         final ServerPlayer player, final BlockState state, final LevelAccessor level, final BlockPos pos, final boolean cycle, final ItemStack itemStackInHand
+     ) {
++        // Suki start - Survival debug stick
++        boolean onlySurvival = false;
+         if (!player.canUseGameMasterBlocks() && !(player.getAbilities().instabuild && player.getBukkitEntity().hasPermission("minecraft.debugstick")) && !player.getBukkitEntity().hasPermission("minecraft.debugstick.always")) { // Spigot
+-            return false;
++            if (!player.getBukkitEntity().hasPermission("minecraft.debugstick.survivallike")) {
++                return false;
++            }
++            onlySurvival = true;
++            // Suki end - Survival debug stick
+         }
+ 
+         Holder<Block> block = state.typeHolder();
+         StateDefinition<Block, BlockState> definition = block.value().getStateDefinition();
+-        Collection<Property<?>> properties = definition.getProperties();
++        Collection<Property<?>> properties = onlySurvival ? org.sucraft.suki.gamecontent.item.debugstick.SurvivalDebugStick.getCyclableProperties(state) : definition.getProperties(); // Suki - Survival debug stick
+         if (properties.isEmpty()) {
+             message(player, Component.translatable(this.descriptionId + ".empty", block.getRegisteredName()));
+             return false;
+@@ -69,16 +_,24 @@
+         }
+ 
+         Property<?> property = debugStickState.properties().get(block);
+-        if (cycle) {
++        // Suki start - Survival debug stick - Cannot cycle properties that are not allowed
++        boolean actuallyCycle;
++        if (onlySurvival && !properties.contains(property)) {
++            actuallyCycle = false;
++        } else {
++            actuallyCycle = cycle;
++        }
++        if (actuallyCycle) {
++            // Suki end - Survival debug stick - Cannot cycle properties that are not allowed
+             if (property == null) {
+                 property = properties.iterator().next();
+             }
+ 
+-            BlockState newState = cycleState(state, property, player.isSecondaryUseActive());
++            BlockState newState = cycleState(state, property, player.isSecondaryUseActive(), onlySurvival); // Suki - Survival debug stick
+             level.setBlock(pos, newState, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+             message(player, Component.translatable(this.descriptionId + ".update", property.getName(), getNameHelper(newState, property)));
+         } else {
+-            property = getRelative(properties, property, player.isSecondaryUseActive());
++            property = getRelative(properties, !onlySurvival || (property != null && properties.contains(property)) ? property : null, player.isSecondaryUseActive()); // Suki - Survival debug stick - May need to pick property instead of getting a relative one if the existing property is not in the allowed list
+             itemStackInHand.set(DataComponents.DEBUG_STICK_STATE, debugStickState.withProperty(block, property));
+             message(player, Component.translatable(this.descriptionId + ".select", property.getName(), getNameHelper(state, property)));
+         }
+@@ -86,8 +_,10 @@
+         return true;
+     }
+ 
+-    private static <T extends Comparable<T>> BlockState cycleState(final BlockState state, final Property<T> property, final boolean backward) {
+-        return state.setValue(property, getRelative(property.getPossibleValues(), state.getValue(property), backward));
++    // Suki start - Survival debug stick
++    private static <T extends Comparable<T>> BlockState cycleState(final BlockState state, final Property<T> property, final boolean backward, final boolean onlySurvival) {
++        return state.setValue(property, getRelative(onlySurvival ? org.sucraft.suki.gamecontent.item.debugstick.SurvivalDebugStick.getPossibleValuesToCycleTo(state, property) : property.getPossibleValues(), state.getValue(property), backward));
++        // Suki end - Survival debug stick
+     }
+ 
+     private static <T> T getRelative(final Iterable<T> collection, final @Nullable T current, final boolean backward) {

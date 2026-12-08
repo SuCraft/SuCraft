@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/raid/Raids.java
++++ b/net/minecraft/world/entity/raid/Raids.java
+@@ -159,7 +_,7 @@
+ 
+     private Raid getOrCreateRaid(final ServerLevel level, final BlockPos pos) {
+         Raid raid = level.getRaidAt(pos);
+-        return raid != null ? raid : new Raid(pos, level.getDifficulty());
++        return raid != null ? raid : new Raid(pos, net.minecraft.world.Difficulty.HARD); // Suki - All raids are like hard difficulty
+     }
+ 
+     public static Raids load(final CompoundTag tag) {

@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/level/block/NetherPortalBlock.java
++++ b/net/minecraft/world/level/block/NetherPortalBlock.java
+@@ -63,7 +_,7 @@
+         if (level.spigotConfig.enableZombiePigmenPortalSpawns && level.isSpawningMonsters() // Paper
+             && level.getLevelData().getDifficulty() != Difficulty.PEACEFUL
+             && level.environmentAttributes().getValue(EnvironmentAttributes.NETHER_PORTAL_SPAWNS_PIGLINS, pos)
+-            && random.nextInt(2000) < level.getDifficulty().getId()
++            && random.nextInt(2000) < Difficulty.NORMAL.getId() // Suki - Zombified piglins spawn from portals like normal difficulty
+             && level.anyPlayerCloseEnoughForSpawning(pos)) {
+             while (level.getBlockState(pos).is(this)) {
+                 pos = pos.below();

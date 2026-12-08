@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/monster/Guardian.java
++++ b/net/minecraft/world/entity/monster/Guardian.java
+@@ -408,7 +_,7 @@
+                         }
+                     } else if (this.attackTime >= this.guardian.getAttackDuration()) {
+                         float magicDamage = 1.0F;
+-                        if (this.guardian.level().getDifficulty() == Difficulty.HARD) {
++                        if (true || this.guardian.level().getDifficulty() == Difficulty.HARD) { // Suki - Guardian magic damage is like hard difficulty
+                             magicDamage += 2.0F;
+                         }
+ 

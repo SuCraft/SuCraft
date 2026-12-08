@@ -1,0 +1,34 @@
+--- a/net/minecraft/world/food/FoodData.java
++++ b/net/minecraft/world/food/FoodData.java
+@@ -18,7 +_,7 @@
+     // CraftBukkit start
+     public int saturatedRegenRate = FoodConstants.HEALTH_TICK_COUNT_SATURATED;
+     public int unsaturatedRegenRate = FoodConstants.HEALTH_TICK_COUNT;
+-    public int starvationRate = FoodConstants.HEALTH_TICK_COUNT;
++    public int starvationRate = 300; // Suki - Slower starvation
+     // CraftBukkit end
+ 
+     private void add(final int food, final float saturation) {
+@@ -48,8 +_,11 @@
+     public void tick(final ServerPlayer player) {
+         ServerLevel level = player.level();
+         Difficulty difficulty = level.getDifficulty();
+-        if (this.exhaustionLevel > FoodConstants.EXHAUSTION_DROP) {
+-            this.exhaustionLevel = this.exhaustionLevel - FoodConstants.EXHAUSTION_DROP;
++        // Suki start - Slower exhaustion when hunger bar is not full
++        var exhaustionDrop = this.saturationLevel > 0.0F || this.foodLevel >= net.minecraft.world.food.FoodConstants.MAX_FOOD - 1.0F ? FoodConstants.EXHAUSTION_DROP : net.minecraft.world.food.FoodConstants.SLOW_EXHAUSTION_DROP;
++        if (this.exhaustionLevel > exhaustionDrop) {
++            this.exhaustionLevel = this.exhaustionLevel - exhaustionDrop;
++            // Suki end - Slower exhaustion when hunger bar is not full
+             if (this.saturationLevel > 0.0F) {
+                 this.saturationLevel = Math.max(this.saturationLevel - 1.0F, 0.0F);
+             } else if (difficulty != Difficulty.PEACEFUL) {
+@@ -86,7 +_,7 @@
+         } else if (this.foodLevel <= 0) {
+             this.tickTimer++;
+             if (this.tickTimer >= this.starvationRate) { // CraftBukkit - add regen rate manipulation
+-                if (player.getHealth() > 10.0F || difficulty == Difficulty.HARD || player.getHealth() > 1.0F && difficulty == Difficulty.NORMAL) {
++                if (true || player.getHealth() > 10.0F || difficulty == Difficulty.HARD || player.getHealth() > 1.0F && difficulty == Difficulty.NORMAL) { // Suki - Starvation causes death regardless of difficulty
+                     player.hurtServer(level, player.damageSources().starve(), 1.0F);
+                 }
+ 

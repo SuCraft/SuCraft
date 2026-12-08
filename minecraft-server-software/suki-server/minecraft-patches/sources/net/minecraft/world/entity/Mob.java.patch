@@ -1,0 +1,20 @@
+--- a/net/minecraft/world/entity/Mob.java
++++ b/net/minecraft/world/entity/Mob.java
+@@ -948,7 +_,7 @@
+         }
+ 
+         int sacrifice = (int)(this.getHealth() - this.getMaxHealth() * 0.33F);
+-        sacrifice -= (3 - this.level().getDifficulty().getId()) * 4;
++        sacrifice -= (3 - Difficulty.HARD.getId()) * 4; // Suki - Entities are willing to sacrifice their own health like hard difficulty
+         if (sacrifice < 0) {
+             sacrifice = 0;
+         }
+@@ -1153,7 +_,7 @@
+                 }
+             }
+ 
+-            float partialChance = this.level().getDifficulty() == Difficulty.HARD ? 0.1F : 0.25F;
++            float partialChance = true || this.level().getDifficulty() == Difficulty.HARD ? 0.1F : 0.25F; // Suki - Entity equipment is populated like hard difficulty
+             boolean first = true;
+ 
+             for (EquipmentSlot slot : EQUIPMENT_POPULATION_ORDER) {

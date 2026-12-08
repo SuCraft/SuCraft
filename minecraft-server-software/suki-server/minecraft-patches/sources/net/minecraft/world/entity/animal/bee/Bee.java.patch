@@ -1,0 +1,16 @@
+--- a/net/minecraft/world/entity/animal/bee/Bee.java
++++ b/net/minecraft/world/entity/animal/bee/Bee.java
+@@ -255,12 +_,7 @@
+             EnchantmentHelper.doPostAttackEffects(level, target, damageSource);
+             if (target instanceof LivingEntity livingTarget) {
+                 livingTarget.setStingerCount(livingTarget.getStingerCount() + 1);
+-                int poisonTime = 0;
+-                if (this.level().getDifficulty() == Difficulty.NORMAL) {
+-                    poisonTime = 10;
+-                } else if (this.level().getDifficulty() == Difficulty.HARD) {
+-                    poisonTime = 18;
+-                }
++                int poisonTime = 18; // Suki - Bees poison like hard difficulty
+ 
+                 if (poisonTime > 0) {
+                     livingTarget.addEffect(new MobEffectInstance(MobEffects.POISON, poisonTime * 20, 0), this, org.bukkit.event.entity.EntityPotionEffectEvent.Cause.ATTACK); // CraftBukkit

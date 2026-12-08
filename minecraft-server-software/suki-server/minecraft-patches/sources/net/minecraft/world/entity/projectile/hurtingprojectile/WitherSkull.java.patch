@@ -1,0 +1,16 @@
+--- a/net/minecraft/world/entity/projectile/hurtingprojectile/WitherSkull.java
++++ b/net/minecraft/world/entity/projectile/hurtingprojectile/WitherSkull.java
+@@ -76,12 +_,7 @@
+             }
+ 
+             if (wasHurt && var8 instanceof LivingEntity livingEntity) {
+-                int witherSeconds = 0;
+-                if (this.level().getDifficulty() == Difficulty.NORMAL) {
+-                    witherSeconds = 10;
+-                } else if (this.level().getDifficulty() == Difficulty.HARD) {
+-                    witherSeconds = 40;
+-                }
++                int witherSeconds = 40; // Wither skulls give the wither effect like hard difficulty
+ 
+                 if (witherSeconds > 0) {
+                     livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 20 * witherSeconds, 1), this.getEffectSource(), org.bukkit.event.entity.EntityPotionEffectEvent.Cause.ATTACK); // CraftBukkit

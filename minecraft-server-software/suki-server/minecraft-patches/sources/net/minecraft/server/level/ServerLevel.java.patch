@@ -8,3 +8,26 @@
          boolean syncWrites = server.forceSynchronousWrites();
          DataFixer fixerUpper = server.getFixerUpper();
          // Paper - rewrite chunk system
+@@ -1196,6 +_,13 @@
+ 
+     @Override
+     public DifficultyInstance getCurrentDifficultyAt(final BlockPos pos) {
++        // Suki start - All raids are like hard difficulty
++        return this.suki$getCurrentDifficultyAt(pos, false);
++    }
++
++    @Override
++    public DifficultyInstance suki$getCurrentDifficultyAt(final BlockPos pos, boolean suki$forRaid) {
++        // Suki end - All raids are like hard difficulty
+         long localTime = 0L;
+         float moonBrightness = 0.0F;
+         ChunkAccess chunk = this.getChunk(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()), ChunkStatus.FULL, false);
+@@ -1204,7 +_,7 @@
+             moonBrightness = this.getMoonBrightness(pos);
+         }
+ 
+-        return new DifficultyInstance(this.getDifficulty(), this.getOverworldClockTime(), localTime, moonBrightness);
++        return new DifficultyInstance(suki$forRaid ? net.minecraft.world.Difficulty.HARD : this.getDifficulty(), this.getOverworldClockTime(), localTime, moonBrightness); // Suki - All raids are like hard difficulty
+     }
+ 
+     public float getMoonBrightness(final BlockPos pos) {

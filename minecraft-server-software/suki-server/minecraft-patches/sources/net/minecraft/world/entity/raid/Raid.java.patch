@@ -1,0 +1,20 @@
+--- a/net/minecraft/world/entity/raid/Raid.java
++++ b/net/minecraft/world/entity/raid/Raid.java
+@@ -548,7 +_,7 @@
+         boolean leaderSet = false;
+         int groupNumber = this.groupsSpawned + 1;
+         this.totalHealth = 0.0F;
+-        DifficultyInstance difficulty = level.getCurrentDifficultyAt(pos);
++        DifficultyInstance difficulty = level.suki$getCurrentDifficultyAt(pos, true);
+         boolean isBonusGroup = this.shouldSpawnBonusGroup();
+ 
+         for (Raid.RaiderType raiderType : Raid.RaiderType.VALUES) {
+@@ -607,7 +_,7 @@
+             raider.setTicksOutsideRaid(0);
+             if (!exists && pos != null) {
+                 raider.setPos(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
+-                raider.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
++                raider.finalizeSpawn(level, level.suki$getCurrentDifficultyAt(pos, true), EntitySpawnReason.EVENT, null); // Suki - All raids are like hard difficulty
+                 raider.applyRaidBuffs(level, groupNumber, false);
+                 raider.setOnGround(true);
+                 level.addFreshEntityWithPassengers(raider, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.RAID); // CraftBukkit

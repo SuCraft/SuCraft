@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/ai/goal/BreakDoorGoal.java
++++ b/net/minecraft/world/entity/ai/goal/BreakDoorGoal.java
+@@ -30,7 +_,7 @@
+ 
+     @Override
+     public boolean canUse() {
+-        return super.canUse()
++        return false && super.canUse() // Suki - Mobs cannot break doors regardless of difficulty
+             && getServerLevel(this.mob).getGameRules().get(GameRules.MOB_GRIEFING)
+             && this.isValidDifficulty(this.mob.level().getDifficulty())
+             && !this.isOpen();

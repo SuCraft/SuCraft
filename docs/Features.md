@@ -147,6 +147,7 @@ can be re-cut into other versions using the blockcutter.
 ### Vegetation
 
 Vegetation can be placed on additional blocks, for decorative purposes:
+
 * Andesite
 * Blackstone
 * Calcite
@@ -294,6 +295,7 @@ Rooms with monster spawners (historically called "dungeons") and amethyst geodes
 To make the world more full of challenges and adventure without having to traverse endless terrain,
 most structures generate slightly more commonly.
 The following structures generate significantly more commonly:
+
 * Abandoned camp
 * Igloo
 * Jungle temple
@@ -329,6 +331,7 @@ Strongholds generate infinitely, just like other structures.
 So you will be able to find them at approximately the same distance, no matter how far away you are from spawn.
 
 Half of strongholds are surface strongholds, which have a few special properties:
+
 * They may reach all the way to the surface\
   (Sometimes they may not reach all the way in hilly or mountainous terrain)
 * When reaching the surface, they may be covered in snow, moss or vegetation
@@ -382,10 +385,12 @@ Crafting book recipes are more grouped into groups where possible.
 ### Crop growth
 
 The following crops grow/spread 20% faster:
+
 * Mushroom
 * Sapling
 
 The following crops grow/spread 50% faster:
+
 * Beetroot
 * Cactus
 * Carrot
@@ -398,10 +403,34 @@ The following crops grow/spread 50% faster:
 * Sweet berries
 * Wheat
 
+### Death
+
+Inventory and experience is kept on death.
+
 ### Difficulty
 
-Zombies and illagers cannot break doors.
-Villagers always turn into zombie villagers when killed by a zombie.
+Various difficulty settings are combined to create an exciting and fair experience:
+
+* _Like easy difficulty_
+    * Zombies and illagers cannot break doors
+* _Like normal difficulty_
+    * Cave spider poison
+    * Lightning strikes create fire
+    * Mob damage
+    * Zombified piglin spawn chance in nether portals
+* _Like hard difficulty_
+    * An empty hunger bar will cause health to drop, all the way to 0
+    * Bee poison
+    * Breeze aiming accuracy
+    * Guardian magic attack
+    * Mob willingness to take fall damage in order to reach their target
+    * Mob chance to spawn with equipment
+    * Skeleton aiming accuracy
+    * Skeleton attack speed
+    * Spiders can spawn with potion effects
+    * Villagers always turn into zombie villagers when killed by a zombie
+    * Wither ranged attack
+    * Zombies can spawn reinforcements
 
 ### Enchanting
 
@@ -424,6 +453,12 @@ Fire spreading is off.
 ### Fireworks
 
 Fireworks do not deal damage.
+
+### Hunger
+
+When the hunger bar is not full, it drains 3 times slower.
+
+When it is empty, you lose 1 heart every 30 seconds.
 
 ### Item and experience orb merging
 
@@ -479,11 +514,13 @@ Tridents despawn after 40 minutes.
 ### Worlds
 
 These are the regular worlds:
+
 * Overworld (`overworld`), the default overworld
 * Nether (`filmworld_nether_2`), the default nether
 * End (`the_end`), the default end
 
 In addition, there are several legacy worlds:
+
 * FuglyVille World (`nworld`), the world used when SkyDawn was the server spawn
   (this world can be accessed via several warps, such as FuglyVille and SkyDawn)
 * CapeTown World (`neb`), the world used when CapeTown was the server spawn
@@ -511,6 +548,7 @@ Every block (unless mentioned otherwise) also has an item form.
 ### Additional shapes
 
 For many blocks, new shapes have been added. These can include (different per block type):
+
 * Slab
 * Stairs
 * Fence
@@ -524,6 +562,7 @@ because the block already has a vanilla crafting recipe (for example oak wood, o
 For wool, pressure plates are crafted using carpets.
 
 Shapes inherit the properties of their full blocks, including but not limited to:
+
 * Breaking speed
 * Explosion resistance
 * Flammability
@@ -534,11 +573,13 @@ Shapes inherit the properties of their full blocks, including but not limited to
 * Sounds
 
 For example, this means that you can now
+
 * use soul speed on slabs and stairs made of ([soul sandstone](#soul-sandstone)
 * create new redstone machines using slabs that cannot be pushed by pistons (obsidian)
 * have falling stairs made of sand
 
 The blocks that have some custom shapes include:
+
 * Ancient debris
 * Andesite
 * Basalt
@@ -642,6 +683,7 @@ The blocks that have some custom shapes include:
 A new wood type, obtained from [azalea trees](#azalea-tree).
 
 The wood type has:
+
 * (Stripped) logs, including slab and stairs
 * (Stripped) wood, including slab, stairs, wall, fence, fence gate, button and pressure plate
 * Planks, including slab, stairs, wall, fence, fence gate, button and pressure plate
@@ -694,6 +736,7 @@ Two decorative variants of purpur: one with an enderman and one with a shulker.
 ### Chiseled quartz
 
 Two new variants of chiseled quartz:
+
 * Quartz spiral meander, which uses the top texture of chiseled quartz on all sides
 * Ghastly quartz, which depicts a ghast
 
@@ -733,6 +776,7 @@ Bone meal used in [lavender plains](#lavender-plains) or [bluebell forests](#blu
 sometimes grows their respective flowers.
 
 The flowers are:
+
 * Short astilbe, astilbe and tall astilbe: pink flowers found in [lavender plains](#lavender-plains)
 * Bluebell: a blue flower found in [bluebell forests](#bluebell-forest)
 * Blue hydrangea: a tall blue flower found in [forests](#flowers-in-forests)
@@ -746,6 +790,7 @@ A new wood type, obtained from [frost trees](#frost-tree).
 The leaves are a snowy white, and the wood is an icy teal.
 
 The wood type has:
+
 * (Stripped) logs, including slab and stairs
 * (Stripped) wood, including slab, stairs, wall, fence, fence gate, button and pressure plate
 * Planks, including slab, stairs, wall, fence, fence gate, button and pressure plate
@@ -765,6 +810,7 @@ It is purely decorative.
 ### Igneous stone variants
 
 Andesite, diorite and granite and tuff all have the following new variants:
+
 * Bricks
 * Chiseled bricks
 * Pillar, which can be placed in 3 orientations
@@ -773,6 +819,7 @@ Andesite, diorite and granite and tuff all have the following new variants:
 The small bricks are well suited for when you prefer an alternative to clay bricks.
 
 Calcite and tuff have the following new variants:
+
 * Polished
 * Bricks
 * Chiseled bricks
@@ -783,6 +830,7 @@ whereas the custom variants are identified as "stone",
 for example: "Tuff Beveled Bricks" versus "Tuff Stone Bricks".
 
 Dripstone has the following new variants:
+
 * Polished
 * Bricks
 * Chiseled bricks
@@ -810,6 +858,7 @@ They do not have an item form.
 A new wood type, obtained from [maple trees](#maple-tree).
 
 The wood type has:
+
 * (Stripped) logs, including slab and stairs
 * (Stripped) wood, including slab, stairs, wall, fence, fence gate, button and pressure plate
 * Planks, including slab, stairs, wall, fence, fence gate, button and pressure plate
@@ -851,6 +900,7 @@ Peat can be turned to smoldering peat by lighting it with flint and steel.
 ### Prismarine
 
 There are various new prismarine variants that can cut using a [blockcutter](#blockcutter):
+
 * Chiseled bricks
 * Diagonal tiles
 * Elder bricks
@@ -882,6 +932,7 @@ They support soul speed and soul fire.
 ### Stone bricks
 
 There are new variants of stone bricks:
+
 * Mossy cracked stone bricks, crafted from cracked stone bricks and a vine or moss block
 * Mossy chiseled stone bricks, crafted from chiseled stone bricks and a vine or moss block
 * Sculpted stone bricks, a variant of chiseled stone bricks that depicts a villager
@@ -894,6 +945,7 @@ There are new variants of stone bricks:
 A new wood type, obtained from [swamp trees](#swamp-tree).
 
 The wood type has:
+
 * (Stripped) logs, including slab and stairs
 * (Stripped) wood, including slab, stairs, wall, fence, fence gate, button and pressure plate
 * Planks, including slab, stairs, wall, fence, fence gate, button and pressure plate

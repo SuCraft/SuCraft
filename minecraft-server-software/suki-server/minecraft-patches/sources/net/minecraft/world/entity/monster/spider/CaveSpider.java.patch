@@ -1,0 +1,16 @@
+--- a/net/minecraft/world/entity/monster/spider/CaveSpider.java
++++ b/net/minecraft/world/entity/monster/spider/CaveSpider.java
+@@ -30,12 +_,7 @@
+     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
+         if (super.doHurtTarget(level, target)) {
+             if (target instanceof LivingEntity livingEntity) {
+-                int poisonTime = 0;
+-                if (this.level().getDifficulty() == Difficulty.NORMAL) {
+-                    poisonTime = 7;
+-                } else if (this.level().getDifficulty() == Difficulty.HARD) {
+-                    poisonTime = 15;
+-                }
++                int poisonTime = 7; // Suki - Cave spiders poison like normal difficulty
+ 
+                 if (poisonTime > 0) {
+                     livingEntity.addEffect(new MobEffectInstance(MobEffects.POISON, poisonTime * 20, 0), this, org.bukkit.event.entity.EntityPotionEffectEvent.Cause.ATTACK); // CraftBukkit

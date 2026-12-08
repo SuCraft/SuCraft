@@ -1,0 +1,15 @@
+--- a/net/minecraft/world/level/ServerLevelAccessor.java
++++ b/net/minecraft/world/level/ServerLevelAccessor.java
+@@ -10,6 +_,12 @@
+ 
+     DifficultyInstance getCurrentDifficultyAt(BlockPos pos);
+ 
++    // Suki start - All raids are like hard difficulty
++    default DifficultyInstance suki$getCurrentDifficultyAt(BlockPos pos, boolean forRaid) {
++        return this.getCurrentDifficultyAt(pos);
++    }
++    // Suki end - All raids are like hard difficulty
++
+     default void addFreshEntityWithPassengers(final Entity entity) {
+         // CraftBukkit start
+         this.addFreshEntityWithPassengers(entity, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.DEFAULT);

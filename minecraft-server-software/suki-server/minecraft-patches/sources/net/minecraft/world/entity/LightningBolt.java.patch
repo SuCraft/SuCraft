@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/LightningBolt.java
++++ b/net/minecraft/world/entity/LightningBolt.java
+@@ -105,7 +_,7 @@
+                 }
+             } else {
+                 Difficulty difficulty = this.level().getDifficulty();
+-                if (difficulty == Difficulty.NORMAL || difficulty == Difficulty.HARD) {
++                if (true || difficulty == Difficulty.NORMAL || difficulty == Difficulty.HARD) { // Suki - Lightning spawns fire regardless of difficulty
+                     this.spawnFire(4);
+                 }
+ 

@@ -1,5 +1,14 @@
 --- a/net/minecraft/world/entity/boss/wither/WitherBoss.java
 +++ b/net/minecraft/world/entity/boss/wither/WitherBoss.java
+@@ -306,7 +_,7 @@
+             for (int i = 1; i < 3; i++) {
+                 if (this.tickCount >= this.nextHeadUpdate[i - 1]) {
+                     this.nextHeadUpdate[i - 1] = this.tickCount + 10 + this.random.nextInt(10);
+-                    if ((level.getDifficulty() == Difficulty.NORMAL || level.getDifficulty() == Difficulty.HARD) && this.idleHeadUpdates[i - 1]++ > 15) {
++                    if ((true || level.getDifficulty() == Difficulty.NORMAL || level.getDifficulty() == Difficulty.HARD) && this.idleHeadUpdates[i - 1]++ > 15) { // Suki - Wither does ranged attack regardless of difficulty
+                         float hrange = 10.0F;
+                         float vrange = 5.0F;
+                         double xt = Mth.nextDouble(this.random, this.getX() - 10.0, this.getX() + 10.0);
 @@ -613,4 +_,10 @@
              return WitherBoss.this.getInvulnerableTicks() > 0;
          }

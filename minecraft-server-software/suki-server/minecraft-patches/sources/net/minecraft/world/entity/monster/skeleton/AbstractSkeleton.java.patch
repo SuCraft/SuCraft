@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/monster/skeleton/AbstractSkeleton.java
++++ b/net/minecraft/world/entity/monster/skeleton/AbstractSkeleton.java
+@@ -152,7 +_,7 @@
+             ItemStack usedWeapon = this.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this, Items.BOW));
+             if (usedWeapon.is(Items.BOW)) {
+                 int minAttackInterval = this.getHardAttackInterval();
+-                if (this.level().getDifficulty() != Difficulty.HARD) {
++                if (false && this.level().getDifficulty() != Difficulty.HARD) { // Suki - Skeleton attack speed is like hard difficulty
+                     minAttackInterval = this.getAttackInterval();
+                 }
+ 

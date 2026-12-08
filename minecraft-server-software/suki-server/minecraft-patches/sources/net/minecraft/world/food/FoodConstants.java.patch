@@ -1,0 +1,10 @@
+--- a/net/minecraft/world/food/FoodConstants.java
++++ b/net/minecraft/world/food/FoodConstants.java
+@@ -6,6 +_,7 @@
+     public static final float START_SATURATION = 5.0F;
+     public static final float SATURATION_FLOOR = 2.5F;
+     public static final float EXHAUSTION_DROP = 4.0F;
++    public static final float SLOW_EXHAUSTION_DROP = EXHAUSTION_DROP * 3; // Suki - Slower exhaustion when hunger bar is not full
+     public static final int HEALTH_TICK_COUNT = 80;
+     public static final int HEALTH_TICK_COUNT_SATURATED = 10;
+     public static final int HEAL_LEVEL = 18;

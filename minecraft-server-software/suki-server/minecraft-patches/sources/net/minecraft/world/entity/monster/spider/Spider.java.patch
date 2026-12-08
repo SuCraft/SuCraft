@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/monster/spider/Spider.java
++++ b/net/minecraft/world/entity/monster/spider/Spider.java
+@@ -159,7 +_,7 @@
+ 
+         if (groupData == null) {
+             groupData = new Spider.SpiderEffectsGroupData();
+-            if (level.getDifficulty() == Difficulty.HARD && random.nextFloat() < 0.1F * difficulty.getSpecialMultiplier()) {
++            if (true && level.getDifficulty() == Difficulty.HARD && random.nextFloat() < 0.1F * difficulty.getSpecialMultiplier()) { // Suki - Spiders can spawn with potion effects regardless of difficulty
+                 ((Spider.SpiderEffectsGroupData)groupData).setRandomEffect(random);
+             }
+         }

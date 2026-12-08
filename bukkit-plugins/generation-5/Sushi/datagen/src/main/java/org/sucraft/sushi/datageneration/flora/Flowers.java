@@ -34,7 +34,8 @@ public final class Flowers {
             Triple.of(1, SuCraftBlocks.WHITE_ROSE_BUSH.itemNMS(), Items.DYE.white()),
             Triple.of(1, SuCraftItems.CATTAIL.getNMS(), Items.DYE.brown()),
             Triple.of(1, SuCraftBlocks.WISTERIA.itemNMS(), Items.DYE.purple()),
-            Triple.of(4, SuCraftBlocks.WISTERIA_LITTER.itemNMS(), Items.DYE.purple())
+            Triple.of(4, SuCraftBlocks.WISTERIA_LITTER.itemNMS(), Items.DYE.purple()),
+            Triple.of(1, SuCraftBlocks.BLUSHING_LILIES.itemNMS(), Items.DYE.pink())
         ).forEach(triple -> factories.recipes().add(Recipes.start()
             .addRecipeSupplier(function -> Recipes.RecipeSupplier.withSuffix(
                 () -> function.provider

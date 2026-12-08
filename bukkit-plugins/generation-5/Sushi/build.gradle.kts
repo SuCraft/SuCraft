@@ -1372,6 +1372,9 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                             indexOf(JsonPrimitive("minecraft:patch_waterlily")) + 1,
                             JsonPrimitive("sucraft:lotus_lily_pad_patch")
                         )
+                        add("sucraft:swamp_blushing_lilies_fields")
+                        add("sucraft:swamp_blushing_lilies_patches")
+                        add("sucraft:swamp_blushing_lilies_patches_small")
                         add("sucraft:swamp_duckweed_dense_cover")
                         add("sucraft:swamp_duckweed_sparse_cover")
                         add("sucraft:swamp_duckweed_patches")

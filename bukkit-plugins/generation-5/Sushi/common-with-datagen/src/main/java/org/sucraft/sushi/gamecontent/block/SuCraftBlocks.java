@@ -360,6 +360,51 @@ public final class SuCraftBlocks {
     public static final SuCraftBlockType WHITE_ROSE_BUSH = blockType("white_rose_bush")
         .doubleFlower(Blocks.PEONY);
 
+    // Flora / Rose gold lilies
+
+    public static final SuCraftBlockType BLUSHING_LILIES = blockType("blushing_lilies")
+        .blockBuild(builder -> builder.factoryNMS(properties -> new FrogspawnBlock(properties) {
+
+            @Override
+            protected void onPlace(final BlockState state, final Level level, final BlockPos pos, final BlockState oldState, final boolean movedByPiston) {
+            }
+
+            @Override
+            protected void tick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
+                if (!this.canSurvive(state, level, pos)) {
+                    level.destroyBlock(pos, true);
+                }
+            }
+
+            public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+                return true;
+            }
+
+            public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+                return true;
+            }
+
+            public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
+                popResource(level, pos, new ItemStack(this));
+            }
+
+        }))
+        .propertiesFull(Blocks.FROGSPAWN)
+        .blockStateMappingAdd((block, builder) -> {
+            builder.setFromNMS(block.defaultBlockState());
+            builder.setToNMS(Blocks.AIR.defaultBlockState());
+        })
+        .updateItem(itemType -> {
+            itemType.itemStackMappingAdd((item, builder) -> {
+                builder.setFromNMS(item);
+                builder.setToNMS(Items.PINK_TULIP);
+            });
+        })
+        .constructorForDataGeneration(FrogspawnBlock::new)
+        .dataGenerateBlockLootTableForDropSelf()
+        .dataGenerateTag(BlockTags.WASHED_AWAY_BY_FLUIDS, BlockTags.REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES, BlockTags.REPLACEABLE_BY_MUSHROOMS)
+        .compostable(ContextIntProviders.COMPOSTABLE_LOW);
+
     // Flora / Water lilies
 
     public static final SuCraftBlockType BLUE_LOTUS_LILY_PAD = blockTypeWithoutItem("blue_lotus_lily_pad")

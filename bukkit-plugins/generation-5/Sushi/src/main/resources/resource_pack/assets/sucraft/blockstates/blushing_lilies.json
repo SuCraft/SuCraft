@@ -1,0 +1,192 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "sucraft:block/blushing_lilies"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies1"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies1",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies1",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies1",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies2"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies2",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies2",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies2",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies3"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies3",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies3",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies3",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies4"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies4",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies4",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies4",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies5"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies5",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies5",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies5",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies6"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies6",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies6",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies6",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies7"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies7",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies7",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies7",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies8"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies8",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies8",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies8",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies9"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies9",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies9",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies9",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies10"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies11"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies11",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies11",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies11",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies12"
+      },
+      {
+        "model": "sucraft:block/blushing_lilies12",
+        "y": 90
+      },
+      {
+        "model": "sucraft:block/blushing_lilies12",
+        "y": 180
+      },
+      {
+        "model": "sucraft:block/blushing_lilies12",
+        "y": 270
+      },
+      {
+        "model": "sucraft:block/blushing_lilies13"
+      }
+    ]
+  }
+}

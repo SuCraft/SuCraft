@@ -1,6 +1,6 @@
 --- a/src/main/java/spout/clientview/packetmapping/blockstate/apply/BlockStateInPacketMapper.java
 +++ b/src/main/java/spout/clientview/packetmapping/blockstate/apply/BlockStateInPacketMapper.java
-@@ -131,6 +_,50 @@
+@@ -131,6 +_,51 @@
                          LOGGER.warn("Stopping server because of an invalid block state mapping...");
                          throw new IllegalStateException("Stopping server because of an invalid block state mapping for " + BlockStateStringConversion.blockStateToString(state) + " for client views of type " + awarenessLevel);
                      }
@@ -26,8 +26,9 @@
 +                        }
 +                    }
 +                    {
-+                        // Duckweed is supposed to be mapped to air
-+                        if (state.getBlock().keyInBlockRegistry.getPath().equals("duckweed")) {
++                        // Duckweed and nymphaea are supposed to be mapped to air
++                        String path = state.getBlock().keyInBlockRegistry.getPath();
++                        if (path.equals("duckweed") || path.equals("blushing_lilies")) {
 +                            if (mapped.is(net.minecraft.world.level.block.Blocks.AIR) || mapped.is(net.minecraft.world.level.block.Blocks.CAVE_AIR)) {
 +                                // Duckweed can map to air
 +                                isExpected = true;

@@ -355,7 +355,7 @@ Sunflowers are slightly more common.
 ### Swamp
 
 The biome now includes [lily pads with flowers](#lily-pad-flowers), [oat reeds](#swamp-oats)
-[cattails](#cattail), [duckweed](#duckweed) and fallen trees.
+[cattails](#cattail), [duckweed](#duckweed), [nymphaea](#nymphaea) and fallen trees.
 The oak trees have been replaced by [swamp trees](#swamp-tree).
 Below the water, you will find the substrate is mostly [peat](#peat).
 
@@ -868,9 +868,16 @@ The wood type has:
 * 3 colors of leaves: yellow, orange and red
 * 3 saplings: one for each color of leaves
 
+### Nymphaea
+
+Small flowers that grow on water.
+They naturally generate in [swamps](#swamp).
+They can be cloned using bone meal.
+They can be crafted into dye.
+
 ### Oats
 
-A reed that grows in swamps.
+A reed that grows in [swamps](#swamp).
 It can be cloned using bone meal.
 It can be placed on dry land or in 1-block high still water.
 

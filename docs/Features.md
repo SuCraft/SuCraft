@@ -355,7 +355,8 @@ Sunflowers are slightly more common.
 ### Swamp
 
 The biome now includes [lily pads with flowers](#lily-pad-flowers), [oat reeds](#swamp-oats)
-[cattails](#cattail), [duckweed](#duckweed), [nymphaea](#nymphaea) and fallen trees.
+[cattails](#cattail), [duckweed](#duckweed),
+[blushing lily patches](#blushing-lily-patch) and fallen trees.
 The oak trees have been replaced by [swamp trees](#swamp-tree).
 Below the water, you will find the substrate is mostly [peat](#peat).
 
@@ -697,6 +698,13 @@ The wood type has:
 Unique barrels are added for most wood types.
 The vanilla barrel becomes the spruce barrel.
 
+### Blushing Lily Patch
+
+Small patches with flowers that grow on water.
+They naturally generate in [swamps](#swamp).
+They can be cloned using bone meal.
+They can be crafted into dye.
+
 ### Bookshelves
 
 Unique bookshelves are added for most wood types.
@@ -867,13 +875,6 @@ The wood type has:
 * Bookshelf
 * 3 colors of leaves: yellow, orange and red
 * 3 saplings: one for each color of leaves
-
-### Nymphaea
-
-Small flowers that grow on water.
-They naturally generate in [swamps](#swamp).
-They can be cloned using bone meal.
-They can be crafted into dye.
 
 ### Oats
 

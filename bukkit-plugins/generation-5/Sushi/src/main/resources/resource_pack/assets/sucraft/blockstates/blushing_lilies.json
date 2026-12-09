@@ -137,7 +137,8 @@
         "y": 270
       },
       {
-        "model": "sucraft:block/blushing_lilies9"
+        "model": "sucraft:block/blushing_lilies9",
+        "weight": 3
       },
       {
         "model": "sucraft:block/blushing_lilies9",
@@ -185,7 +186,8 @@
         "y": 270
       },
       {
-        "model": "sucraft:block/blushing_lilies13"
+        "model": "sucraft:block/blushing_lilies13",
+        "weight": 3
       }
     ]
   }

@@ -13,7 +13,7 @@ public final class CustomItemStackMappingAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.ITEM_STACK_MAPPING.compose(), event -> {
+        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.ITEM_STACK_MAPPING.compose(), event ->
             Arrays.stream(SuCraftItems.types()).forEach(item -> {
                 if (item.builderData().itemStackMappingBuilders != null) {
                     var building = item.computeItemStackMappingBuilding();
@@ -24,8 +24,8 @@ public final class CustomItemStackMappingAdder {
                         });
                     }
                 }
-            });
-        });
+            })
+        );
     }
 
 }

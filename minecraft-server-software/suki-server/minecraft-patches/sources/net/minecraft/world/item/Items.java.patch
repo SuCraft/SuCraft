@@ -37,3 +37,15 @@
      );
      public static final Item MELON_SLICE = registerItem(
          ItemIds.MELON_SLICE, new Item.Properties().food(Foods.MELON_SLICE).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)
+@@ -2400,6 +_,11 @@
+                 .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
+                 .stacksTo(16)
+                 .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
++                // Suki start - Banners can be equipped in head slot
++                .spout$nonVanillaComponent(
++                    DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(net.minecraft.core.Holder.direct(SoundEvents.WOOL_PLACE)).setEquipOnInteract(false).build()
++                )
++            // Suki end - Banners can be equipped in head slot
+         )
+     );
+     public static final Item END_CRYSTAL = registerItem(

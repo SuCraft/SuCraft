@@ -13,7 +13,7 @@ public final class CustomBlockStateMappingAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.BLOCK_STATE_MAPPING.compose(), event -> {
+        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.BLOCK_STATE_MAPPING.compose(), event ->
             Arrays.stream(SuCraftBlocks.types()).forEach(block -> {
                 if (block.builderData().blockStateMappingBuilders != null) {
                     var building = block.computeBlockStateMappingBuilding();
@@ -24,8 +24,8 @@ public final class CustomBlockStateMappingAdder {
                         });
                     }
                 }
-            });
-        });
+            })
+        );
     }
 
 }

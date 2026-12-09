@@ -9,6 +9,7 @@ import org.sucraft.sushi.clientview.packetmapping.blockstate.OldReplacedBlockMap
 import org.sucraft.sushi.clientview.packetmapping.itemstack.CustomItemStackMappingAdder;
 import org.sucraft.sushi.clientview.packetmapping.itemstack.OldReplacedItemMappings;
 import org.sucraft.sushi.gamecontent.block.CustomBlockAdder;
+import org.sucraft.sushi.gamecontent.item.BannersInHeadSlotItemMapping;
 import org.sucraft.sushi.gamecontent.item.CustomItemAdder;
 import org.sucraft.sushi.gamecontent.material.MaterialNameRewriting;
 import org.sucraft.sushi.clientview.packetmapping.component.TranslationKeyMapping;
@@ -33,6 +34,7 @@ class SushiPluginBootstrap implements PluginBootstrap {
         TranslationKeyMapping.register(context);
         OldReplacedBlockMappings.register(context);
         OldReplacedItemMappings.register(context);
+        BannersInHeadSlotItemMapping.register(context);
 
         // Register included data and resource packs
         registerIncludedDataPack(context);

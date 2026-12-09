@@ -15,7 +15,7 @@ public final class CustomItemAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(RegistryEvents.ITEM_TYPE.compose(), event -> {
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.ITEM_TYPE.compose(), event ->
             Arrays.stream(SuCraftItems.types()).forEach(item -> {
                 var builderData = item.builderData();
                 if (builderData.definedByCode) {
@@ -26,8 +26,8 @@ public final class CustomItemAdder {
                         builderData.postConstruction.accept(item, BuiltInRegistries.ITEM.getValueForCopying(ResourceKey.create(Registries.ITEM, item.identifier)).get());
                     }
                 }
-            });
-        });
+            })
+        );
     }
 
 }

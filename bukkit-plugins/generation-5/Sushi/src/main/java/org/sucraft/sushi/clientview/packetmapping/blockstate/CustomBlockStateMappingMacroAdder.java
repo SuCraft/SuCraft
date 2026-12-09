@@ -13,7 +13,7 @@ public final class CustomBlockStateMappingMacroAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.BLOCK_STATE_MAPPING_MACRO.compose(), event -> {
+        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.BLOCK_STATE_MAPPING_MACRO.compose(), event ->
             Arrays.stream(SuCraftBlocks.types()).forEach(block -> {
                 var builderData = block.builderData();
                 if (builderData.blockStateMappingMacroBuilding != null && !builderData.blockStateMappingMacroBuilding.isEmpty()) {
@@ -21,8 +21,8 @@ public final class CustomBlockStateMappingMacroAdder {
                         block.computeBlockStateMappingMacroBuilding().forEach(it -> it.accept((BlockStateMappingMacroRegistryEntryBuilderNMS) builder))
                     );
                 }
-            });
-        });
+            })
+        );
     }
 
 }

@@ -15,7 +15,7 @@ public final class CustomBlockAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(RegistryEvents.BLOCK_TYPE.compose(), event -> {
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.BLOCK_TYPE.compose(), event ->
             Arrays.stream(SuCraftBlocks.types()).forEach(block -> {
                 var builderData = block.builderData();
                 if (builderData.definedByCode) {
@@ -26,8 +26,8 @@ public final class CustomBlockAdder {
                         builderData.postConstruction.accept(block, BuiltInRegistries.BLOCK.getValueForCopying(ResourceKey.create(Registries.BLOCK, block.identifier)).get());
                     }
                 }
-            });
-        });
+            })
+        );
     }
 
 }

@@ -2,9 +2,6 @@ users: {}
 groups:
   stone_donator:
     permissions:
-      martijnshats.hat.all: true
-      sucraft.itemsonhead.all: true
-      suki.itemsonhead.all: true
       suki.moreitemsonhead.all: true
       martijnschat.donator_icon: true
       martijnschat.donator_icon_stone: true
@@ -47,6 +44,7 @@ groups:
       - gold_donator
   default:
     permissions:
+      suki.moreitemsonhead.all: false
       minecraft.command.advancement: false
       minecraft.command.attribute: false
       minecraft.command.ban: false
@@ -177,7 +175,6 @@ groups:
       minecraft.command.me: false
       minecraft.command.teammsg: false
       suki.itemsonhead.banner: true
-      suki.moreitemsonhead.banner: true
       lwc.info: false
       fastlogin.bukkit.command.premium: false
       fastlogin.bukkit.command.cracked: false

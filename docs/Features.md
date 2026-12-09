@@ -188,6 +188,10 @@ when not visible.
 
 ## Changes to items
 
+### Banner
+
+Banners can be worn in the head slot.
+
 ### Bow
 
 Bows can be enchanted with looting.
@@ -1114,6 +1118,10 @@ It contains a barrel and chest with some loot.
 ### Anti-grief
 
 CoreProtect logs all changes, and can be used to roll back.
+
+### Donator perks
+
+Donators can equip any item in their head slot.
 
 ### Images in item frames
 

@@ -1,0 +1,14 @@
+--- a/net/minecraft/world/inventory/ArmorSlot.java
++++ b/net/minecraft/world/inventory/ArmorSlot.java
+@@ -43,6 +_,11 @@
+ 
+     @Override
+     public boolean mayPlace(final ItemStack itemStack) {
++        // Suki start - Any item can be equipped in head slot
++        if (this.slot == EquipmentSlot.HEAD && this.owner instanceof net.minecraft.server.level.ServerPlayer player && player.getBukkitEntity().hasPermission("suki.moreitemsonhead.all")) {
++            return true;
++        }
++        // Suki end - Any item can be equipped in head slot
+         return this.owner.isEquippableInSlot(itemStack, this.slot);
+     }
+ 

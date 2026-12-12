@@ -22,6 +22,18 @@ public interface ConsumerWriteBatch extends AutoCloseable {
         return true;
     }
 
+    default boolean wasCommitDefinitelyRejected() {
+        return false;
+    }
+
+    default Throwable getCommitFailure() {
+        return null;
+    }
+
+    default Throwable getDeferredFlushFailure() {
+        return null;
+    }
+
     default boolean shouldCommit() {
         return false;
     }

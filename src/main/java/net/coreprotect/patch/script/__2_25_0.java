@@ -1,30 +1,38 @@
 package net.coreprotect.patch.script;
 
 import java.sql.Connection;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
 import net.coreprotect.config.Config;
 import net.coreprotect.config.ConfigHandler;
+import net.coreprotect.database.DatabaseType;
 import net.coreprotect.patch.Patch;
 import net.coreprotect.utility.ErrorReporter;
 
-public class __2_25_0 {
+public class __2_25_0 implements PatchScript {
 
     private static final int MYSQL_DUPLICATE_KEY_NAME = 1061;
+    private static final String SAVEPOINT_NAME = "patch_2_25_0";
 
-    protected static boolean patchClickHouse(Statement statement) {
-        return true;
+    @Override
+    public String version() {
+        return "2.25.0";
     }
 
-    protected static boolean patchDuckDB(Statement statement) {
-        return true;
-    }
-
-    protected static boolean patch(Statement statement) {
-        if (Config.getGlobal().MYSQL) {
-            if (!createEntityInteractionTable(statement)
+    @Override
+    public boolean apply(Statement statement, DatabaseType databaseType) {
+        if (databaseType == null) {
+            return true;
+        }
+        if (databaseType.isClickHouse()) {
+            return patchClickHouse(statement);
+        }
+        if (databaseType.isDuckDB()) {
+            return patchDuckDB(statement);
+        }
+        if (databaseType.isMySQL()) {
+            if (!createEntityInteractionTable(statement, true)
                     || !createMySQLPrefixIndex(statement, ConfigHandler.prefix + "chat", "message_prefix_index", "message(16)")
                     || !createMySQLPrefixIndex(statement, ConfigHandler.prefix + "command", "message_prefix_index", "message(16)")) {
                 return false;
@@ -39,12 +47,19 @@ public class __2_25_0 {
 
         Connection connection = null;
         boolean autoCommit = true;
+        boolean savepointCreated = false;
         try {
             connection = statement.getConnection();
             autoCommit = connection.getAutoCommit();
-            connection.setAutoCommit(false);
-            if (!createEntityInteractionTable(statement)) {
-                connection.rollback();
+            if (autoCommit) {
+                connection.setAutoCommit(false);
+            }
+            else {
+                statement.execute("SAVEPOINT " + SAVEPOINT_NAME);
+                savepointCreated = true;
+            }
+            if (!createEntityInteractionTable(statement, false)) {
+                rollbackSqlite(connection, statement, autoCommit, savepointCreated, null);
                 return false;
             }
             String[] indexQueries = new String[10];
@@ -56,27 +71,53 @@ public class __2_25_0 {
             for (String query : indexQueries) {
                 statement.executeUpdate(query);
                 if (!Patch.continuePatch()) {
-                    connection.rollback();
+                    rollbackSqlite(connection, statement, autoCommit, savepointCreated, null);
                     return false;
                 }
             }
-            connection.commit();
+            if (autoCommit) {
+                connection.commit();
+            }
+            else {
+                statement.execute("RELEASE SAVEPOINT " + SAVEPOINT_NAME);
+            }
             return true;
         }
         catch (Exception e) {
-            rollback(connection);
+            rollbackSqlite(connection, statement, autoCommit, savepointCreated, e);
             ErrorReporter.report(e);
             return false;
         }
         finally {
-            restoreAutoCommit(connection, autoCommit);
+            if (autoCommit) {
+                restoreAutoCommit(connection, true);
+            }
         }
     }
 
-    private static boolean createEntityInteractionTable(Statement statement) {
+    protected static boolean patchClickHouse(Statement statement) {
+        return true;
+    }
+
+    protected static boolean patchDuckDB(Statement statement) {
+        return true;
+    }
+
+    protected static boolean patch(Statement statement) {
+        DatabaseType databaseType = ConfigHandler.databaseType;
+        if (Config.getGlobal().MYSQL && (databaseType == null || databaseType.isSQLite())) {
+            databaseType = DatabaseType.MYSQL;
+        }
+        else if (databaseType == null) {
+            databaseType = DatabaseType.SQLITE;
+        }
+        return new __2_25_0().apply(statement, databaseType);
+    }
+
+    private static boolean createEntityInteractionTable(Statement statement, boolean mysql) {
         String table = ConfigHandler.prefix + "entity_interaction";
         try {
-            if (Config.getGlobal().MYSQL) {
+            if (mysql) {
                 String indexes = ", INDEX(wid,x,z,time), INDEX(entity_spawn_rowid,time), INDEX(user,time), INDEX(type,time), INDEX(action,time)";
                 statement.executeUpdate("CREATE TABLE IF NOT EXISTS " + table + "(rowid int NOT NULL AUTO_INCREMENT,PRIMARY KEY(rowid), time int, user int, entity_spawn_rowid int NOT NULL, wid int, x int, y int, z int, type int, action tinyint, metadata mediumblob, rolled_back tinyint" + indexes + ") ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4");
             }
@@ -113,13 +154,7 @@ public class __2_25_0 {
 
     private static boolean widenMySQLEntityData(Statement statement, String table) {
         try {
-            try (ResultSet resultSet = statement.executeQuery("SHOW COLUMNS FROM " + table + " LIKE 'data'")) {
-                if (resultSet.next() && "mediumblob".equalsIgnoreCase(resultSet.getString("Type"))) {
-                    return true;
-                }
-            }
-
-            statement.executeUpdate("ALTER TABLE " + table + " MODIFY data MEDIUMBLOB");
+            MySqlColumnPatch.widenBlob(statement, table, "data");
             return true;
         }
         catch (Exception e) {
@@ -128,7 +163,39 @@ public class __2_25_0 {
         }
     }
 
-    private static void rollback(Connection connection) {
+    private static void rollbackSqlite(Connection connection, Statement statement, boolean autoCommit, boolean savepointCreated, Throwable primaryFailure) {
+        if (autoCommit) {
+            rollback(connection, primaryFailure);
+            return;
+        }
+        if (!savepointCreated || statement == null) {
+            return;
+        }
+        try {
+            statement.execute("ROLLBACK TO SAVEPOINT " + SAVEPOINT_NAME);
+        }
+        catch (Exception e) {
+            if (primaryFailure != null) {
+                primaryFailure.addSuppressed(e);
+            }
+            else {
+                ErrorReporter.report(e);
+            }
+        }
+        try {
+            statement.execute("RELEASE SAVEPOINT " + SAVEPOINT_NAME);
+        }
+        catch (Exception e) {
+            if (primaryFailure != null) {
+                primaryFailure.addSuppressed(e);
+            }
+            else {
+                ErrorReporter.report(e);
+            }
+        }
+    }
+
+    private static void rollback(Connection connection, Throwable primaryFailure) {
         if (connection == null) {
             return;
         }
@@ -136,7 +203,12 @@ public class __2_25_0 {
             connection.rollback();
         }
         catch (Exception e) {
-            ErrorReporter.report(e);
+            if (primaryFailure != null) {
+                primaryFailure.addSuppressed(e);
+            }
+            else {
+                ErrorReporter.report(e);
+            }
         }
     }
 

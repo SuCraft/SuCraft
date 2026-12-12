@@ -197,7 +197,7 @@ class FileToUpdateByDownloading(
 val targetFiles = arrayListOf(
     FileToUpdateByGradleTask(
         "minecraft-server/server.jar",
-        "minecraft-server-software/suki-server/build/libs/suki-bundler-26.3-R0.1-SNAPSHOT.jar",
+        "minecraft-server-software/suki-server/build/libs/suki-bundler-26.4-R0.1-SNAPSHOT.jar",
         ":minecraft-server-software:suki-server:createBundlerJar"
     ),
     FileToUpdateByMavenPackage(

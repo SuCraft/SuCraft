@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/Block.java
 +++ b/net/minecraft/world/level/block/Block.java
-@@ -74,7 +_,7 @@
+@@ -78,7 +_,7 @@
  import org.jspecify.annotations.Nullable;
  import org.slf4j.Logger;
  
@@ -9,7 +9,7 @@
      private static final Logger LOGGER = LogUtils.getLogger();
      private final Holder.Reference<Block> builtInRegistryHolder = BuiltInRegistries.BLOCK.createIntrusiveHolder(this);
      public static final spout.gamecontent.datadriven.block.registry.BlockStateRegistry BLOCK_STATE_REGISTRY = spout.gamecontent.datadriven.block.registry.BlockStateRegistry.get(); // Spout - More data-driven - Minecraft registries - Custom registries for blocks and items
-@@ -761,6 +_,73 @@
+@@ -769,6 +_,73 @@
          return 0;
      }
      // CraftBukkit end

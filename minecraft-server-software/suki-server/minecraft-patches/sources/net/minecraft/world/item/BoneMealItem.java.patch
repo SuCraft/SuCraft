@@ -9,7 +9,7 @@
              }
  
              return true;
-@@ -152,7 +_,7 @@
+@@ -150,7 +_,7 @@
          BlockState blockState = level.getBlockState(pos);
          if (blockState.getBlock() instanceof BonemealableBlock bonemealableBlock) {
              BlockPos particlePos = bonemealableBlock.getParticlePos(pos);

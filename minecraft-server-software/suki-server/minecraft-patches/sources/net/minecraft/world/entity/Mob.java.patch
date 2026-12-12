@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -948,7 +_,7 @@
+@@ -969,7 +_,7 @@
          }
  
          int sacrifice = (int)(this.getHealth() - this.getMaxHealth() * 0.33F);
@@ -9,7 +9,7 @@
          if (sacrifice < 0) {
              sacrifice = 0;
          }
-@@ -1153,7 +_,7 @@
+@@ -1174,7 +_,7 @@
                  }
              }
  

@@ -1,5 +1,8 @@
 package org.sucraft.sushi.gamecontent.block;
 
+import com.google.gson.JsonPrimitive;
+import com.mojang.datafixers.util.Pair;
+import com.mojang.serialization.JsonOps;
 import it.unimi.dsi.fastutil.booleans.Boolean2ObjectFunction;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -42,9 +45,10 @@ import net.minecraft.world.level.block.InfestedBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TallSeagrassBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -85,6 +89,7 @@ import spout.gamecontent.builtin.block.LongPlantPart;
 import spout.gamecontent.builtin.block.SandSlabBlock;
 import spout.gamecontent.builtin.block.SandStairBlock;
 import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
+import spout.gamecontent.datadriven.block.subtypes.SubtypeCodecs;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
@@ -146,6 +151,19 @@ public final class SuCraftBlocks {
             })
         );
 
+    // Flora / Banksia
+
+    public static final SuCraftBlockType BANKSIA = blockType("banksia")
+        .doubleFlower(Blocks.TALL_GRASS)
+        .dataGenerateModel((Consumer<Models.CollectedFactory>) null)
+        .updateItem(itemType ->
+            itemType.dataGenerateModel((factory, item) ->
+                factory.addItem(generators ->
+                    PlatformDependent.ItemModelGenerators.generateFlatItem(generators, item)
+                )
+            )
+        );
+
     // Flora / Bluebell
 
     public static final SuCraftBlockType BLUEBELL = blockType("bluebell")
@@ -169,7 +187,7 @@ public final class SuCraftBlocks {
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.XZ)
         ).blockStateMappingAddLater(block ->
@@ -198,7 +216,7 @@ public final class SuCraftBlocks {
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.XZ)
         ).blockStateMappingAddLater(block ->
@@ -305,7 +323,7 @@ public final class SuCraftBlocks {
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.XZ)
         ).blockStateMappingAddLater(block ->
@@ -338,7 +356,7 @@ public final class SuCraftBlocks {
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.XZ)
         )
@@ -427,7 +445,7 @@ public final class SuCraftBlocks {
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(BlockBehaviour.OffsetType.NONE)
         )
@@ -543,7 +561,7 @@ public final class SuCraftBlocks {
 
     private static void finalizeFlintBlockProperties(BlockBehaviour.Properties properties) {
         properties.instrument(Blocks.NETHERITE_BLOCK.properties().instrument);
-        properties.sound(SoundType.METAL);
+        properties.sound(BlockSoundSets.METAL);
         properties.mapColor(MapColor.COLOR_GRAY);
         properties.strength(3.5f, 6.0f);
         PlatformDependent.BlockBehaviourProperties.setRequiresCorrectToolForDrops(properties, false);
@@ -734,7 +752,7 @@ public final class SuCraftBlocks {
             .slab().slabFallback(Blocks.OAK_SLAB).slabFinalizer(SuCraftBlockType::flammableLikeHay)
             .stairs().stairsFallback(Blocks.OAK_STAIRS).stairsFinalizer(SuCraftBlockType::flammableLikeHay)
             .wall().wallFallback(Blocks.SULFUR_WALL).wallFinalizer(SuCraftBlockType::flammableLikeHay)
-            .button().blockSetType(BlockSetType.OAK).buttonFallback(Blocks.OAK_BUTTON)
+            .button().blockSetType(BlockSetType.DEFAULT_WOOD).buttonFallback(Blocks.OAK_BUTTON)
             .pressurePlate().pressurePlateFallback(Blocks.OAK_PRESSURE_PLATE)
             .build();
 
@@ -1323,9 +1341,6 @@ public final class SuCraftBlocks {
     public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate CALCITE =
         BlockSet.builder("calcite").mineableWithPickaxe()
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.CALCITE)
-            .slab().slabFallback(Blocks.WOOL_SLAB.white())
-            .stairs().stairsFallback(Blocks.WOOL_STAIRS.white())
-            .stoneWall().wallFallback(Blocks.DIORITE_WALL)
             /*.stoneFence().fenceFallback(Blocks.PALE_OAK_FENCE)*/
             .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.PALE_OAK_BUTTON)
             .stonePressurePlate().pressurePlateFallback(Blocks.PALE_OAK_PRESSURE_PLATE)
@@ -1333,10 +1348,10 @@ public final class SuCraftBlocks {
 
     public static final BlockSet.WithFullBlockAndSlabAndStairsAndWallAndButtonAndPressurePlate POLISHED_CALCITE =
         BlockSet.builder("polished_calcite").mineableWithPickaxe()
-            .fullBlock().vanilla(Blocks.CALCITE).fullBlockItemTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY)
-            .slab().slabFallback(Blocks.POLISHED_DIORITE_SLAB)
-            .stairs().stairsFallback(Blocks.POLISHED_DIORITE_STAIRS)
-            .stoneWall().wallFallback(Blocks.DIORITE_WALL)
+            .fullBlock().vanilla(Blocks.POLISHED_CALCITE).fullBlockItemTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY)
+            .slab().slabFallback(Blocks.POLISHED_CALCITE_SLAB)
+            .stairs().stairsFallback(Blocks.POLISHED_CALCITE_STAIRS)
+            .stoneWall().wallFallback(Blocks.POLISHED_CALCITE_WALL)
             /*.stoneFence().fenceFallback(Blocks.PALE_OAK_FENCE)*/
             .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.PALE_OAK_BUTTON)
             .stonePressurePlate().pressurePlateFallback(Blocks.PALE_OAK_PRESSURE_PLATE)
@@ -1344,25 +1359,25 @@ public final class SuCraftBlocks {
 
     public static final BlockSet.WithFullBlockAndSlabAndStairsAndWallAndButtonAndPressurePlate CALCITE_BRICKS =
         BlockSet.builder("calcite_bricks").mineableWithPickaxe()
-            .fullBlock().vanilla(Blocks.CALCITE).fullBlockItemTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY)
-            .slab().slabFallback(Blocks.POLISHED_DIORITE_SLAB)
-            .stairs().stairsFallback(Blocks.POLISHED_DIORITE_STAIRS)
-            .stoneWall().wallFallback(Blocks.DIORITE_WALL)
+            .fullBlock().vanilla(Blocks.POLISHED_CALCITE_BRICKS).fullBlockItemTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY)
+            .slab().slabFallback(Blocks.POLISHED_CALCITE_BRICK_SLAB)
+            .stairs().stairsFallback(Blocks.POLISHED_CALCITE_BRICK_STAIRS)
+            .stoneWall().wallFallback(Blocks.POLISHED_CALCITE_BRICK_WALL)
             /*.stoneFence().fenceFallback(Blocks.PALE_OAK_FENCE)*/
             .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.PALE_OAK_BUTTON)
             .stonePressurePlate().pressurePlateFallback(Blocks.PALE_OAK_PRESSURE_PLATE)
             .build();
 
     public static final SuCraftBlockType CHISELED_CALCITE_BRICKS = blockType("chiseled_calcite_bricks")
-        .fullBlock(Blocks.CALCITE)
+        .fullBlock(Blocks.POLISHED_CALCITE_BRICKS)
         .mineableWithPickaxe()
         .dataGenerateItemTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY);
 
     public static final BlockSet.WithFullBlockAndSlabAndStairs CALCITE_PILLAR = stonePillarSet(
         "calcite_pillar",
-        Blocks.CALCITE,
-        Blocks.POLISHED_DIORITE_SLAB,
-        Blocks.POLISHED_DIORITE_STAIRS
+        Blocks.CALCITE_PILLAR,
+        Blocks.POLISHED_CALCITE_SLAB,
+        Blocks.POLISHED_CALCITE_STAIRS
     );
 
     // Stone / Cinnabar
@@ -2394,10 +2409,10 @@ public final class SuCraftBlocks {
             .build();
 
     public static final SuCraftBlockType AZALEA_DOOR = blockType("azalea_door")
-        .woodenDoor(AZALEA_PLANKS::fullBlockNMS, () -> BlockSetType.BIRCH, Blocks.BIRCH_DOOR);
+        .woodenDoor(AZALEA_PLANKS::fullBlockNMS, () -> BlockSetType.DEFAULT_WOOD, Blocks.BIRCH_DOOR);
 
     public static final SuCraftBlockType AZALEA_TRAPDOOR = blockType("azalea_trapdoor")
-        .woodenTrapdoor(AZALEA_PLANKS::fullBlockNMS, () -> BlockSetType.BIRCH, Blocks.BIRCH_TRAPDOOR);
+        .woodenTrapdoor(AZALEA_PLANKS::fullBlockNMS, () -> BlockSetType.DEFAULT_WOOD, Blocks.BIRCH_TRAPDOOR);
 
     public static final BlockSet.WithFullBlockAndSlabAndStairs AZALEA_BOOKSHELF = bookshelf(
         "azalea_bookshelf",
@@ -2747,7 +2762,7 @@ public final class SuCraftBlocks {
         int leavesParticleColor,
         @Nullable Supplier<AmbientLeavesBlockSoundPlayer> ambientSoundPlayer,
         MapColor mapColor,
-        @Nullable SoundType soundType,
+        @Nullable ResourceKey<BlockSoundSet> blockSoundSet,
         Supplier<Block> sapling
     ) {
         return blockType(path).untintedLeaves(
@@ -2757,7 +2772,7 @@ public final class SuCraftBlocks {
             ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, leavesParticleColor),
             ambientSoundPlayer,
             mapColor,
-            soundType,
+            blockSoundSet,
             sapling,
             null
         );
@@ -2770,7 +2785,7 @@ public final class SuCraftBlocks {
         Block fallback,
         @Nullable Float leafParticleChance,
         MapColor mapColor,
-        @Nullable SoundType soundType,
+        @Nullable ResourceKey<BlockSoundSet> blockSoundSet,
         Supplier<Block> sapling
     ) {
         return blockType(path).tintedLeaves(
@@ -2779,7 +2794,7 @@ public final class SuCraftBlocks {
             fallback,
             leafParticleChance,
             mapColor,
-            soundType,
+            blockSoundSet,
             sapling,
             null
         );
@@ -2793,7 +2808,7 @@ public final class SuCraftBlocks {
         0xffffff,
         () -> AmbientLeavesBlockSoundPlayer.of(Holder.direct(SoundEvents.DRY_GRASS), SuCraftBlockTags.REQUIRED_FOR_FROST_LEAF_AMBIENCE),
         MapColor.SNOW,
-        SoundType.SNOW,
+        BlockSoundSets.SNOW,
         FROST_SAPLING::getNMS
     );
 
@@ -2810,10 +2825,10 @@ public final class SuCraftBlocks {
             .build();
 
     public static final SuCraftBlockType FROST_DOOR = blockType("frost_door")
-        .woodenDoor(FROST_PLANKS::fullBlockNMS, () -> BlockSetType.OAK, Blocks.PALE_OAK_DOOR, false);
+        .woodenDoor(FROST_PLANKS::fullBlockNMS, () -> BlockSetType.DEFAULT_WOOD, Blocks.PALE_OAK_DOOR, false);
 
     public static final SuCraftBlockType FROST_TRAPDOOR = blockType("frost_trapdoor")
-        .woodenTrapdoor(FROST_PLANKS::fullBlockNMS, () -> BlockSetType.OAK, Blocks.PALE_OAK_TRAPDOOR, false);
+        .woodenTrapdoor(FROST_PLANKS::fullBlockNMS, () -> BlockSetType.DEFAULT_WOOD, Blocks.PALE_OAK_TRAPDOOR, false);
 
     // Wood / Trees / Maple
 
@@ -2864,7 +2879,7 @@ public final class SuCraftBlocks {
         0xb97e00,
         () -> AmbientLeavesBlockSoundPlayer.of(SoundEvents.POPLAR_LEAVES_AMBIENT, BlockTags.REQUIRED_FOR_POPLAR_LEAF_AMBIENCE),
         MapColor.TERRACOTTA_YELLOW,
-        SoundType.POPLAR_LEAVES,
+        BlockSoundSets.POPLAR_LEAVES,
         YELLOW_MAPLE_SAPLING::getNMS
     );
 
@@ -2876,7 +2891,7 @@ public final class SuCraftBlocks {
         0x9f4c21,
         () -> AmbientLeavesBlockSoundPlayer.of(SoundEvents.POPLAR_LEAVES_AMBIENT, BlockTags.REQUIRED_FOR_POPLAR_LEAF_AMBIENCE),
         MapColor.TERRACOTTA_ORANGE,
-        SoundType.POPLAR_LEAVES,
+        BlockSoundSets.POPLAR_LEAVES,
         ORANGE_MAPLE_SAPLING::getNMS
     );
 
@@ -2888,7 +2903,7 @@ public final class SuCraftBlocks {
         0x933a38,
         () -> AmbientLeavesBlockSoundPlayer.of(SoundEvents.POPLAR_LEAVES_AMBIENT, BlockTags.REQUIRED_FOR_POPLAR_LEAF_AMBIENCE),
         MapColor.COLOR_RED,
-        SoundType.POPLAR_LEAVES,
+        BlockSoundSets.POPLAR_LEAVES,
         RED_MAPLE_SAPLING::getNMS
     );
 
@@ -2905,10 +2920,10 @@ public final class SuCraftBlocks {
             .build();
 
     public static final SuCraftBlockType MAPLE_DOOR = blockType("maple_door")
-        .woodenDoor(MAPLE_PLANKS::fullBlockNMS, () -> BlockSetType.ACACIA, Blocks.ACACIA_DOOR);
+        .woodenDoor(MAPLE_PLANKS::fullBlockNMS, () -> BlockSetType.DEFAULT_WOOD, Blocks.ACACIA_DOOR);
 
     public static final SuCraftBlockType MAPLE_TRAPDOOR = blockType("maple_trapdoor")
-        .woodenTrapdoor(MAPLE_PLANKS::fullBlockNMS, () -> BlockSetType.ACACIA, Blocks.ACACIA_TRAPDOOR);
+        .woodenTrapdoor(MAPLE_PLANKS::fullBlockNMS, () -> BlockSetType.DEFAULT_WOOD, Blocks.ACACIA_TRAPDOOR);
 
     public static final BlockSet.WithFullBlockAndSlabAndStairs MAPLE_BOOKSHELF = bookshelf(
         "maple_bookshelf",
@@ -2974,10 +2989,10 @@ public final class SuCraftBlocks {
             .build();
 
     public static final SuCraftBlockType SWAMP_DOOR = blockType("swamp_door")
-        .woodenDoor(SWAMP_PLANKS::fullBlockNMS, () -> BlockSetType.OAK, Blocks.POPLAR_DOOR);
+        .woodenDoor(SWAMP_PLANKS::fullBlockNMS, () -> BlockSetType.DEFAULT_WOOD, Blocks.POPLAR_DOOR);
 
     public static final SuCraftBlockType SWAMP_TRAPDOOR = blockType("swamp_trapdoor")
-        .woodenTrapdoor(SWAMP_PLANKS::fullBlockNMS, () -> BlockSetType.OAK, Blocks.POPLAR_TRAPDOOR);
+        .woodenTrapdoor(SWAMP_PLANKS::fullBlockNMS, () -> BlockSetType.DEFAULT_WOOD, Blocks.POPLAR_TRAPDOOR);
 
     public static final BlockSet.WithFullBlockAndSlabAndStairs SWAMP_BOOKSHELF = bookshelf(
         "swamp_bookshelf",
@@ -3072,7 +3087,7 @@ public final class SuCraftBlocks {
                 builder.woodenWall(computedIsFlammable).wallFallback(wallFallback != null ? wallFallback.get() : getVanillaPlankWallFallback(Objects.requireNonNull(woodType)))
                     .woodenFence(computedIsFlammable).fenceFallback(fenceFallback != null ? fenceFallback.get() : BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(name + "_fence")))
                     .woodenFenceGate(Objects.requireNonNull(woodType), computedIsFlammable).fenceGateFallback(fenceGateFallback != null ? fenceGateFallback.get() : BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(name + "_fence_gate")))
-                    .woodenButton(blockSetType != null ? blockSetType : BlockSetType.values().filter(type -> type.name().equals(Objects.requireNonNull(woodType).name())).findFirst().get(), computedIsFlammable).buttonFallback(buttonFallback != null ? buttonFallback.get() : BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(name + "_button")))
+                    .woodenButton(blockSetType != null ? blockSetType : SubtypeCodecs.BLOCK_SET_TYPE_CODEC.decode(JsonOps.INSTANCE, new JsonPrimitive(Objects.requireNonNull(woodType).name())).mapOrElse(Pair::getFirst, _ -> BlockSetType.DEFAULT_WOOD), computedIsFlammable).buttonFallback(buttonFallback != null ? buttonFallback.get() : BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(name + "_button")))
                     .woodenPressurePlate(computedIsFlammable).pressurePlateFallback(pressurePlateFallback != null ? pressurePlateFallback.get() : BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(name + "_pressure_plate")));
             }
             if (computedIsFlammable) {

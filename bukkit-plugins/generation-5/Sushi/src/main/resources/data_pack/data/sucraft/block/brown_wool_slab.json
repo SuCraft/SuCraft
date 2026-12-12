@@ -6,6 +6,6 @@
     "ignited_by_lava": true,
     "instrument": "minecraft:guitar",
     "map_color": "minecraft:color_brown",
-    "sound_type": "minecraft:wool"
+    "block_sound_set": "minecraft:wool"
   }
 }

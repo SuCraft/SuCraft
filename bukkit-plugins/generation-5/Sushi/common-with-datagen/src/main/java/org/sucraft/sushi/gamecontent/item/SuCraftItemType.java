@@ -304,7 +304,7 @@ public final class SuCraftItemType implements ItemLike {
     }
 
     public SuCraftItemType dataGenerateModel(@Nullable BiConsumer<Models.CollectedFactory, Item> factoryAndItemConsumer) {
-        return this.dataGenerateModel(factory -> factoryAndItemConsumer.accept(factory, this.getNMS()));
+        return this.dataGenerateModel(factoryAndItemConsumer == null ? null : factory -> factoryAndItemConsumer.accept(factory, this.getNMS()));
     }
 
     public SuCraftItemType dataGenerateTag(TagKey<Item> tag) {

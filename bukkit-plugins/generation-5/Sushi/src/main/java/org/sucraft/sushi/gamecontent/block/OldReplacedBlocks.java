@@ -22,6 +22,7 @@ public final class OldReplacedBlocks {
             sameBlockSlabStairsBases.add(color + "_wool");
         }
         sameBlockSlabStairsBases.add("tuff");
+        sameBlockSlabStairsBases.add("calcite");
         for (var base : sameBlockSlabStairsBases) {
             sameBlockPaths.add(base + "_slab");
             sameBlockPaths.add(base + "_stairs");

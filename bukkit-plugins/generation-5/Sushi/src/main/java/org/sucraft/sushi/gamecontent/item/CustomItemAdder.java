@@ -1,6 +1,7 @@
 package org.sucraft.sushi.gamecontent.item;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
+import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.event.RegistryEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,7 +16,7 @@ public final class CustomItemAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(RegistryEvents.ITEM_TYPE.compose(), event ->
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.ITEM), event ->
             Arrays.stream(SuCraftItems.types()).forEach(item -> {
                 var builderData = item.builderData();
                 if (builderData.definedByCode) {

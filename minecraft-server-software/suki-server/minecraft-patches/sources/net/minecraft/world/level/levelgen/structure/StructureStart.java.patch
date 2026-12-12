@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/levelgen/structure/StructureStart.java
 +++ b/net/minecraft/world/level/levelgen/structure/StructureStart.java
-@@ -90,6 +_,28 @@
+@@ -80,6 +_,28 @@
          final BoundingBox chunkBB,
          final ChunkPos chunkPos
      ) {
@@ -29,7 +29,7 @@
          List<StructurePiece> pieces = this.pieceContainer.pieces();
          if (!pieces.isEmpty()) {
              BoundingBox centerBB = pieces.get(0).boundingBox;
-@@ -109,6 +_,7 @@
+@@ -99,6 +_,7 @@
                  transformerAccessor.setStructureTransformer(new org.bukkit.craftbukkit.util.CraftStructureTransformer(this.generationEventCause, level, structureManager, this.structure, chunkBB, chunkPos));
                  for (StructurePiece piece : intersectingPieces) {
                      piece.postProcess(transformerAccessor, structureManager, generator, random, chunkBB, chunkPos, referencePos);
@@ -37,7 +37,7 @@
                  }
                  transformerAccessor.getStructureTransformer().discard();
              }
-@@ -116,6 +_,18 @@
+@@ -106,6 +_,18 @@
  
              this.structure.afterPlace(level, structureManager, generator, random, chunkBB, chunkPos, this.pieceContainer);
          }

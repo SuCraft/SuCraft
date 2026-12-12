@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "sucraft:block/banksia_bottom"
+    },
+    "half=upper": {
+      "model": "sucraft:block/banksia_top"
+    }
+  }
+}

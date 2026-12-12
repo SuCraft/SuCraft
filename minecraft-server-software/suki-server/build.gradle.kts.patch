@@ -1,6 +1,6 @@
 --- a/spout-server/build.gradle.kts
 +++ b/spout-server/build.gradle.kts
-@@ -40,6 +_,29 @@
+@@ -41,6 +_,29 @@
      }
      activeFork = spout
      // Spout end - Project setup - Set up Paperweight
@@ -28,9 +28,9 @@
 +    activeFork = suki
 +    // Suki end - Project setup - Set up Paperweight
  
-     updatingMinecraft {
-         //oldPaperCommit = "e5fe71723e2ffde7cc9fafc085ac3bb73e63175e"
-@@ -59,7 +_,7 @@
+     //updatingMinecraft {
+     //    oldPaperCommit = "26e0e6344fe7625e70cdf32b89e7aea11d6fb3b2"
+@@ -64,7 +_,7 @@
  }
  val services = objects.newInstance<Services>()
  
@@ -39,7 +39,38 @@
      val devBundleComponent = publishing.softwareComponentFactory.adhoc("devBundle")
      components.add(devBundleComponent)
  
-@@ -107,26 +_,20 @@
+@@ -128,7 +_,7 @@
+ }
+ 
+ dependencies {
+-    implementation(project(":spout-api")) // Spout - Project setup - Set up Gradle project
++    implementation(project(":suki-api")) // Spout - Project setup - Set up Gradle project // Suki - Project setup - Set up Gradle project
+     implementation(platform("ca.spottedleaf.leafpile:bom:1.3.3"))
+     implementation("ca.spottedleaf.leafpile:common")
+     implementation("ca.spottedleaf.leafpile:concurrentutil")
+@@ -193,15 +_,15 @@
+             "Main-Class" to "org.bukkit.craftbukkit.Main",
+             "Add-Opens" to "java.base/java.lang", // Spout - Synchronize Bukkit enums - Add module opens to server JAR
+             "Enable-Final-Field-Mutation" to "ALL-UNNAMED", // Spout - Synchronize Bukkit enums - Add enable final field mutation to server JAR
+-            "Implementation-Title" to "Spout", // Spout - Branding changes - Rename server brand
++            "Implementation-Title" to "Suki", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
+             "Implementation-Version" to implementationVersion,
+             "Implementation-Build-Date" to date, // Spout - Project setup - Include Git date as "Implementation-Build-Date"
+-            "Implementation-Vendor" to "Spout authors & contributors", // Spout - Branding changes - Rename server brand
+-            "Specification-Title" to "Spout", // Spout - Branding changes - Rename server brand
++            "Implementation-Vendor" to "Martijn Muijsers", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
++            "Specification-Title" to "Suki", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
+             "Specification-Version" to project.version,
+-            "Specification-Vendor" to "Spout authors & contributors", // Spout - Branding changes - Rename server brand
+-            "Brand-Id" to "spout:spout-paper-server", // Spout - Branding changes - Rename server brand
+-            "Brand-Name" to "Spout", // Spout - Branding changes - Rename server brand
++            "Specification-Vendor" to "Martijn Muijsers", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
++            "Brand-Id" to "sucraft:suki-server", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
++            "Brand-Name" to "Suki", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
+             "Build-Number" to (build ?: ""),
+             "Build-Time" to buildTime.toString(),
+             "Git-Branch" to gitBranch,
+@@ -215,26 +_,20 @@
  
  // Spout start - Project setup - Set project directory references
  sourceSets {
@@ -72,38 +103,7 @@
  }
  val log4jPlugins = sourceSets.create("log4jPlugins", Action {
      java { srcDir("../paper-server/src/log4jPlugins/java") }
-@@ -154,7 +_,7 @@
- }
- 
- dependencies {
--    implementation(project(":spout-api")) // Spout - Project setup - Set up Gradle project
-+    implementation(project(":suki-api")) // Spout - Project setup - Set up Gradle project // Suki - Project setup - Set up Gradle project
-     implementation(platform("ca.spottedleaf.leafpile:bom:1.3.2"))
-     implementation("ca.spottedleaf.leafpile:common")
-     implementation("ca.spottedleaf.leafpile:concurrentutil")
-@@ -229,15 +_,15 @@
-             "Main-Class" to "org.bukkit.craftbukkit.Main",
-             "Add-Opens" to "java.base/java.lang", // Spout - Synchronize Bukkit enums - Add module opens to server JAR
-             "Enable-Final-Field-Mutation" to "ALL-UNNAMED", // Spout - Synchronize Bukkit enums - Add enable final field mutation to server JAR
--            "Implementation-Title" to "Spout", // Spout - Branding changes - Rename server brand
-+            "Implementation-Title" to "Suki", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
-             "Implementation-Version" to implementationVersion,
-             "Implementation-Build-Date" to date, // Spout - Project setup - Include Git date as "Implementation-Build-Date"
--            "Implementation-Vendor" to "Spout authors & contributors", // Spout - Branding changes - Rename server brand
--            "Specification-Title" to "Spout", // Spout - Branding changes - Rename server brand
-+            "Implementation-Vendor" to "Martijn Muijsers", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
-+            "Specification-Title" to "Suki", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
-             "Specification-Version" to project.version,
--            "Specification-Vendor" to "Spout authors & contributors", // Spout - Branding changes - Rename server brand
--            "Brand-Id" to "spout:spout-paper-server", // Spout - Branding changes - Rename server brand
--            "Brand-Name" to "Spout", // Spout - Branding changes - Rename server brand
-+            "Specification-Vendor" to "Martijn Muijsers", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
-+            "Brand-Id" to "sucraft:suki-server", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
-+            "Brand-Name" to "Suki", // Spout - Branding changes - Rename server brand // Suki - Branding changes - Rename server brand
-             "Build-Number" to (build ?: ""),
-             "Build-Time" to buildTime.toString(),
-             "Git-Branch" to gitBranch,
-@@ -532,6 +_,7 @@
+@@ -499,6 +_,7 @@
          vanillaClientDownloadFolder.asFile.mkdirs()
          val target = vanillaClientDownloadFile.asFile
          if (!target.exists()) {

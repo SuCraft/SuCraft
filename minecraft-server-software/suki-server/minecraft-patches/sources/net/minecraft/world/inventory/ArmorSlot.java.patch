@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/inventory/ArmorSlot.java
 +++ b/net/minecraft/world/inventory/ArmorSlot.java
-@@ -43,6 +_,11 @@
+@@ -44,6 +_,11 @@
  
      @Override
      public boolean mayPlace(final ItemStack itemStack) {

@@ -1,14 +1,6 @@
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -154,7 +_,6 @@
- import org.bukkit.craftbukkit.ban.CraftProfileBanList;
- import org.bukkit.craftbukkit.block.data.CraftBlockData;
- import org.bukkit.craftbukkit.boss.CraftBossBar;
--import org.bukkit.craftbukkit.boss.CraftKeyedBossbar;
- import org.bukkit.craftbukkit.command.CraftCommandMap;
- import org.bukkit.craftbukkit.command.VanillaCommandWrapper;
- import org.bukkit.craftbukkit.entity.CraftEntityFactory;
-@@ -1209,7 +_,7 @@
+@@ -1136,7 +_,7 @@
              .orElse(null);
          RegistryAccess contextRegistryAccess = registryAccess;
          if (worldGenSettings == null) {
@@ -17,7 +9,7 @@
  
              String flatGenSettings = creator.generatorSettings();
              if (flatGenSettings.isEmpty()) {
-@@ -2765,6 +_,18 @@
+@@ -2648,6 +_,18 @@
              }
          }
      };

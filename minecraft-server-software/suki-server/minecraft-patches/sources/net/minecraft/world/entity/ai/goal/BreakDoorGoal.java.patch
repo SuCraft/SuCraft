@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/ai/goal/BreakDoorGoal.java
 +++ b/net/minecraft/world/entity/ai/goal/BreakDoorGoal.java
-@@ -30,7 +_,7 @@
+@@ -29,7 +_,7 @@
  
      @Override
      public boolean canUse() {

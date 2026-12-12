@@ -8,7 +8,7 @@
          boolean syncWrites = server.forceSynchronousWrites();
          DataFixer fixerUpper = server.getFixerUpper();
          // Paper - rewrite chunk system
-@@ -1196,6 +_,13 @@
+@@ -1197,6 +_,13 @@
  
      @Override
      public DifficultyInstance getCurrentDifficultyAt(final BlockPos pos) {
@@ -22,7 +22,7 @@
          long localTime = 0L;
          float moonBrightness = 0.0F;
          ChunkAccess chunk = this.getChunk(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()), ChunkStatus.FULL, false);
-@@ -1204,7 +_,7 @@
+@@ -1205,7 +_,7 @@
              moonBrightness = this.getMoonBrightness(pos);
          }
  

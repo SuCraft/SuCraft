@@ -2,8 +2,8 @@ package org.sucraft.sushi.gamecontent.material;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.registry.TypedKey;
+import io.papermc.paper.registry.event.RegistryEvents;
 import net.kyori.adventure.key.Key;
-import spout.api.SpoutRegistryEvents;
 import spout.api.SpoutRegistryKey;
 import java.util.Locale;
 
@@ -18,7 +18,7 @@ public final class MaterialNameRewriting {
 
     public static void register(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(
-            SpoutRegistryEvents.MATERIAL_NAME_REWRITER.compose(),
+            RegistryEvents.compose(SpoutRegistryKey.MATERIAL_NAME_REWRITER),
             event -> event.registry().register(
                 TypedKey.create(SpoutRegistryKey.MATERIAL_NAME_REWRITER, Key.key("sucraft", "add_only_sucraft_prefix")),
                 builder -> builder.setToFunction(handle -> {

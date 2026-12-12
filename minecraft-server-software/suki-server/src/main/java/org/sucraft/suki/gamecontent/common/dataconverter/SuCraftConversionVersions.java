@@ -14,8 +14,14 @@ public final class SuCraftConversionVersions {
 
     /**
      * 1.19.2 to 26.3 conversions:
-     * concrete, wool, tuff and polished tuff stairs and slabs.
+     * concrete, wool and tuff stairs and slabs.
      */
     public static int VERSION_1 = MCVersions.V26_3;
+
+    /**
+     * 26.3 to 26.4 conversions:
+     * calcite stairs and slabs.
+     */
+    public static int VERSION_2 = MCVersions.V26_4;
 
 }

@@ -74,6 +74,7 @@ java \
   -Dsuki.mainthreadpriority=8 \
   -Dsuki.viewdistance.max=32 \
   -Dpaper.playerconnection.keepalive=300000 \
+  -Dio.papermc.paper.suppress.sout.nags=true \
   -Xlog:async \
   -Dlog4j2.formatMsgNoLookups=true \
   -Djdk.serialFilter='!java.rmi.MarshalledObject' \

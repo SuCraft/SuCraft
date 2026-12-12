@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/monster/Guardian.java
 +++ b/net/minecraft/world/entity/monster/Guardian.java
-@@ -408,7 +_,7 @@
+@@ -406,7 +_,7 @@
                          }
                      } else if (this.attackTime >= this.guardian.getAttackDuration()) {
                          float magicDamage = 1.0F;

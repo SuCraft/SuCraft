@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/monster/spider/Spider.java
 +++ b/net/minecraft/world/entity/monster/spider/Spider.java
-@@ -159,7 +_,7 @@
+@@ -154,7 +_,7 @@
  
          if (groupData == null) {
              groupData = new Spider.SpiderEffectsGroupData();

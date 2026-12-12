@@ -61,8 +61,8 @@ configurations {
 }
 
 dependencies {
-    compileOnly("org.sucraft.suki:suki-api:26.3-R0.1-SNAPSHOT")
-    compileOnly("org.sucraft.suki:suki-server:26.3-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-server:26.4-R0.1-SNAPSHOT")
     compileOnly("com.mojang:datafixerupper:10.0.21")
 }
 
@@ -646,7 +646,8 @@ val extractVanillaAssets: TaskProvider<Task> = tasks.register("extractVanillaAss
                 "white",
                 "yellow"
             ).flatMap { listOf("${it}_concrete", "${it}_wool") } + listOf(
-                "tuff"
+                "tuff",
+                "calcite"
             )).flatMap { listOf("${it}_slab", "${it}_stairs") }
                 .flatMap {
                     listOf(

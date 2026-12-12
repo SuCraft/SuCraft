@@ -1,13 +1,14 @@
 --- a/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java
 +++ b/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java
-@@ -182,14 +_,7 @@
+@@ -165,15 +_,7 @@
          List<CompletableFuture<ChunkPos>> tasks = new ArrayList<>(count);
          int spread = placement.spread();
          HolderSet<Biome> preferredBiomes = placement.preferredBiomes();
 -        RandomSource random = RandomSource.create();
 -        // Paper start - Add missing structure set seed configs
--        if (this.config.strongholdSeed != null && structureSet.is(net.minecraft.world.level.levelgen.structure.BuiltinStructureSets.STRONGHOLDS)) {
--            random.setSeed(this.config.strongholdSeed);
+-        final java.util.OptionalLong configuredSeed = structureSet.unwrapKey().map(this.config.structureSeeds::seed).orElse(java.util.OptionalLong.empty()); // Paper - Configurable structure set seeds
+-        if (configuredSeed.isPresent()) {
+-            random.setSeed(configuredSeed.getAsLong());
 -        } else {
 -        // Paper end - Add missing structure set seed configs
 -        random.setSeed(this.concentricRingsSeed);

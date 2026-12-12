@@ -2,11 +2,10 @@ package org.sucraft.sushi.clientview.packetmapping.blockstate;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.registry.TypedKey;
+import io.papermc.paper.registry.event.RegistryEvents;
 import net.kyori.adventure.key.Key;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.state.BlockState;
 import org.sucraft.sushi.gamecontent.block.OldReplacedBlocks;
-import spout.api.SpoutRegistryEvents;
 import spout.api.SpoutRegistryKey;
 import spout.api.clientview.packetmapping.blockstate.registry.BlockStateMappingRegistryEntryNMS;
 
@@ -18,7 +17,7 @@ public final class OldReplacedBlockMappings {
 
     public static void register(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(
-            SpoutRegistryEvents.BLOCK_STATE_MAPPING.compose(),
+            RegistryEvents.compose(SpoutRegistryKey.BLOCK_STATE_MAPPING),
             event -> {
                 var registry = event.registry();
                 for (var replaced : OldReplacedBlocks.LIST) {

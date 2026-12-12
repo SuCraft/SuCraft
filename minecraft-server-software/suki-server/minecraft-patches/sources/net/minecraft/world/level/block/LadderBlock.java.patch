@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/LadderBlock.java
 +++ b/net/minecraft/world/level/block/LadderBlock.java
-@@ -43,6 +_,34 @@
+@@ -46,6 +_,34 @@
  
      @Override
      protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
@@ -35,7 +35,7 @@
          Direction direction = state.getValue(FACING);
          return this.canAttachTo(level, pos.relative(direction.getOpposite()), direction);
      }
-@@ -58,7 +_,7 @@
+@@ -61,7 +_,7 @@
          final BlockState neighbourState,
          final RandomSource random
      ) {

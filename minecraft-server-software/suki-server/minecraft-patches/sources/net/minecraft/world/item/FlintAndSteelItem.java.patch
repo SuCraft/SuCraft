@@ -9,11 +9,11 @@
              BlockPos relativePos = pos.relative(context.getClickedFace());
              if (BaseFireBlock.canBePlacedAt(level, relativePos, context.getHorizontalDirection())) {
                  // CraftBukkit start - Store the clicked block
-@@ -60,6 +_,7 @@
-             }
-             // CraftBukkit end
-             level.playSound(player, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
-+            if (state.is(org.sucraft.suki.gamecontent.block.SukiBlocks.PEAT.get())) level.setBlock(pos, org.sucraft.suki.gamecontent.block.SukiBlocks.SMOULDERING_PEAT.get().defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_ALL_IMMEDIATE); else // Suki - Peat can be lit with flint and steel
-             level.setBlock(pos, state.setValue(BlockStateProperties.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
-             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-             if (player != null) {
+@@ -39,6 +_,7 @@
+                 }
+                 // CraftBukkit end
+                 BlockState fireState = BaseFireBlock.getState(level, relativePos);
++                if (state.is(org.sucraft.suki.gamecontent.block.SukiBlocks.PEAT.get())) level.setBlock(pos, org.sucraft.suki.gamecontent.block.SukiBlocks.SMOULDERING_PEAT.get().defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_ALL_IMMEDIATE); else // Suki - Peat can be lit with flint and steel
+                 level.setBlock(relativePos, fireState, Block.UPDATE_ALL_IMMEDIATE);
+                 level.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
+                 ItemStack itemStack = context.getItemInHand();

@@ -555,6 +555,7 @@ entities:
         "sucraft:charcoal_wall": 18000
         "sucraft:charcoal_button": 18000
         "sucraft:charcoal_pressure_plate": 18000
+        chiseled_soulshale: 72000
     count-all-mobs-for-spawning: false
     creative-arrow-despawn-rate: default
     despawn-range-shape: ELLIPSOID

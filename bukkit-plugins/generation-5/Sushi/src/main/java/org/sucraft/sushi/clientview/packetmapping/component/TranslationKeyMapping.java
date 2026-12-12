@@ -2,15 +2,14 @@ package org.sucraft.sushi.clientview.packetmapping.component;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.registry.TypedKey;
+import io.papermc.paper.registry.event.RegistryEvents;
 import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.kyori.adventure.key.Key;
-import net.kyori.adventure.text.TranslatableComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import org.sucraft.sushi.gamecontent.block.OldReplacedBlocks;
-import spout.api.SpoutRegistryEvents;
 import spout.api.SpoutRegistryKey;
 import spout.api.clientview.packetmapping.component.ComponentTarget;
 import spout.api.clientview.packetmapping.component.registry.ComponentMappingRegistryEntryNMS;
@@ -42,7 +41,7 @@ public final class TranslationKeyMapping {
 
     public static void register(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(
-            SpoutRegistryEvents.COMPONENT_MAPPING.compose(),
+            RegistryEvents.compose(SpoutRegistryKey.COMPONENT_MAPPING),
             event -> event.registry().register(
                 TypedKey.create(SpoutRegistryKey.COMPONENT_MAPPING, Key.key("sucraft", "map_translation_keys")),
                 builder -> {

@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-@@ -253,7 +_,7 @@
+@@ -274,7 +_,7 @@
          this.disconnect(DISCONNECT_UNEXPECTED_QUERY, io.papermc.paper.connection.DisconnectionReason.INVALID_COOKIE); // Paper - kick event cause
      }
  
@@ -9,7 +9,7 @@
          Profiler.get().push("keepAlive");
          long now = Util.getMillis();
          // Paper start - improve keepalives
-@@ -269,7 +_,7 @@
+@@ -290,7 +_,7 @@
              }
  
              io.papermc.paper.util.KeepAlive.PendingKeepAlive oldest = this.keepAlive.pendingKeepAlives.peek();
@@ -18,7 +18,7 @@
                  LOGGER.info("{} was kicked due to keepalive timeout!", this.playerProfile().name());
                  this.disconnect(TIMEOUT_DISCONNECTION_MESSAGE, io.papermc.paper.connection.DisconnectionReason.TIMEOUT); // Paper - kick event cause
                  // Paper end - improve keepalives
-@@ -281,7 +_,7 @@
+@@ -302,7 +_,7 @@
  
      private boolean checkIfClosed(final long now) {
          if (this.closed) {

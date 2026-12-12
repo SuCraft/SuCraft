@@ -2,8 +2,9 @@ package org.sucraft.sushi.clientview.packetmapping.itemstack;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import java.util.Arrays;
+import io.papermc.paper.registry.event.RegistryEvents;
 import org.sucraft.sushi.gamecontent.item.SuCraftItems;
-import spout.api.SpoutRegistryEvents;
+import spout.api.SpoutRegistryKey;
 import spout.api.clientview.packetmapping.itemstack.registry.ItemStackMappingRegistryEntryNMS;
 
 public final class CustomItemStackMappingAdder {
@@ -13,7 +14,7 @@ public final class CustomItemStackMappingAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.ITEM_STACK_MAPPING.compose(), event ->
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(SpoutRegistryKey.ITEM_STACK_MAPPING), event ->
             Arrays.stream(SuCraftItems.types()).forEach(item -> {
                 if (item.builderData().itemStackMappingBuilders != null) {
                     var building = item.computeItemStackMappingBuilding();

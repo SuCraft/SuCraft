@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/monster/zombie/ZombieVillager.java
 +++ b/net/minecraft/world/entity/monster/zombie/ZombieVillager.java
-@@ -206,7 +_,7 @@
+@@ -211,7 +_,7 @@
          this.getEntityData().set(DATA_CONVERTING_ID, true);
          // CraftBukkit start
          this.removeEffect(MobEffects.WEAKNESS, org.bukkit.event.entity.EntityPotionEffectEvent.Cause.CONVERSION);

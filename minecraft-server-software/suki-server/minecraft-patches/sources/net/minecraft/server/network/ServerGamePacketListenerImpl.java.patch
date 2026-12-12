@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -372,7 +_,7 @@
+@@ -374,7 +_,7 @@
          }
  
          if (this.server.isPaused() || !this.tickPlayer()) {

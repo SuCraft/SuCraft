@@ -1,6 +1,6 @@
 --- a/src/main/java/io/papermc/paper/command/PaperPluginsCommand.java
 +++ b/src/main/java/io/papermc/paper/command/PaperPluginsCommand.java
-@@ -39,19 +_,13 @@
+@@ -39,13 +_,7 @@
  
      private static final TextColor INFO_COLOR = TextColor.color(52, 159, 218);
  
@@ -8,20 +8,13 @@
 -        .append(asPlainComponents("""
 -                                      Server plugins can add new behavior to your server!
 -                                      You can find new plugins on Paper's plugin repository, Hangar.
--                                      
+-
 -                                      https://hangar.papermc.io/
 -                                      """));
 +    private static final Component SERVER_PLUGIN_INFO = Component.text("ℹ Server plugins add new behavior to the server", INFO_COLOR); // Suki - Change plugins info popup text
  
      private static final Component LEGACY_PLUGIN_INFO = Component.text("ℹ What is a legacy plugin?", INFO_COLOR)
          .append(asPlainComponents("""
-                                       A legacy plugin is a plugin that was made on
-                                       very old unsupported versions of the game.
--                                      
-+
-                                       It is encouraged that you replace this plugin,
-                                       as they might not work in the future and may cause
-                                       performance issues.
 @@ -62,7 +_,7 @@
      private static final Component PLUGIN_TICK = Component.text("- ", NamedTextColor.DARK_GRAY);
      private static final Component PLUGIN_TICK_EMPTY = Component.text(" ");

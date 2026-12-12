@@ -39,7 +39,6 @@ import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoulFireBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TallFlowerBlock;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
@@ -48,6 +47,8 @@ import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -91,6 +92,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
@@ -691,7 +693,7 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType dataGenerateModel(@Nullable BiConsumer<Models.CollectedFactory, Block> factoryAndBlockConsumer) {
-        return this.dataGenerateModel(factory -> factoryAndBlockConsumer.accept(factory, this.getNMS()));
+        return this.dataGenerateModel(factoryAndBlockConsumer == null ? null : factory -> factoryAndBlockConsumer.accept(factory, this.getNMS()));
     }
 
     public SuCraftBlockType dataGenerateModelForBlock(Models.BlockStateModelGenerator generatorsConsumer) {
@@ -1026,7 +1028,7 @@ public final class SuCraftBlockType implements ItemLike {
         this.propertiesFull(propertiesFrom);
         this.properties(properties -> properties.mapColor(base.get().defaultMapColor()));
         this.fromToBlockMacro(BlockStateMappingMacroTypes.DOOR, fallback);
-        this.constructorForDataGeneration(properties -> new DoorBlock(BlockSetType.OAK, properties));
+        this.constructorForDataGeneration(properties -> new DoorBlock(BlockSetType.DEFAULT_WOOD, properties));
         this.dataGenerateModel(factory ->
             factory.addBlock(generators ->
                 generators.createDoor(this.getNMS())
@@ -1059,7 +1061,7 @@ public final class SuCraftBlockType implements ItemLike {
         this.propertiesFull(propertiesFrom);
         this.properties(properties -> properties.mapColor(base.get().defaultMapColor()));
         this.fromToBlockMacro(BlockStateMappingMacroTypes.TRAPDOOR, fallback);
-        this.constructorForDataGeneration(properties -> new TrapDoorBlock(BlockSetType.OAK, properties));
+        this.constructorForDataGeneration(properties -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, properties));
         this.dataGenerateModel(factory ->
             factory.addBlock(generators ->
                 generators.createTrapdoor(this.getNMS())
@@ -1185,12 +1187,12 @@ public final class SuCraftBlockType implements ItemLike {
         return this.woodenLadder(planks, true);
     }
 
-    public SuCraftBlockType leaves(Function<BlockBehaviour.Properties, Block> constructor, Function<BlockBehaviour.Properties, Block> constructorForDataGeneration, @Nullable Integer tintColor, Block propertiesFrom, Block fallback, MapColor mapColor, @Nullable SoundType soundType, Supplier<Block> sapling, float @Nullable [] saplingChances) {
+    public SuCraftBlockType leaves(Function<BlockBehaviour.Properties, Block> constructor, Function<BlockBehaviour.Properties, Block> constructorForDataGeneration, @Nullable Integer tintColor, Block propertiesFrom, Block fallback, MapColor mapColor, @Nullable ResourceKey<BlockSoundSet> blockSoundSet, Supplier<Block> sapling, float @Nullable [] saplingChances) {
         this.blockBuild(builder -> builder.factoryNMS(constructor));
         this.propertiesFull(propertiesFrom);
         this.properties(properties -> {
             properties.mapColor(mapColor);
-            properties.sound(soundType != null ? soundType : SoundType.GRASS);
+            properties.sound(blockSoundSet != null ? blockSoundSet : BlockSoundSets.GRASS);
         });
         this.leavesMacro(fallback);
         this.constructorForDataGeneration(constructorForDataGeneration);
@@ -1208,12 +1210,12 @@ public final class SuCraftBlockType implements ItemLike {
         return this;
     }
 
-    public SuCraftBlockType untintedLeaves(@Nullable Block propertiesFrom, Block fallback, @Nullable Float leafParticleChance, ParticleOptions leafParticle, @Nullable Supplier<AmbientLeavesBlockSoundPlayer> ambientLeavesBlockSoundPlayer, MapColor mapColor, @Nullable SoundType soundType, Supplier<Block> sapling, float @Nullable [] saplingChances) {
-        return this.leaves(properties -> new UntintedParticleLeavesBlock(leafParticleChance != null ? leafParticleChance : 0.01f, leafParticle, ambientLeavesBlockSoundPlayer != null ? ambientLeavesBlockSoundPlayer.get() : AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), properties -> new UntintedParticleLeavesBlock(0, null, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), null, propertiesFrom != null ? propertiesFrom : Blocks.CHERRY_LEAVES, fallback, mapColor, soundType, sapling, saplingChances);
+    public SuCraftBlockType untintedLeaves(@Nullable Block propertiesFrom, Block fallback, @Nullable Float leafParticleChance, ParticleOptions leafParticle, @Nullable Supplier<AmbientLeavesBlockSoundPlayer> ambientLeavesBlockSoundPlayer, MapColor mapColor, @Nullable ResourceKey<BlockSoundSet> blockSoundSet, Supplier<Block> sapling, float @Nullable [] saplingChances) {
+        return this.leaves(properties -> new UntintedParticleLeavesBlock(leafParticleChance != null ? leafParticleChance : 0.01f, leafParticle, ambientLeavesBlockSoundPlayer != null ? Optional.of(ambientLeavesBlockSoundPlayer.get()) : Optional.empty(), properties), properties -> new UntintedParticleLeavesBlock(0, null, Optional.empty(), properties), null, propertiesFrom != null ? propertiesFrom : Blocks.CHERRY_LEAVES, fallback, mapColor, blockSoundSet, sapling, saplingChances);
     }
 
-    public SuCraftBlockType tintedLeaves(int tintColor, @Nullable Block propertiesFrom, Block fallback, @Nullable Float leafParticleChance, MapColor mapColor, @Nullable SoundType soundType, Supplier<Block> sapling, float @Nullable [] saplingChances) {
-        return this.leaves(properties -> new TintedParticleLeavesBlock(leafParticleChance != null ? leafParticleChance : 0.01f, properties), properties -> new UntintedParticleLeavesBlock(0, null, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), tintColor, propertiesFrom != null ? propertiesFrom : Blocks.CHERRY_LEAVES, fallback, mapColor, soundType, sapling, saplingChances);
+    public SuCraftBlockType tintedLeaves(int tintColor, @Nullable Block propertiesFrom, Block fallback, @Nullable Float leafParticleChance, MapColor mapColor, @Nullable ResourceKey<BlockSoundSet> blockSoundSet, Supplier<Block> sapling, float @Nullable [] saplingChances) {
+        return this.leaves(properties -> new TintedParticleLeavesBlock(leafParticleChance != null ? leafParticleChance : 0.01f, properties), properties -> new UntintedParticleLeavesBlock(0, null, Optional.empty(), properties), tintColor, propertiesFrom != null ? propertiesFrom : Blocks.CHERRY_LEAVES, fallback, mapColor, blockSoundSet, sapling, saplingChances);
     }
 
     public SuCraftBlockType leafLitter(Block fallback, boolean tinted) {

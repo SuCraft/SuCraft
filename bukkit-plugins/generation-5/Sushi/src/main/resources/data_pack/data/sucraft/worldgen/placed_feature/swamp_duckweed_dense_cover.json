@@ -25,7 +25,10 @@
           {
             "type": "minecraft:matching_fluids",
             "offset": [0, -1, 0],
-            "fluids": "minecraft:water"
+            "fluids": "minecraft:water",
+            "state": {
+              "source": "true"
+            }
           }
         ]
       }

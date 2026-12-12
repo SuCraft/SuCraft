@@ -9,7 +9,7 @@
                          float hrange = 10.0F;
                          float vrange = 5.0F;
                          double xt = Mth.nextDouble(this.random, this.getX() - 10.0, this.getX() + 10.0);
-@@ -613,4 +_,10 @@
+@@ -608,4 +_,10 @@
              return WitherBoss.this.getInvulnerableTicks() > 0;
          }
      }

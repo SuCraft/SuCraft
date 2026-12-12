@@ -1,8 +1,9 @@
 package org.sucraft.sushi.clientview.packetmapping.blockstate;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
+import io.papermc.paper.registry.event.RegistryEvents;
 import org.sucraft.sushi.gamecontent.block.SuCraftBlocks;
-import spout.api.SpoutRegistryEvents;
+import spout.api.SpoutRegistryKey;
 import spout.api.clientview.packetmapping.blockstate.macro.registry.BlockStateMappingMacroRegistryEntryBuilderNMS;
 import java.util.Arrays;
 
@@ -13,7 +14,7 @@ public final class CustomBlockStateMappingMacroAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.BLOCK_STATE_MAPPING_MACRO.compose(), event ->
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(SpoutRegistryKey.BLOCK_STATE_MAPPING_MACRO), event ->
             Arrays.stream(SuCraftBlocks.types()).forEach(block -> {
                 var builderData = block.builderData();
                 if (builderData.blockStateMappingMacroBuilding != null && !builderData.blockStateMappingMacroBuilding.isEmpty()) {

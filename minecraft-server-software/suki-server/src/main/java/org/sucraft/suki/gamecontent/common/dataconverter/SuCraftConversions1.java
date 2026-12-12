@@ -19,6 +19,7 @@ public final class SuCraftConversions1 {
 
     public static final Map<String, String> RENAME = new HashMap<>();
     static {
+        // Blocks where the SuCraft variant is replaced by a Minecraft variant
         var sameBlockPaths = new ArrayList<String>();
         var sameBlockSlabStairsBases = new ArrayList<String>();
         for (var color : List.of("black", "blue", "brown", "cyan", "gray", "green", "light_blue", "light_gray", "lime", "magenta", "orange", "pink", "purple", "red", "white", "yellow")) {
@@ -33,6 +34,7 @@ public final class SuCraftConversions1 {
         for (var block : sameBlockPaths) {
             RENAME.put("sucraft:" + block, "minecraft:" + block);
         }
+        // SuCraft blocks that were removed
         RENAME.put("sucraft:pale_birch_leaves", "minecraft:birch_leaves");
         RENAME.put("sucraft:red_oak_leaves", "sucraft:red_maple_leaves");
         RENAME.put("sucraft:orange_oak_leaves", "sucraft:orange_maple_leaves");

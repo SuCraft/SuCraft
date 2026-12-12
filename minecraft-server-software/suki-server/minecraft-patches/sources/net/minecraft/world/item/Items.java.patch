@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/item/Items.java
 +++ b/net/minecraft/world/item/Items.java
-@@ -2068,7 +_,26 @@
+@@ -2072,7 +_,26 @@
          BlockItemIds.COCOA_CROP, createBlockItemWithCustomItemName(Blocks.COCOA), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
      );
      public static final ColorCollection<Item> DYE = ColorCollection.registerItems(
@@ -26,24 +26,24 @@
 +        })))
 +        // Suki end - Add custom block transformers
      );
-     public static final Item BONE_MEAL = registerItem(ItemIds.BONE_MEAL, BoneMealItem::new);
+     public static final Item BONE_MEAL = registerItem(ItemIds.BONE_MEAL, BoneMealItem::new, new Item.Properties().dispensed(DispenseBehaviorIds.BONE_MEAL));
      public static final Item BONE = registerItem(ItemIds.BONE);
-@@ -2106,7 +_,7 @@
-     public static final Item ABANDONED_CAMP_MAP = registerItem(ItemIds.ABANDONED_CAMP_MAP, MapItem::new, mapProperties());
-     public static final Item WARM_OCEAN_RUINS_MAP = registerItem(ItemIds.WARM_OCEAN_RUINS_MAP, MapItem::new, mapProperties());
+@@ -2112,7 +_,7 @@
      public static final Item SHEARS = registerItem(
--        ItemIds.SHEARS, ShearsItem::new, new Item.Properties().durability(238).component(DataComponents.TOOL, ShearsItem.createToolProperties())
-+        ItemIds.SHEARS, ShearsItem::new, new Item.Properties().durability(238).component(DataComponents.TOOL, ShearsItem.createToolProperties()).delayedComponent(DataComponents.BLOCK_TRANSFORMER, context -> context.getOrThrow(org.sucraft.suki.gamecontent.block.transformer.SukiBlockTransformers.SHEARS)) // Suki start - Add custom block transformers
+         ItemIds.SHEARS,
+         ShearsItem::new,
+-        new Item.Properties().durability(238).delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties).dispensed(DispenseBehaviorIds.SHEARS)
++        new Item.Properties().durability(238).delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties).dispensed(DispenseBehaviorIds.SHEARS).delayedComponent(DataComponents.BLOCK_TRANSFORMER, context -> context.getOrThrow(org.sucraft.suki.gamecontent.block.transformer.SukiBlockTransformers.SHEARS)) // Suki start - Add custom block transformers
      );
      public static final Item MELON_SLICE = registerItem(
          ItemIds.MELON_SLICE, new Item.Properties().food(Foods.MELON_SLICE).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)
-@@ -2400,6 +_,11 @@
+@@ -2431,6 +_,11 @@
                  .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
                  .stacksTo(16)
                  .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
 +                // Suki start - Banners can be equipped in head slot
 +                .spout$nonVanillaComponent(
-+                    DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(net.minecraft.core.Holder.direct(SoundEvents.WOOL_PLACE)).setEquipOnInteract(false).build()
++                    DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.WOOL.placeSound().get()).setEquipOnInteract(false).build()
 +                )
 +            // Suki end - Banners can be equipped in head slot
          )

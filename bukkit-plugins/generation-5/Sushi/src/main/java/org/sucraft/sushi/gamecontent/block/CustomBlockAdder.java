@@ -1,6 +1,7 @@
 package org.sucraft.sushi.gamecontent.block;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
+import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.event.RegistryEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,7 +16,7 @@ public final class CustomBlockAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(RegistryEvents.BLOCK_TYPE.compose(), event ->
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.BLOCK), event ->
             Arrays.stream(SuCraftBlocks.types()).forEach(block -> {
                 var builderData = block.builderData();
                 if (builderData.definedByCode) {

@@ -5,7 +5,7 @@
     "explosion_resistance": 6.0,
     "instrument": "minecraft:basedrum",
     "map_color": "minecraft:color_gray",
-    "sound_type": "minecraft:metal"
+    "block_sound_set": "minecraft:metal"
   },
   "mappings": [
     {

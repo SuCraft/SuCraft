@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/food/FoodData.java
 +++ b/net/minecraft/world/food/FoodData.java
-@@ -18,7 +_,7 @@
+@@ -17,7 +_,7 @@
      // CraftBukkit start
      public int saturatedRegenRate = FoodConstants.HEALTH_TICK_COUNT_SATURATED;
      public int unsaturatedRegenRate = FoodConstants.HEALTH_TICK_COUNT;
@@ -9,7 +9,7 @@
      // CraftBukkit end
  
      private void add(final int food, final float saturation) {
-@@ -48,8 +_,11 @@
+@@ -47,8 +_,11 @@
      public void tick(final ServerPlayer player) {
          ServerLevel level = player.level();
          Difficulty difficulty = level.getDifficulty();
@@ -23,7 +23,7 @@
              if (this.saturationLevel > 0.0F) {
                  this.saturationLevel = Math.max(this.saturationLevel - 1.0F, 0.0F);
              } else if (difficulty != Difficulty.PEACEFUL) {
-@@ -86,7 +_,7 @@
+@@ -83,7 +_,7 @@
          } else if (this.foodLevel <= 0) {
              this.tickTimer++;
              if (this.tickTimer >= this.starvationRate) { // CraftBukkit - add regen rate manipulation

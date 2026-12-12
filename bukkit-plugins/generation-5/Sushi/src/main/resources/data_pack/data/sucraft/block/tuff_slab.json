@@ -6,6 +6,6 @@
     "instrument": "minecraft:basedrum",
     "map_color": "minecraft:terracotta_gray",
     "requires_correct_tool_for_drops": true,
-    "sound_type": "minecraft:tuff"
+    "block_sound_set": "minecraft:tuff"
   }
 }

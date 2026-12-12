@@ -11,7 +11,7 @@
      public LilyPadBlock(final BlockBehaviour.Properties properties) { // Spout - Common class tweakers - Make accessible
 @@ -55,4 +_,32 @@
          FluidState fluidAbove = level.getFluidState(pos.above());
-         return (fluidState.is(FluidTags.SUPPORTS_LILY_PAD) || state.is(BlockTags.SUPPORTS_LILY_PAD)) && fluidAbove.is(Fluids.EMPTY);
+         return (fluidState.isSourceOfType(FluidTags.SUPPORTS_LILY_PAD) || state.is(BlockTags.SUPPORTS_LILY_PAD)) && fluidAbove.is(Fluids.EMPTY);
      }
 +
 +    // Suki start - Grow lotus on lily pads

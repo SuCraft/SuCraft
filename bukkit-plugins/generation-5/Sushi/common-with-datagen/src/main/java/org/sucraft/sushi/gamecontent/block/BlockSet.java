@@ -5,6 +5,7 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -1730,8 +1732,8 @@ public interface BlockSet {
                         .mapColor(properties.mapColor)
                         .forceSolidOn()
                         .instrument(properties.instrument)
-                        .strength(properties.destroyTime, properties.explosionResistance)
-                        .sound(properties.soundType);
+                        .strength(properties.destroyTime, properties.explosionResistance);
+                    properties.blockSoundSet.ifPresent(newProperties::sound);
                     if (properties.ignitedByLava) {
                         newProperties.ignitedByLava();
                     }

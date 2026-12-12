@@ -2,8 +2,9 @@ package org.sucraft.sushi.clientview.packetmapping.blockstate;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import java.util.Arrays;
+import io.papermc.paper.registry.event.RegistryEvents;
 import org.sucraft.sushi.gamecontent.block.SuCraftBlocks;
-import spout.api.SpoutRegistryEvents;
+import spout.api.SpoutRegistryKey;
 import spout.api.clientview.packetmapping.blockstate.registry.BlockStateMappingRegistryEntryNMS;
 
 public final class CustomBlockStateMappingAdder {
@@ -13,7 +14,7 @@ public final class CustomBlockStateMappingAdder {
     }
 
     public static void register(BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(SpoutRegistryEvents.BLOCK_STATE_MAPPING.compose(), event ->
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(SpoutRegistryKey.BLOCK_STATE_MAPPING), event ->
             Arrays.stream(SuCraftBlocks.types()).forEach(block -> {
                 if (block.builderData().blockStateMappingBuilders != null) {
                     var building = block.computeBlockStateMappingBuilding();

@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -774,6 +_,7 @@
+@@ -760,6 +_,7 @@
      }
  
      public void postProcessGeneration(final ServerLevel level) {
@@ -8,7 +8,7 @@
          ChunkPos chunkPos = this.getPos();
  
          for (int sectionIndex = 0; sectionIndex < this.postProcessing.length; sectionIndex++) {
-@@ -808,6 +_,7 @@
+@@ -794,6 +_,7 @@
          this.pendingBlockEntities.clear();
          this.upgradeData.upgrade(this);
          this.postProcessingDone = true; // Paper - rewrite chunk system

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:stair",
+  "base_state": "minecraft:calcite",
+  "properties": {
+    "destroy_time": 0.75,
+    "explosion_resistance": 0.75,
+    "instrument": "minecraft:basedrum",
+    "map_color": "minecraft:terracotta_white",
+    "requires_correct_tool_for_drops": true,
+    "block_sound_set": "minecraft:calcite"
+  }
+}

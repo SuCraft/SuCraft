@@ -4,7 +4,7 @@ version: '$version'
 
 main: org.sucraft.sushi.main.SushiPlugin
 bootstrapper: org.sucraft.sushi.main.SushiPluginBootstrap
-api-version: '26.3'
+api-version: '26.4'
 load: POSTWORLD
 
 # Add yourself below

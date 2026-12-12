@@ -39,7 +39,10 @@
               {
                 "type": "minecraft:matching_fluids",
                 "offset": [0, 1, 0],
-                "fluids": "minecraft:water"
+                "fluids": "minecraft:water",
+                "state": {
+                  "source": "true"
+                }
               },
               {
                 "type": "minecraft:all_of",
@@ -55,7 +58,10 @@
                       {
                         "type": "minecraft:matching_fluids",
                         "offset": [0, 2, 0],
-                        "fluids": "minecraft:water"
+                        "fluids": "minecraft:water",
+                        "state": {
+                          "source": "true"
+                        }
                       },
                       {
                         "type": "minecraft:all_of",
@@ -71,7 +77,10 @@
                               {
                                 "type": "minecraft:matching_fluids",
                                 "offset": [0, 3, 0],
-                                "fluids": "minecraft:water"
+                                "fluids": "minecraft:water",
+                                "state": {
+                                  "source": "true"
+                                }
                               },
                               {
                                 "type": "minecraft:all_of",
@@ -87,7 +96,10 @@
                                       {
                                         "type": "minecraft:matching_fluids",
                                         "offset": [0, 4, 0],
-                                        "fluids": "minecraft:water"
+                                        "fluids": "minecraft:water",
+                                        "state": {
+                                          "source": "true"
+                                        }
                                       },
                                       {
                                         "type": "minecraft:all_of",
@@ -103,7 +115,10 @@
                                               {
                                                 "type": "minecraft:matching_fluids",
                                                 "offset": [0, 5, 0],
-                                                "fluids": "minecraft:water"
+                                                "fluids": "minecraft:water",
+                                                "state": {
+                                                  "source": "true"
+                                                }
                                               },
                                               {
                                                 "type": "minecraft:all_of",
@@ -119,7 +134,10 @@
                                                       {
                                                         "type": "minecraft:matching_fluids",
                                                         "offset": [0, 6, 0],
-                                                        "fluids": "minecraft:water"
+                                                        "fluids": "minecraft:water",
+                                                        "state": {
+                                                          "source": "true"
+                                                        }
                                                       },
                                                       {
                                                         "type": "minecraft:all_of",
@@ -132,7 +150,10 @@
                                                           {
                                                             "type": "minecraft:matching_fluids",
                                                             "offset": [0, 7, 0],
-                                                            "fluids": "minecraft:water"
+                                                            "fluids": "minecraft:water",
+                                                            "state": {
+                                                              "source": "true"
+                                                            }
                                                           }
                                                         ]
                                                       }

@@ -21,7 +21,7 @@ public final class StructureGenerationUtils {
     }
 
     public static Holder<Biome> biome(Structure.GenerationContext context, int x, int y, int z) {
-        return context.biomeResolver().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z));
+        return context.noiseBiomeResolver().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z));
     }
 
 }

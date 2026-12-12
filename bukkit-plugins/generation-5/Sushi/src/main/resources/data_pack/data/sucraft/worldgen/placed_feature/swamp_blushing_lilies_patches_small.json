@@ -33,7 +33,10 @@
           {
             "type": "minecraft:matching_fluids",
             "offset": [0, -1, 0],
-            "fluids": "minecraft:water"
+            "fluids": "minecraft:water",
+            "state": {
+              "source": "true"
+            }
           },
           {
             "type": "minecraft:would_survive",
@@ -47,7 +50,10 @@
                 "predicate": {
                   "type": "minecraft:matching_fluids",
                   "offset": [0, -2, 0],
-                  "fluids": "minecraft:water"
+                  "fluids": "minecraft:water",
+                  "state": {
+                    "source": "true"
+                  }
                 }
               },
               {
@@ -55,7 +61,10 @@
                 "predicate": {
                   "type": "minecraft:matching_fluids",
                   "offset": [0, -3, 0],
-                  "fluids": "minecraft:water"
+                  "fluids": "minecraft:water",
+                  "state": {
+                    "source": "true"
+                  }
                 }
               }
             ]
@@ -126,7 +135,10 @@
           {
             "type": "minecraft:matching_fluids",
             "offset": [0, -1, 0],
-            "fluids": "minecraft:water"
+            "fluids": "minecraft:water",
+            "state": {
+              "source": "true"
+            }
           },
           {
             "type": "minecraft:would_survive",

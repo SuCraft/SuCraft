@@ -4,7 +4,7 @@ main: com.platymuus.bukkit.permissions.PermissionsPlugin
 author: SpaceManiac
 website: http://dev.bukkit.org/server-mods/permbukkit/
 version: ${version}
-api-version: '26.3' # SuCraft - Set API version
+api-version: '26.4' # SuCraft - Set API version
 
 # commands
 commands:

@@ -1,22 +1,24 @@
 package org.sucraft.sushi.gamecontent.common;
 
+import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.booleans.Boolean2ObjectFunction;
 import it.unimi.dsi.fastutil.booleans.BooleanList;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import spout.util.mojang.codec.StaticFieldViaIdentifierCodec;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
@@ -301,17 +303,17 @@ public interface Family<K, V> extends Iterable<V> {
         }
 
         static <V> WoodType.WithVanillaHasLogOrStem<V> withVanillaHasLogOrStem(Function<net.minecraft.world.level.block.state.properties.WoodType, V> constructor) {
-            return new Base<>(net.minecraft.world.level.block.state.properties.WoodType.values().filter(type -> {
-                var log = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(type.name() + "_log"));
+            return new Base<>(StaticFieldViaIdentifierCodec.getStaticFieldValues(net.minecraft.world.level.block.state.properties.WoodType.class).filter(type -> {
+                var log = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(type.left().toLowerCase(Locale.ROOT) + "_log"));
                 if (log == null || log == Blocks.AIR) {
-                    log = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(type.name() + "_stem"));
+                    log = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(type.left().toLowerCase(Locale.ROOT) + "_stem"));
                 }
                 return log instanceof RotatedPillarBlock && log.properties().instrument == NoteBlockInstrument.BASS;
-            }).toList(), constructor);
+            }).map(Pair::second).toList(), constructor);
         }
 
         static <V> WoodType.WithVanilla<V> withVanilla(Function<net.minecraft.world.level.block.state.properties.WoodType, V> constructor) {
-            return new Base<>(net.minecraft.world.level.block.state.properties.WoodType.values().toList(), constructor);
+            return new Base<>(StaticFieldViaIdentifierCodec.getStaticFieldValues(net.minecraft.world.level.block.state.properties.WoodType.class).map(Pair::second).toList(), constructor);
         }
 
     }

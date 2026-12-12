@@ -23,12 +23,12 @@
 +                            it -> ((net.minecraft.world.item.DyeColor) it).getSerializedName()
 +                        ),
 +                        it.unimi.dsi.fastutil.Pair.<List<?>, java.util.function.Function<Object, String>>of(
-+                            net.minecraft.world.level.block.state.properties.WoodType.values().toList(),
-+                            it -> ((net.minecraft.world.level.block.state.properties.WoodType) it).name()
++                            spout.util.mojang.codec.StaticFieldViaIdentifierCodec.getStaticFieldValues(net.minecraft.world.level.block.state.properties.WoodType.class).toList(),
++                            it -> ((it.unimi.dsi.fastutil.Pair<String, ?>) it).left().toLowerCase(java.util.Locale.ROOT)
 +                        ),
 +                        it.unimi.dsi.fastutil.Pair.<List<?>, java.util.function.Function<Object, String>>of(
-+                            net.minecraft.world.level.block.state.properties.BlockSetType.values().toList(),
-+                            it -> ((net.minecraft.world.level.block.state.properties.BlockSetType) it).name()
++                            spout.util.mojang.codec.StaticFieldViaIdentifierCodec.getStaticFieldValues(net.minecraft.world.level.block.state.properties.BlockSetType.class).toList(),
++                            it -> ((it.unimi.dsi.fastutil.Pair<String, ?>) it).left().toLowerCase(java.util.Locale.ROOT)
 +                        )
 +                    )) {
 +                        var values = type.left();

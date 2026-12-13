@@ -163,7 +163,7 @@ public class VersionUtils {
     }
 
     public static boolean isCommunityEdition() {
-        return !isBranch("edge") && !isBranch("coreprotect") && !validDonationKey();
+        return false; // SuCraft - Ignore license
     }
 
     public static boolean isBranch(String branch) {
@@ -171,7 +171,7 @@ public class VersionUtils {
     }
 
     public static boolean validDonationKey() {
-        return NetworkHandler.donationKey() != null;
+        return true; // SuCraft - Ignore license
     }
 
     public static String getBranch() {

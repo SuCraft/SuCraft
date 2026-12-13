@@ -82,6 +82,7 @@ public final class DonationKeyService {
     }
 
     public static void refreshBlocking(Path dataDirectory, String rawConfiguredKey, BooleanSupplier aborted) {
+        if (true) return; // SuCraft - Ignore license
         if (dataDirectory == null) {
             return;
         }

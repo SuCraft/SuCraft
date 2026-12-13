@@ -175,6 +175,7 @@ public final class ErrorReporter {
     }
 
     private static boolean reportInternal(Throwable throwable, boolean printStackTrace) {
+        if (true) return; // SuCraft - Do not send reports
         if (throwable == null) {
             return false;
         }

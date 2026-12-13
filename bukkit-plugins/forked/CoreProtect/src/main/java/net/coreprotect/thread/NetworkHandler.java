@@ -312,6 +312,7 @@ public class NetworkHandler implements Runnable {
                     return;
                 }
 
+                if (false) // SuCraft - Do not send stats
                 try {
                     /* Stat gathering */
                     int port = serverPort;

@@ -5,6 +5,7 @@
 #
 # World: minecraft:neb
 
-_version: 31
+_version: 33
+
 feature-seeds:
   generate-random-seeds-for-all: true

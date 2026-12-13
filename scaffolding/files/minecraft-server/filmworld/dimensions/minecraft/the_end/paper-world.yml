@@ -5,9 +5,16 @@
 #
 # World: minecraft:the_end
 
-_version: 31
+_version: 33
+
 anticheat:
   anti-xray:
     enabled: false
+
+entities:
+  behavior:
+    merge-radius:
+      experience: 0.2
+
 feature-seeds:
   generate-random-seeds-for-all: true

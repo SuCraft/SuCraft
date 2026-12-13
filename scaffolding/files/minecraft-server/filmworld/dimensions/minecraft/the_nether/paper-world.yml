@@ -5,7 +5,8 @@
 #
 # World: minecraft:the_nether
 
-_version: 31
+_version: 33
+
 anticheat:
   anti-xray:
     hidden-blocks:
@@ -28,5 +29,6 @@ anticheat:
       - netherrack
       - soul_sand
       - soul_soil
+
 feature-seeds:
   generate-random-seeds-for-all: true

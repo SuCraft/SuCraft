@@ -5,7 +5,8 @@
 #
 # World: minecraft:skydimension
 
-_version: 31
+_version: 33
+
 anticheat:
   anti-xray:
     chunk-edge-mode: 2

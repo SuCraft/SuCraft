@@ -41,6 +41,8 @@ Settings:
   # Players with no groups will be treated as "default" unless they have "imageframe.createlimit.unlimited"
   PlayerCreationLimit:
     default: 1000
+    vip: 1000
+    moderator: 1000
   # Max amount of markers on an individual map
   MapMarkerLimit: 500
   # How many map packets can be sent to a player in 1/20 of a second
@@ -112,6 +114,9 @@ Hooks:
   ViaVersion:
     # Enable this if your players below 1.13 is having network issues
     DisableSmoothAnimationForLegacyPlayers: false
+  Geyser:
+    # Enable this if your players on Bedrock are having a poor experience near animated imagemaps
+    DisableSmoothAnimationForBedrockPlayers: false
 
 DebugLogging: false
 # Enable update notifications for admins

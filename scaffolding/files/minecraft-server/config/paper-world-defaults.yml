@@ -13,64 +13,101 @@
 # Discord: https://discord.gg/papermc
 # Website: https://papermc.io/
 
-_version: 31
+_version: 33
+
 anticheat:
   anti-xray:
     chunk-edge-mode: 2
+    # Controls the on/off state for the Anti-Xray system.
     enabled: true
+    # Sets the Anti-Xray engine mode. 1 replaces specified blocks (hidden-blocks) with other "fake" blocks, stone
+    # (deepslate at y < 0), netherrack, or end_stone based on the dimension. In contrast, 2 will replace both
+    # hidden-blocks and replacement-blocks with randomly generated hidden-blocks. Similarly to engine mode 2, mode 3
+    # will replace each chunk layer with a random block from the hidden-blocks list.
     engine-mode: 2
+    # With engine-mode: 1, these blocks will be replaced by stone (deepslate at y < 0), netherrack, or end_stone,
+    # based on the dimension. All types of air are ignored on this list.
+    # With engine-mode: 2, these blocks will be randomly placed in the world, replacing both hidden-blocks and
+    # replacement-blocks. Tile entities, such as chests or spawners, are not allowed on this list. Individual blocks
+    # may be added multiple times, increasing their chance of being placed.
+    # engine-mode: 3 is very similar to 2, but these blocks will be randomly placed where each vertical chunk layer
+    # will take the same block from the list.
     hidden-blocks:
-    - copper_ore
-    - deepslate_copper_ore
-    - raw_copper_block
-    - gold_ore
-    - deepslate_gold_ore
-    - iron_ore
-    - deepslate_iron_ore
-    - raw_iron_block
-    - coal_ore
-    - deepslate_coal_ore
-    - lapis_ore
-    - deepslate_lapis_ore
-    - mossy_cobblestone
-    - obsidian
-    - chest
-    - diamond_ore
-    - deepslate_diamond_ore
-    - redstone_ore
-    - deepslate_redstone_ore
-    - clay
-    - emerald_ore
-    - deepslate_emerald_ore
-    - ender_chest
-    - diorite
-    - andesite
-    - granite
-    - tuff
-    - spawner
+      - copper_ore
+      - deepslate_copper_ore
+      - raw_copper_block
+      - gold_ore
+      - deepslate_gold_ore
+      - iron_ore
+      - deepslate_iron_ore
+      - raw_iron_block
+      - coal_ore
+      - deepslate_coal_ore
+      - lapis_ore
+      - deepslate_lapis_ore
+      - mossy_cobblestone
+      - obsidian
+      - chest
+      - diamond_ore
+      - deepslate_diamond_ore
+      - redstone_ore
+      - deepslate_redstone_ore
+      - clay
+      - emerald_ore
+      - deepslate_emerald_ore
+      - ender_chest
+      - diorite
+      - andesite
+      - granite
+      - tuff
+      - spawner
+    # Whether to obfuscate blocks touching lava. Does not work well with non-stone-like ore textures. This is
+    # because lava, while being mostly opaque, does not cover blocks fully at the surface.
     lava-obscures: false
+    # Sets the maximum height (y coordinate, starting from the bottom of the world) to which anti-xray will operate.
+    # Only integer multiples of 16 are accepted. All other values will be rounded down. The Minecraft Wiki page
+    # about Ore (https://minecraft.wiki/w/Ore) may be helpful in determining the best value for you.
     max-block-height: 256
     max-chunk-section-index: 3
+    # With engine-mode: 1, replacement blocks are not used. Changing this list will have no effect.
+    # With engine-mode: 2, both replacement-blocks and hidden-blocks are randomly replaced by hidden-blocks. While
+    # tile entities are ignored in the hidden-blocks list, they may be added to the replacement-blocks list. All
+    # types of air blocks are ignored here.
+    # With engine-mode: 3, the behavior is the same as engine-mode: 2, but the replacement-blocks list is used to
+    # determine which blocks are used for each vertical chunk layer.
     replacement-blocks:
-    - andesite
-    - diorite
-    - dirt
-    - granite
-    - gravel
-    - oak_planks
-    - dark_oak_planks
-    - stone
-    - deepslate
-    - amethyst_block
-    - budding_amethyst
-    - calcite
-    - smooth_basalt
-    - tuff
+      - andesite
+      - diorite
+      - dirt
+      - granite
+      - gravel
+      - oak_planks
+      - dark_oak_planks
+      - stone
+      - deepslate
+      - amethyst_block
+      - budding_amethyst
+      - calcite
+      - smooth_basalt
+      - tuff
+    # Radius for block updates which will be sent containing real block data when the client interacts with a block.
+    # Only values 0, 1, and 2 are accepted. Values smaller than 0 will be rounded up to 0, while values larger than
+    # 2 will be rounded down to 2. 0 is only designed for testing purposes. Do not use it in production.
     update-radius: 2
+    # Whether to allow players with the paper.antixray.bypass permission to bypass anti-xray. Checking this
+    # permission is disabled by default as legacy permission plugins may struggle with the number of checks made.
+    # This should only be used with modern permission plugins.
     use-permission: false
+
 chunks:
+  # Ticks between saves of this world. Set to 0 or below to disable automatic saving.
   auto-save-interval: 1800
+  # Delays chunk unloads by the specified time. Formatted as a duration with a single unit e.g. 10h or 25m.
+  # Supports d, h, m, and s.
   delay-chunk-unloads-by: 18s
+  # Limits the number of entities of each listed type that are saved and loaded per chunk. A value of -1 disables
+  # the limit for that type.
+  # Any entity type may be added, beyond the listed defaults.
   entity-per-chunk-save-limit:
     arrow: -1
     ender_pearl: -1
@@ -78,142 +115,261 @@ chunks:
     fireball: -1
     small_fireball: -1
     snowball: -1
+  # If 0 or greater, set the chunk inhabited time to a fixed number. Fixed in this instance means static or
+  # unchanging. This is not fixing a bug. The timer is increased when chunks are kept loaded because of player
+  # activity.
   fixed-chunk-inhabited-time: -1
+  # Sets whether the server will flush chunks to disk when they are saved. This may have a performance impact.
   flush-regions-on-save: false
+  # The maximum number of chunks the auto-save system will save in a single tick.
   max-auto-save-chunks-per-tick: 24
+  # The minimum number of eligible chunks to unload each tick. The chunks will unload from world chunk map, and
+  # save to disk asynchronously.
+  # See min-chunk-unload-fraction for more. Increasing these takes more tick time on chunk unloading, but may help
+  # with memory usage in specific scenarios.
   min-chunk-unload-count: 50
+  # The minimum fraction of eligible chunks to unload each tick.
+  # The final number of chunk unloads per tick is the maximum of min-chunk-unload-count and eligible-chunks *
+  # min-chunk-unload-fraction.
   min-chunk-unload-fraction: 0.05
+  # Sets whether the server will prevent players from moving into unloaded chunks or not.
   prevent-moving-into-unloaded-chunks: true
+  # Per-world simulation distance. Defaults to the server.properties value.
+  simulation-distance: default
+  # Experimental option that controls whether chunks can unload while ticks are frozen via /tick freeze.
+  unload-frozen-chunks: false
+  # Per-world view distance. Defaults to the server.properties value.
+  view-distance: default
+
 collisions:
+  # Allows players to take damage from cramming when colliding with more entities than set in the
+  # maxEntityCramming game rule.
   allow-player-cramming-damage: false
+  # Whether vehicles should also be able to collide while only-players-collide is enabled.
   allow-vehicle-collisions: true
+  # Sets whether climbing should bypass the entity cramming limit(maxEntityCramming game rule). If set to true,
+  # climbing entities will also be counted towards the entity cramming limit so that they can take suffocation
+  # damage.
   fix-climbing-bypassing-cramming-rule: false
+  # Instructs the server to stop processing collisions after this value is reached.
   max-entity-collisions: 8
+  # Only calculate collisions if a player is one of the two entities colliding.
   only-players-collide: false
+
 command-blocks:
+  # Require that command blocks meet both the Bukkit permission requirements and the Vanilla permission level.
+  # Otherwise, only 1 of those is required.
   force-follow-perm-level: true
+  # Default Vanilla permission level for command blocks.
   permissions-level: 2
+  # The time format to use in command block outputs, accepts any DateTimeFormatter pattern.
+  time-format-pattern: default
+
 entities:
+  # The distance, in blocks, at which entities of each category are ticked. Entities outside it are mostly frozen.
+  activation-range:
+    animals: 16
+    flying-monsters: 32
+    # Whether spectators are ignored, so that they do not activate entities within range.
+    ignore-spectators: true
+    # The activation range for miscellaneous entities, including dropped items. Outside of this range, items moving
+    # through water streams may appear to visually lag, rubber-band, or move backward.
+    misc: 8
+    monsters: 24
+    raiders: 48
+    # Whether to keep ticking villagers that are outside of their activation range.
+    tick-inactive-villagers: false
+    villagers: 16
+    # Whether villagers stay active while panicking.
+    villagers-active-for-panic: true
+    # The time in ticks a villager has to be inactive and working to be woken up.
+    villagers-work-immunity-after: 150
+    # How long a villager should be woken up for, in ticks, after villagers-work-immunity-after.
+    villagers-work-immunity-for: 20
+    # Periodically wakes a limited number of deactivated entities so they do not stay frozen forever.
+    wake-up-inactive:
+      # How often an inactive animal outside of range will be woken up, in ticks. This is a minimum due to being
+      # limited to animals-max-per-tick.
+      animals-every: 200
+      # How long to wake an inactive animal up for, in ticks.
+      animals-for: 28
+      # A limit of how many inactive animals can be woken up on the same tick.
+      animals-max-per-tick: 2
+      # How often an inactive flying monster outside of range will be woken up, in ticks. This is a minimum due to
+      # being limited to flying-monsters-max-per-tick.
+      flying-monsters-every: 200
+      # How long to wake an inactive flying monster up for, in ticks.
+      flying-monsters-for: 100
+      # A limit of how many inactive flying monsters can be woken up on the same tick.
+      flying-monsters-max-per-tick: 16
+      # How often an inactive monster outside of range will be woken up, in ticks. This is a minimum due to being
+      # limited to monsters-max-per-tick.
+      monsters-every: 130
+      # How long to wake an inactive monster up for, in ticks.
+      monsters-for: 70
+      # A limit of how many inactive monsters can be woken up on the same tick.
+      monsters-max-per-tick: 4
+      # How often an inactive villager outside of range will be woken up, in ticks. This is a minimum due to being
+      # limited to villagers-max-per-tick.
+      villagers-every: 130
+      # How long to wake an inactive villager up for, in ticks.
+      villagers-for: 40
+      # A limit of how many inactive villagers can be woken up on the same tick.
+      villagers-max-per-tick: 2
+    water: 16
   armor-stands:
+    # Instructs armor stand entities to do entity collision checks.
     do-collision-entity-lookups: true
+    # Disable to prevent armor stands from ticking. Can improve performance with many armor stands.
     tick: true
   behavior:
+    # Whether spiders should be able to climb on the world border, as if it were a regular wall.
     allow-spider-world-border-climbing: true
+    # Modifies the speed that baby zombies move at, where 0.5 is 50% faster than the mob base speed, and -0.4 would
+    # be 40% slower.
     baby-zombie-movement-modifier: 0.5
+    # Adds a cooldown to bees being released after a failed release, which can occur if the hive is blocked or it being night.
     cooldown-failed-beehive-releases: true
+    # Allows you to open chests even if they have a cat sitting on top of them.
     disable-chest-cat-detection: true
+    # Disables creepers randomly leaving behind a lingering area effect cloud.
     disable-creeper-lingering-effect: false
+    # Instructs the server to disable critical hits in PvP, treating them as normal hits instead.
     disable-player-crits: false
+    # The difficulties (PEACEFUL, EASY, NORMAL, HARD) at which each listed entity type attempts to break doors.
+    # Applies to vindicators and zombie-like entities (husks, zombies, zombie villagers and zombified piglins).
     door-breaking-difficulty:
       husk:
-      - HARD
+        - HARD
       vindicator:
-      - HARD
+        - HARD
       zombie:
-      - HARD
+        - HARD
       zombie_villager:
-      - HARD
+        - HARD
       zombified_piglin:
-      - HARD
+        - HARD
+    # Controls whether ender dragons should always drop dragon eggs on death.
     ender-dragons-death-always-places-dragon-egg: true
+    # Instructs the server to put a maximum value on experience orbs, preventing them all from merging down into 1
+    # single orb. A value of -1 instructs the server to use no max value, allowing them to merge down into a single
+    # orb. This is especially noticeable when defeating boss monsters.
     experience-merge-max-value: -1
+    # If specified, this setting controls how often to tick inactive mobs' goal selectors. Higher values reduce the performance impact of ticking mobs that are far away. Measured in ticks.
+    inactive-mob-goal-selector-throttle-rate: disabled
+    # The radius, in blocks, within which dropped items and experience orbs merge.
+    merge-radius:
+      # The range, in blocks, that experience orbs combine at when they spawn. This behavior is not present in Vanilla
+      # and doesn't impact the usual merge range once spawned. Set to 0 or less to disable.
+      experience: 1.6
+      # The range, in blocks, that items combine within.
+      item: 2.0
     mobs-can-always-pick-up-loot:
+      # Instructs the server to allow skeletons to pick up loot. If set to false, the probability that a skeleton
+      # picks up items depends on the world's difficulty (Vanilla behavior).
       skeletons: false
+      # Instructs the server to allow zombies to pick up loot. If set to false, the probability that a zombie picks up
+      # items depends on the world's difficulty (Vanilla behavior).
       zombies: false
-    nerf-pigmen-from-nether-portals: false
+    # Prevents merging items that are not on the same y level, preventing potential visual artifacts.
     only-merge-items-horizontally: false
+    # Makes parrots "sticky" so they do not fall off a player's shoulder when they move. Use crouch to shake them
+    # off.
     parrots-are-unaffected-by-player-movement: false
+    # Disables spawning of phantoms on players in creative mode.
     phantoms-do-not-spawn-on-creative-players: true
+    # Prevents phantoms from attacking players who have slept.
     phantoms-only-attack-insomniacs: false
+    # Sets the maximum number of seconds between phantom spawn attempts.
     phantoms-spawn-attempt-max-seconds: 119
+    # Sets the minimum number of seconds between phantom spawn attempts.
     phantoms-spawn-attempt-min-seconds: 60
+    # If piglins should attempt to guard chests when angered.
     piglins-guard-chests: true
     pillager-patrols:
+      # Disables Pillager patrols and associated AI.
       disable: false
+      # Modifies the spawn chance for patrols.
       spawn-chance: 0.3
       spawn-delay:
+        # Sets the delay to be independent for each player.
         per-player: false
+        # Delay in ticks between patrol spawn attempts.
         ticks: 12000
       start:
+        # The day from which patrols can start to spawn.
         day: 1
+        # Sets the start to be independent for each player.
         per-player: false
+    # Number of ticks a player must stay awake before phantoms can start spawning.
+    # Default (72000) is 3 Minecraft days, -1 disables phantom spawning.
     player-insomnia-start-ticks: 72000
+    # Sets whether to remove the dragon if it exists without a portal.
     should-remove-dragon: false
-    spawner-nerfed-mobs-should-jump: false
+    # The delay before retrying POI acquisition when entity navigation is stuck. This will reduce pathfinding performance impact. Measured in ticks.
     stuck-entity-poi-retry-delay: 200
+    # Whether zombies try to seek out and attack villagers.
+    zombie-aggressive-towards-villager: true
+    # Sets the chance for villager conversion to zombie villager. Set to "default" for default behavior based on
+    # game difficulty. Set to 0.0 to always have villagers die when killed by zombies. Set to 100.0 to always
+    # convert villagers to zombie villagers.
     zombie-villager-infection-chance: 100.0
+    # Sets whether zombies and zombified piglins should target turtle eggs. Setting this to false may help with
+    # performance, as they won't search for nearby eggs.
     zombies-target-turtle-eggs: true
   markers:
+    # Disable to prevent markers from ticking. This may affect how they behave as passengers of other entities.
     tick: true
   mob-effects:
     immune-to-wither-effect:
+      # If withers should be immune to the wither effect.
       wither: true
+      # If wither skeletons should be immune to the wither effect.
       wither-skeleton: true
+    # If spiders should be immune to poison.
     spiders-immune-to-poison-effect: true
   sniffer:
+    # The boosted hatch time, in ticks, a sniffer egg requires to hatch. Boosted hatching occurs when planted on
+    # specific blocks.
     boosted-hatch-time: default
+    # The non-boosted hatch time, in ticks, a sniffer egg requires to hatch.
     hatch-time: default
   spawning:
+    # Instructs the server to treat all chunks like slime chunks, allowing them to spawn in any chunk. This may
+    # actually decrease your chances of running into a Slime as they now have a much larger potential spawn area.
     all-chunks-are-slime-chunks: false
     alt-item-despawn-rate:
+      # Determines if items will have different despawn rates.
       enabled: true
+      # The time, in ticks, after which each listed item despawns. The item ids are the same as those used in the
+      # /give command.
+      # They can be viewed in-game by enabling advanced item tooltips with F3 + H; the id is shown at the bottom of an
+      # item's tooltip.
       items:
         ancient_debris: 2147483647
-        "sucraft:ancient_debris_slab": 2147483647
-        "sucraft:ancient_debris_stairs": 2147483647
         anvil: 2147483647
+        armadillo_scute: 18000
         armor_stand: 18000
         beacon: 2147483647
         bee_nest: 18000
         beehive: 18000
         bell: 18000
+        black_bundle: 2147483647
+        black_shulker_box: 2147483647
         blast_furnace: 18000
         blaze_powder: 18000
         blaze_rod: 18000
+        blue_bundle: 2147483647
+        blue_shulker_box: 2147483647
+        bolt_armor_trim_smithing_template: 2147483647
+        bone_block: 18000
         book: 18000
         bookshelf: 18000
-        "sucraft:oak_bookshelf_slab": 18000
-        "sucraft:oak_bookshelf_stairs": 18000
-        "sucraft:acacia_bookshelf": 18000
-        "sucraft:acacia_bookshelf_slab": 18000
-        "sucraft:acacia_bookshelf_stairs": 18000
-        "sucraft:azalea_bookshelf": 18000
-        "sucraft:azalea_bookshelf_slab": 18000
-        "sucraft:azalea_bookshelf_stairs": 18000
-        "sucraft:bamboo_bookshelf": 18000
-        "sucraft:bamboo_bookshelf_slab": 18000
-        "sucraft:bamboo_bookshelf_stairs": 18000
-        "sucraft:birch_bookshelf": 18000
-        "sucraft:birch_bookshelf_slab": 18000
-        "sucraft:birch_bookshelf_stairs": 18000
-        "sucraft:cherry_bookshelf": 18000
-        "sucraft:cherry_bookshelf_slab": 18000
-        "sucraft:cherry_bookshelf_stairs": 18000
-        "sucraft:crimson_bookshelf": 18000
-        "sucraft:crimson_bookshelf_slab": 18000
-        "sucraft:crimson_bookshelf_stairs": 18000
-        "sucraft:dark_oak_bookshelf": 18000
-        "sucraft:dark_oak_bookshelf_slab": 18000
-        "sucraft:dark_oak_bookshelf_stairs": 18000
-        "sucraft:jungle_bookshelf": 18000
-        "sucraft:jungle_bookshelf_slab": 18000
-        "sucraft:jungle_bookshelf_stairs": 18000
-        "sucraft:mangrove_bookshelf": 18000
-        "sucraft:mangrove_bookshelf_slab": 18000
-        "sucraft:mangrove_bookshelf_stairs": 18000
-        "sucraft:maple_bookshelf": 18000
-        "sucraft:maple_bookshelf_slab": 18000
-        "sucraft:maple_bookshelf_stairs": 18000
-        "sucraft:spruce_bookshelf": 18000
-        "sucraft:spruce_bookshelf_slab": 18000
-        "sucraft:spruce_bookshelf_stairs": 18000
-        "sucraft:swamp_bookshelf": 18000
-        "sucraft:swamp_bookshelf_slab": 18000
-        "sucraft:swamp_bookshelf_stairs": 18000
-        "sucraft:warped_bookshelf": 18000
-        "sucraft:warped_bookshelf_slab": 18000
-        "sucraft:warped_bookshelf_stairs": 18000
+        breeze_rod: 72000
         brewing_stand: 18000
+        brown_bundle: 2147483647
+        brown_shulker_box: 2147483647
+        bundle: 2147483647
         cake: 18000
         carrot_on_a_stick: 18000
         carved_pumpkin: 18000
@@ -224,6 +380,9 @@ entities:
         chainmail_leggings: 18000
         chest_minecart: 18000
         chipped_anvil: 2147483647
+        chiseled_soulshale: 72000
+        coal_block: 18000
+        coast_armor_trim_smithing_template: 2147483647
         cobbled_deepslate: 3000
         cobblestone: 3000
         conduit: 2147483647
@@ -238,47 +397,41 @@ entities:
         copper_horse_armor: 18000
         copper_ingot: 18000
         copper_leggings: 18000
+        copper_nautilus_armor: 72000
+        copper_nugget: 18000
         copper_pickaxe: 18000
         copper_shovel: 18000
+        copper_spear: 72000
         copper_sword: 18000
-        copper_nugget: 18000
         copper_trapdoor: 18000
+        creaking_heart: 72000
         crying_obsidian: 18000
-        "sucraft:crying_obsidian_slab": 18000
-        "sucraft:crying_obsidian_stairs": 18000
-        "sucraft:crying_obsidian_wall": 18000
-        "sucraft:crying_obsidian_button": 18000
-        "sucraft:crying_obsidian_pressure_plate": 18000
+        cyan_bundle: 2147483647
+        cyan_shulker_box: 2147483647
         damaged_anvil: 18000
         diamond: 2147483647
         diamond_axe: 2147483647
         diamond_block: 2147483647
-        "sucraft:diamond_slab": 2147483647
-        "sucraft:diamond_stairs": 2147483647
-        "sucraft:diamond_wall": 2147483647
-        "sucraft:diamond_button": 2147483647
-        "sucraft:diamond_pressure_plate": 2147483647
         diamond_boots: 2147483647
         diamond_chestplate: 2147483647
         diamond_helmet: 2147483647
         diamond_hoe: 2147483647
         diamond_horse_armor: 2147483647
         diamond_leggings: 2147483647
+        diamond_nautilus_armor: 2147483647
         diamond_ore: 2147483647
         diamond_pickaxe: 2147483647
         diamond_shovel: 2147483647
+        diamond_spear: 2147483647
         diamond_sword: 2147483647
         dirt: 3000
         dragon_breath: 18000
         dragon_egg: 2147483647
+        dried_ghast: 2147483647
+        dune_armor_trim_smithing_template: 2147483647
         elytra: 2147483647
         emerald: 18000
         emerald_block: 18000
-        "sucraft:emerald_slab": 18000
-        "sucraft:emerald_stairs": 18000
-        "sucraft:emerald_wall": 18000
-        "sucraft:emerald_button": 18000
-        "sucraft:emerald_pressure_plate": 18000
         emerald_ore: 18000
         enchanted_book: 18000
         enchanted_golden_apple: 2147483647
@@ -286,24 +439,18 @@ entities:
         end_crystal: 18000
         ender_chest: 18000
         ender_eye: 18000
+        ender_pearl: 3600
         experience_bottle: 18000
+        eye_armor_trim_smithing_template: 2147483647
         filled_map: 72000
         firework_rocket: 18000
         firework_star: 18000
+        flow_armor_trim_smithing_template: 2147483647
         ghast_tear: 18000
         gilded_blackstone: 18000
-        "sucraft:gilded_blackstone_slab": 18000
-        "sucraft:gilded_blackstone_stairs": 18000
-        "sucraft:gilded_blackstone_wall": 18000
-        "sucraft:gilded_blackstone_button": 18000
-        "sucraft:gilded_blackstone_pressure_plate": 18000
         gold_block: 2147483647
-        "sucraft:gold_slab": 2147483647
-        "sucraft:gold_stairs": 2147483647
-        "sucraft:gold_wall": 2147483647
-        "sucraft:gold_button": 2147483647
-        "sucraft:gold_pressure_plate": 2147483647
         gold_ingot: 72000
+        gold_nugget: 18000
         golden_apple: 18000
         golden_axe: 18000
         golden_boots: 18000
@@ -313,30 +460,26 @@ entities:
         golden_hoe: 18000
         golden_horse_armor: 18000
         golden_leggings: 18000
+        golden_nautilus_armor: 72000
         golden_pickaxe: 18000
         golden_shovel: 18000
+        golden_spear: 72000
         golden_sword: 18000
-        gold_nugget: 18000
+        gray_bundle: 2147483647
+        gray_shulker_box: 2147483647
+        green_bundle: 2147483647
+        green_shulker_box: 2147483647
         gunpowder: 18000
-        "sucraft:gunpowder_block": 72000
-        "sucraft:gunpowder_slab": 72000
-        "sucraft:gunpowder_stairs": 72000
-        "sucraft:gunpowder_wall": 72000
-        "sucraft:gunpowder_button": 72000
-        "sucraft:gunpowder_pressure_plate": 72000
         heart_of_the_sea: 72000
+        heavy_core: 2147483647
         honey_block: 18000
         honeycomb_block: 18000
         hopper: 18000
         hopper_minecart: 18000
+        host_armor_trim_smithing_template: 2147483647
         iron_axe: 18000
         iron_bars: 18000
         iron_block: 18000
-        "sucraft:iron_slab": 18000
-        "sucraft:iron_stairs": 18000
-        "sucraft:iron_wall": 18000
-        "sucraft:iron_button": 18000
-        "sucraft:iron_pressure_plate": 18000
         iron_boots: 18000
         iron_chestplate: 18000
         iron_door: 18000
@@ -345,27 +488,33 @@ entities:
         iron_horse_armor: 18000
         iron_ingot: 18000
         iron_leggings: 18000
+        iron_nautilus_armor: 72000
+        iron_nugget: 18000
         iron_pickaxe: 18000
         iron_shovel: 18000
+        iron_spear: 72000
         iron_sword: 18000
         iron_trapdoor: 18000
-        iron_nugget: 18000
         item_frame: 18000
         jukebox: 2147483647
         lapis_block: 72000
-        "sucraft:lapis_slab": 72000
-        "sucraft:lapis_stairs": 72000
-        "sucraft:lapis_wall": 72000
-        "sucraft:lapis_button": 72000
-        "sucraft:lapis_pressure_plate": 72000
         lapis_lazuli: 72000
         lava_bucket: 18000
         lead: 18000
+        light_blue_bundle: 2147483647
+        light_blue_shulker_box: 2147483647
+        light_gray_bundle: 2147483647
+        light_gray_shulker_box: 2147483647
+        lime_bundle: 2147483647
+        lime_shulker_box: 2147483647
         lingering_potion: 18000
         lodestone: 2147483647
-        music_disc_5: 2147483647
+        mace: 2147483647
+        magenta_bundle: 2147483647
+        magenta_shulker_box: 2147483647
         music_disc_11: 2147483647
         music_disc_13: 2147483647
+        music_disc_5: 2147483647
         music_disc_blocks: 2147483647
         music_disc_bounce: 2147483647
         music_disc_cat: 2147483647
@@ -389,176 +538,228 @@ entities:
         nether_star: 2147483647
         netherite_axe: 2147483647
         netherite_block: 2147483647
-        "sucraft:netherite_slab": 2147483647
-        "sucraft:netherite_stairs": 2147483647
-        "sucraft:netherite_wall": 2147483647
-        "sucraft:netherite_button": 2147483647
-        "sucraft:netherite_pressure_plate": 2147483647
         netherite_boots: 2147483647
         netherite_chestplate: 2147483647
         netherite_helmet: 2147483647
         netherite_hoe: 2147483647
         netherite_ingot: 2147483647
         netherite_leggings: 2147483647
+        netherite_nautilus_armor: 2147483647
         netherite_pickaxe: 2147483647
         netherite_scrap: 2147483647
         netherite_shovel: 2147483647
+        netherite_spear: 2147483647
         netherite_sword: 2147483647
+        netherite_upgrade_smithing_template: 2147483647
         netherrack: 3000
         obsidian: 18000
-        "sucraft:obsidian_slab": 18000
-        "sucraft:obsidian_stairs": 18000
-        "sucraft:obsidian_wall": 18000
-        "sucraft:obsidian_button": 18000
-        "sucraft:obsidian_pressure_plate": 18000
+        ominous_trial_key: 2147483647
+        orange_bundle: 2147483647
+        orange_shulker_box: 2147483647
         phantom_membrane: 18000
+        pink_bundle: 2147483647
+        pink_shulker_box: 2147483647
+        pitcher_pod: 72000
         potion: 18000
         prismarine_crystals: 18000
+        purple_bundle: 2147483647
+        purple_shulker_box: 2147483647
         rabbit_foot: 18000
+        raiser_armor_trim_smithing_template: 2147483647
         raw_copper_block: 18000
-        "sucraft:raw_copper_slab": 18000
-        "sucraft:raw_copper_stairs": 18000
-        "sucraft:raw_copper_wall": 18000
-        "sucraft:raw_copper_button": 18000
-        "sucraft:raw_copper_pressure_plate": 18000
         raw_gold_block: 18000
-        "sucraft:raw_gold_slab": 18000
-        "sucraft:raw_gold_stairs": 18000
-        "sucraft:raw_gold_wall": 18000
-        "sucraft:raw_gold_button": 18000
-        "sucraft:raw_gold_pressure_plate": 18000
         raw_iron_block: 18000
-        "sucraft:raw_iron_slab": 18000
-        "sucraft:raw_iron_stairs": 18000
-        "sucraft:raw_iron_wall": 18000
-        "sucraft:raw_iron_button": 18000
-        "sucraft:raw_iron_pressure_plate": 18000
+        red_bundle: 2147483647
+        red_shulker_box: 2147483647
         redstone_block: 18000
         redstone_ore: 18000
         respawn_anchor: 18000
+        rib_armor_trim_smithing_template: 2147483647
         saddle: 18000
-        turtle_scute: 18000
-        armadillo_scute: 18000
+        sentry_armor_trim_smithing_template: 2147483647
+        shaper_armor_trim_smithing_template: 2147483647
+        shulker_box: 2147483647
         shulker_shell: 18000
+        silence_armor_trim_smithing_template: 2147483647
         slime_block: 18000
+        sniffer_egg: 72000
+        snout_armor_trim_smithing_template: 2147483647
+        spire_armor_trim_smithing_template: 2147483647
         splash_potion: 18000
         sponge: 18000
         sticky_piston: 18000
+        sucraft:acacia_bookshelf: 18000
+        sucraft:acacia_bookshelf_slab: 18000
+        sucraft:acacia_bookshelf_stairs: 18000
+        sucraft:ancient_debris_slab: 2147483647
+        sucraft:ancient_debris_stairs: 2147483647
+        sucraft:azalea_bookshelf: 18000
+        sucraft:azalea_bookshelf_slab: 18000
+        sucraft:azalea_bookshelf_stairs: 18000
+        sucraft:bamboo_bookshelf: 18000
+        sucraft:bamboo_bookshelf_slab: 18000
+        sucraft:bamboo_bookshelf_stairs: 18000
+        sucraft:birch_bookshelf: 18000
+        sucraft:birch_bookshelf_slab: 18000
+        sucraft:birch_bookshelf_stairs: 18000
+        sucraft:bone_slab: 18000
+        sucraft:bone_stairs: 18000
+        sucraft:charcoal_block: 18000
+        sucraft:charcoal_button: 18000
+        sucraft:charcoal_pressure_plate: 18000
+        sucraft:charcoal_slab: 18000
+        sucraft:charcoal_stairs: 18000
+        sucraft:charcoal_wall: 18000
+        sucraft:cherry_bookshelf: 18000
+        sucraft:cherry_bookshelf_slab: 18000
+        sucraft:cherry_bookshelf_stairs: 18000
+        sucraft:coal_button: 18000
+        sucraft:coal_pressure_plate: 18000
+        sucraft:coal_slab: 18000
+        sucraft:coal_stairs: 18000
+        sucraft:coal_wall: 18000
+        sucraft:crimson_bookshelf: 18000
+        sucraft:crimson_bookshelf_slab: 18000
+        sucraft:crimson_bookshelf_stairs: 18000
+        sucraft:crying_obsidian_button: 18000
+        sucraft:crying_obsidian_pressure_plate: 18000
+        sucraft:crying_obsidian_slab: 18000
+        sucraft:crying_obsidian_stairs: 18000
+        sucraft:crying_obsidian_wall: 18000
+        sucraft:dark_oak_bookshelf: 18000
+        sucraft:dark_oak_bookshelf_slab: 18000
+        sucraft:dark_oak_bookshelf_stairs: 18000
+        sucraft:diamond_button: 2147483647
+        sucraft:diamond_pressure_plate: 2147483647
+        sucraft:diamond_slab: 2147483647
+        sucraft:diamond_stairs: 2147483647
+        sucraft:diamond_wall: 2147483647
+        sucraft:emerald_button: 18000
+        sucraft:emerald_pressure_plate: 18000
+        sucraft:emerald_slab: 18000
+        sucraft:emerald_stairs: 18000
+        sucraft:emerald_wall: 18000
+        sucraft:flint_block: 72000
+        sucraft:flint_pillar: 72000
+        sucraft:flint_pillar_slab: 72000
+        sucraft:flint_pillar_stairs: 72000
+        sucraft:flint_slab: 72000
+        sucraft:flint_stairs: 72000
+        sucraft:flint_tile_slab: 72000
+        sucraft:flint_tile_stairs: 72000
+        sucraft:flint_tiles: 72000
+        sucraft:gilded_blackstone_button: 18000
+        sucraft:gilded_blackstone_pressure_plate: 18000
+        sucraft:gilded_blackstone_slab: 18000
+        sucraft:gilded_blackstone_stairs: 18000
+        sucraft:gilded_blackstone_wall: 18000
+        sucraft:gold_button: 2147483647
+        sucraft:gold_pressure_plate: 2147483647
+        sucraft:gold_slab: 2147483647
+        sucraft:gold_stairs: 2147483647
+        sucraft:gold_wall: 2147483647
+        sucraft:gunpowder_block: 72000
+        sucraft:gunpowder_button: 72000
+        sucraft:gunpowder_pressure_plate: 72000
+        sucraft:gunpowder_slab: 72000
+        sucraft:gunpowder_stairs: 72000
+        sucraft:gunpowder_wall: 72000
+        sucraft:iron_button: 18000
+        sucraft:iron_pressure_plate: 18000
+        sucraft:iron_slab: 18000
+        sucraft:iron_stairs: 18000
+        sucraft:iron_wall: 18000
+        sucraft:jungle_bookshelf: 18000
+        sucraft:jungle_bookshelf_slab: 18000
+        sucraft:jungle_bookshelf_stairs: 18000
+        sucraft:lapis_button: 72000
+        sucraft:lapis_pressure_plate: 72000
+        sucraft:lapis_slab: 72000
+        sucraft:lapis_stairs: 72000
+        sucraft:lapis_wall: 72000
+        sucraft:mangrove_bookshelf: 18000
+        sucraft:mangrove_bookshelf_slab: 18000
+        sucraft:mangrove_bookshelf_stairs: 18000
+        sucraft:maple_bookshelf: 18000
+        sucraft:maple_bookshelf_slab: 18000
+        sucraft:maple_bookshelf_stairs: 18000
+        sucraft:netherite_button: 2147483647
+        sucraft:netherite_pressure_plate: 2147483647
+        sucraft:netherite_slab: 2147483647
+        sucraft:netherite_stairs: 2147483647
+        sucraft:netherite_wall: 2147483647
+        sucraft:oak_bookshelf_slab: 18000
+        sucraft:oak_bookshelf_stairs: 18000
+        sucraft:obsidian_button: 18000
+        sucraft:obsidian_pressure_plate: 18000
+        sucraft:obsidian_slab: 18000
+        sucraft:obsidian_stairs: 18000
+        sucraft:obsidian_wall: 18000
+        sucraft:raw_copper_button: 18000
+        sucraft:raw_copper_pressure_plate: 18000
+        sucraft:raw_copper_slab: 18000
+        sucraft:raw_copper_stairs: 18000
+        sucraft:raw_copper_wall: 18000
+        sucraft:raw_gold_button: 18000
+        sucraft:raw_gold_pressure_plate: 18000
+        sucraft:raw_gold_slab: 18000
+        sucraft:raw_gold_stairs: 18000
+        sucraft:raw_gold_wall: 18000
+        sucraft:raw_iron_button: 18000
+        sucraft:raw_iron_pressure_plate: 18000
+        sucraft:raw_iron_slab: 18000
+        sucraft:raw_iron_stairs: 18000
+        sucraft:raw_iron_wall: 18000
+        sucraft:spruce_bookshelf: 18000
+        sucraft:spruce_bookshelf_slab: 18000
+        sucraft:spruce_bookshelf_stairs: 18000
+        sucraft:swamp_bookshelf: 18000
+        sucraft:swamp_bookshelf_slab: 18000
+        sucraft:swamp_bookshelf_stairs: 18000
+        sucraft:warped_bookshelf: 18000
+        sucraft:warped_bookshelf_slab: 18000
+        sucraft:warped_bookshelf_stairs: 18000
+        sucraft:wither_bone_block: 18000
+        sucraft:wither_bone_slab: 18000
+        sucraft:wither_bone_stairs: 18000
         suspicious_stew: 18000
+        tide_armor_trim_smithing_template: 2147483647
         tipped_arrow: 18000
         tnt_minecart: 18000
+        torchflower_seeds: 72000
         totem_of_undying: 72000
+        trial_key: 2147483647
         trident: 2147483647
         turtle_egg: 18000
         turtle_helmet: 18000
-        warped_fungus_on_a_stick: 18000
-        wet_sponge: 18000
-        wither_rose: 18000
-        shulker_box: 2147483647
-        black_shulker_box: 2147483647
-        blue_shulker_box: 2147483647
-        brown_shulker_box: 2147483647
-        cyan_shulker_box: 2147483647
-        gray_shulker_box: 2147483647
-        green_shulker_box: 2147483647
-        light_gray_shulker_box: 2147483647
-        light_blue_shulker_box: 2147483647
-        lime_shulker_box: 2147483647
-        magenta_shulker_box: 2147483647
-        orange_shulker_box: 2147483647
-        pink_shulker_box: 2147483647
-        purple_shulker_box: 2147483647
-        red_shulker_box: 2147483647
-        white_shulker_box: 2147483647
-        yellow_shulker_box: 2147483647
-        bundle: 2147483647
-        black_bundle: 2147483647
-        blue_bundle: 2147483647
-        brown_bundle: 2147483647
-        cyan_bundle: 2147483647
-        gray_bundle: 2147483647
-        green_bundle: 2147483647
-        light_gray_bundle: 2147483647
-        light_blue_bundle: 2147483647
-        lime_bundle: 2147483647
-        magenta_bundle: 2147483647
-        orange_bundle: 2147483647
-        pink_bundle: 2147483647
-        purple_bundle: 2147483647
-        red_bundle: 2147483647
-        white_bundle: 2147483647
-        yellow_bundle: 2147483647
-        netherite_upgrade_smithing_template: 2147483647
-        coast_armor_trim_smithing_template: 2147483647
-        dune_armor_trim_smithing_template: 2147483647
-        eye_armor_trim_smithing_template: 2147483647
-        rib_armor_trim_smithing_template: 2147483647
-        sentry_armor_trim_smithing_template: 2147483647
-        silence_armor_trim_smithing_template: 2147483647
-        snout_armor_trim_smithing_template: 2147483647
-        spire_armor_trim_smithing_template: 2147483647
-        tide_armor_trim_smithing_template: 2147483647
+        turtle_scute: 18000
         vex_armor_trim_smithing_template: 2147483647
         ward_armor_trim_smithing_template: 2147483647
-        wild_armor_trim_smithing_template: 2147483647
-        host_armor_trim_smithing_template: 2147483647
-        raiser_armor_trim_smithing_template: 2147483647
-        shaper_armor_trim_smithing_template: 2147483647
+        warped_fungus_on_a_stick: 18000
         wayfinder_armor_trim_smithing_template: 2147483647
-        flow_armor_trim_smithing_template: 2147483647
-        bolt_armor_trim_smithing_template: 2147483647
-        torchflower_seeds: 72000
-        pitcher_pod: 72000
-        sniffer_egg: 72000
-        trial_key: 2147483647
-        ominous_trial_key: 2147483647
-        breeze_rod: 72000
-        heavy_core: 2147483647
-        mace: 2147483647
-        creaking_heart: 72000
-        dried_ghast: 2147483647
-        copper_nautilus_armor: 72000
-        iron_nautilus_armor: 72000
-        golden_nautilus_armor: 72000
-        diamond_nautilus_armor: 2147483647
-        netherite_nautilus_armor: 2147483647
-        copper_spear: 72000
-        iron_spear: 72000
-        golden_spear: 72000
-        diamond_spear: 2147483647
-        netherite_spear: 2147483647
-        ender_pearl: 3600
-        "sucraft:flint_block": 72000
-        "sucraft:flint_slab": 72000
-        "sucraft:flint_stairs": 72000
-        "sucraft:flint_tiles": 72000
-        "sucraft:flint_tile_slab": 72000
-        "sucraft:flint_tile_stairs": 72000
-        "sucraft:flint_pillar": 72000
-        "sucraft:flint_pillar_slab": 72000
-        "sucraft:flint_pillar_stairs": 72000
-        bone_block: 18000
-        "sucraft:bone_slab": 18000
-        "sucraft:bone_stairs": 18000
-        "sucraft:wither_bone_block": 18000
-        "sucraft:wither_bone_slab": 18000
-        "sucraft:wither_bone_stairs": 18000
-        coal_block: 18000
-        "sucraft:coal_slab": 18000
-        "sucraft:coal_stairs": 18000
-        "sucraft:coal_wall": 18000
-        "sucraft:coal_button": 18000
-        "sucraft:coal_pressure_plate": 18000
-        "sucraft:charcoal_block": 18000
-        "sucraft:charcoal_slab": 18000
-        "sucraft:charcoal_stairs": 18000
-        "sucraft:charcoal_wall": 18000
-        "sucraft:charcoal_button": 18000
-        "sucraft:charcoal_pressure_plate": 18000
-        chiseled_soulshale: 72000
+        wet_sponge: 18000
+        white_bundle: 2147483647
+        white_shulker_box: 2147483647
+        wild_armor_trim_smithing_template: 2147483647
+        wither_rose: 18000
+        yellow_bundle: 2147483647
+        yellow_shulker_box: 2147483647
+    # Ticks before a stuck arrow despawns.
+    arrow-despawn-rate: 1200
+    # Determines whether spawner mobs and other misc mobs are counted towards the global mob limit.
     count-all-mobs-for-spawning: false
+    # The rate, in ticks, at which arrows shot from players in creative mode are despawned.
     creative-arrow-despawn-rate: default
+    # The shape of the despawn range. Can be one of the following values:
+    # - ELLIPSOID: The despawn range is an ellipsoid, with the horizontal and vertical despawn ranges being
+    #   separate. This is the default Minecraft behavior.
+    # - CYLINDER: The vertical despawn range is checked separately from the horizontal despawn range, but the
+    #   horizontal despawn range is a circle.
     despawn-range-shape: ELLIPSOID
+    # The number of blocks away from a player at which mobs of each category despawn.
+    # - soft: mobs further away are randomly selected to be despawned.
+    # - hard: mobs further away are forcibly despawned.
+    # Both take a single value that is used horizontally and vertically, or separate horizontal and vertical values.
     despawn-ranges:
       ambient:
         hard: 128
@@ -584,158 +785,481 @@ entities:
       water_creature:
         hard: 128
         soft: 32
+    # A server-introduced despawn time after which entities of the listed types are forcefully despawned.
+    # If disabled or not specified, the entity despawns according to Vanilla rules.
     despawn-time:
       llama_spit: disabled
       snowball: disabled
+    # Whether to block players from changing the type of mob spawners with a spawn egg.
     disable-mob-spawner-spawn-egg-transformation: false
     duplicate-uuid:
+      # Specifies the method the server uses to resolve entities with duplicate UUIDs. This can be one of the
+      # following values:
+      # - SAFE_REGEN: Regenerate a UUID for the entity, or delete it if they are close.
+      # - DELETE: Delete the entity.
+      # - NOTHING: Does nothing, not printing logs.
+      # - WARN: Does nothing, printing logs.
       mode: SAFE_REGEN
+      # If multiple entities with duplicate UUIDs are within this many blocks, saferegen will delete all but 1 of
+      # them.
       safe-regen-delete-range: 32
+    # Instructs the server to remove certain NBT data from falling blocks. Note: Some adventure maps may require
+    # this to be turned off to function correctly, but we do not recommend turning it off on a public server.
     filter-bad-tile-entity-nbt-from-falling-blocks: true
+    # A list of NBT tags that will be removed from the "entity_data" component on items which spawn entities. The
+    # format of these strings follows the same format used to select NBT tags in Vanilla commands. If the spawning
+    # was directly caused by a player and the player has the minecraft.nbt.place permission, the filter list will be
+    # ignored. The defaults are set to prevent entities from spawning or moving to a place other than the location
+    # they were placed. For example, if Pos wasn't included, a spawn egg could place an entity at any location.
+    # Note: Some adventure maps may require this to be an empty list to function correctly, but we do not recommend
+    # turning it off on a public server.
     filtered-entity-tag-nbt-paths:
-    - Pos
-    - Motion
-    - sleeping_pos
+      - Pos
+      - Motion
+      - sleeping_pos
+    # Sets whether iron golems can spawn in the air. Iron farms may break depending on this setting.
     iron-golems-can-spawn-in-air: false
+    # Ticks before a dropped item despawns. Per-item rates are set in alt-item-despawn-rate.
+    item-despawn-rate: 12000
+    # Workaround for MC-125757. Makes all arrows advance their despawn timer as if they were stuck in the ground,
+    # after a delay (in ticks).
     max-arrow-despawn-invulnerability: 200
+    # The radius around a player, in chunks, that mobs may naturally spawn in.
+    mob-spawn-range: 6
+    # When set to "default", the Vanilla default will be used (=0). Set to 15 or greater to revert to pre-1.18
+    # behavior.
     monster-spawn-max-light-level: default
+    # The rate, in ticks, at which arrows shot from non-player entities are despawned. The default value uses
+    # arrow-despawn-rate.
     non-player-arrow-despawn-rate: default
+    # Determines whether the mob limit (spawn-limits) is counted per player or for the entire server. Enabling this
+    # setting results in roughly the same number of mobs, but with a more even distribution that prevents one player
+    # from using the entire mob cap and provides a more single-player like experience.
     per-player-mob-spawns: true
+    # Zombified piglins spawned by nether portals.
+    portal-zombified-piglins:
+      # Whether to allow zombified piglins to spawn inside nether portals. This setting does not affect portal travel
+      # for any mobs.
+      enabled: true
+      # Spawn them without AI.
+      nerf: false
+    # Determines if the server attempts to start the ender dragon fight. Setting this to false will make the ender
+    # dragon not spawn in the end, even with a new world.
     scan-for-legacy-ender-dragon: false
+    # Sets the chance that a "Skeleton Trap" (4 skeleton horsemen) will spawn in a thunderstorm. Takes a double
+    # between 0 and 1, where 0 is 0% chance.
     skeleton-horse-thunder-spawn-chance: 0.01
+    # The seed used to decide which chunks are slime chunks. Set to 'default' to use the Vanilla value.
+    slime-chunk-seed: default
     slime-spawn-height:
       slime-chunk:
+        # Sets the maximum Y position for natural Slime spawn in Slime Chunks.
         maximum: 40.0
       surface-biome:
+        # Sets the maximum Y position for natural Slime spawn in Surface Biomes.
         maximum: 70.0
+        # Sets the minimum Y position for natural Slime spawn in Surface Biomes.
         minimum: 50.0
+    # The constant used to determine how many mobs of each category are naturally spawned per world.
     spawn-limits:
-      ambient: -1
-      axolotls: -1
-      creature: -1
-      monster: -1
-      underground_water_creature: -1
-      water_ambient: -1
-      water_creature: -1
+      ambient: 15
+      axolotls: 5
+      creature: 10
+      monster: 70
+      underground_water_creature: 5
+      water_ambient: 20
+      water_creature: 5
+    # Mobs spawned by monster spawners.
+    spawner-mobs:
+      # Spawn them without AI.
+      nerf: false
+      # Whether nerfed mobs still jump and float in water.
+      nerfed-should-jump: false
+    # How many ticks there are between attempts to spawn mobs of each category:
+    # ambient (bats), axolotls, creature (animals), monster (hostile monsters), underground_water_creature (glow
+    # squid), water_ambient (tropical fish) and water_creature (squid, dolphins).
     ticks-per-spawn:
-      ambient: -1
-      axolotls: -1
-      creature: -1
-      monster: -1
-      underground_water_creature: -1
-      water_ambient: -1
-      water_creature: -1
+      ambient: 1
+      axolotls: 1
+      creature: 400
+      monster: 1
+      underground_water_creature: 1
+      water_ambient: 1
+      water_creature: 1
+    # Ticks before a stuck trident despawns. Defaults to the arrow despawn rate.
+    trident-despawn-rate: 24000
     wandering-trader:
+      # How much the spawn chance will be increased on every failed wandering trader spawn.
       spawn-chance-failure-increment: 25
+      # The maximum chance that a wandering trader will be spawned.
       spawn-chance-max: 75
+      # The minimum chance that a wandering trader will be spawned.
       spawn-chance-min: 25
+      # Time between wandering trader spawn attempts in ticks.
       spawn-day-length: 24000
+      # The length of the wandering trader spawn minute in ticks.
       spawn-minute-length: 1200
     wateranimal-spawn-height:
+      # The maximum height at which water animals will spawn. Note: The default value defers to Minecraft's default
+      # setting, which as of 1.12 is the sea level of the world (usually Y: 64).
       maximum: default
+      # The minimum height at which water animals will spawn. Note: The default value defers to Minecraft's default
+      # setting, which as of 1.12 is the sea level of the world (usually Y: 64).
       minimum: default
+  # The horizontal distance, in blocks, at which entities of each category are sent to players.
+  # Scaled by entity-broadcast-range-percentage in server.properties.
+  tracking-range:
+    animal: 96
+    display: 128
+    misc: 80
+    monster: 64
+    other: 64
+    player: 166
   tracking-range-y:
+    # Controls how far vertically in blocks animals are tracked (sent to) the player.
     animal: default
+    # Controls how far vertically in blocks display entities are tracked (sent to) the player.
     display: default
+    # Enables separate ranges for tracking ranges in the vertical (Y) direction.
     enabled: false
+    # Controls how far vertically in blocks miscellaneous are tracked (sent to) the player.
     misc: default
+    # Controls how far vertically in blocks monsters are tracked (sent to) the player.
     monster: default
+    # Controls how far vertically in blocks other entities are tracked (sent to) the player.
     other: default
+    # Controls how far vertically in blocks players are tracked (sent to) the player.
     player: default
+
 environment:
+  # Instructs the server to completely block any knockback that occurs as a result of an explosion.
   disable-explosion-knockback: false
+  # Disables ice and snow formation. This also causes cauldrons to no longer be filled by rain or snow.
   disable-ice-and-snow: true
+  # Disables thunderstorms.
   disable-thunder: false
+  # Sets the minimum delay between fire ticks.
   fire-tick-delay: 30
+  # Fixes MC-119599. Vanilla places snow on a chunk while generating that chunk's features, so tree parts that neighboring chunks generate into it afterwards are left without snow, causing snowless patches of leaves with straight edges at chunk borders. Vanilla also only places snow on the top block of each column, so lower leaf layers and the ground under leaves never get snow. When enabled, snow is placed again as neighboring chunks generate their features, including on lower leaf layers and the ground under leaves. This changes world generation and only affects newly generated chunks.
+  fix-missing-tree-snow: false
   frosted-ice:
     delay:
+      # Maximum RNG value to apply frosted-ice effects at.
       max: 40
+      # Minimum RNG value to apply frosted-ice effects at.
       min: 20
+    # Instructs the server to enable (and tick) frosted ice blocks.
     enabled: true
+  # Instructs the server to generate bedrock as a single flat layer.
   generate-flat-bedrock: false
+  # If the server should be able to locate structures in chunks that are outside the world border.
   locate-structures-outside-world-border: false
+  # The maximum number of block ticks that can be processed in a single tick. This is a safety measure to prevent
+  # the server from hanging when there is a large amount of block updates.
   max-block-ticks: 65536
+  # The maximum number of fluid ticks that can be processed in a single tick. This is a safety measure to prevent
+  # the server from hanging when there is a large number of fluid updates.
   max-fluid-ticks: 65536
+  # Sets the level above which players in the nether will take void damage. This is a Vanilla-friendly way to
+  # restrict players from using the nether ceiling as a buildable area. Setting to disabled disables this feature.
   nether-ceiling-void-damage-height: disabled
+  # Instructs the server to cache entity lookups during an explosion, rather than recalculating throughout the
+  # process. This speeds up explosions significantly.
   optimize-explosions: true
+  # The maximum range the server will try to create a portal around when generating a new portal.
   portal-create-radius: 16
+  # The maximum range the server will use to look for an existing nether portal. If it can't find one in that
+  # range, it will generate a new one.
   portal-search-radius: 128
+  # Whether to apply Vanilla dimension scaling to portal-search-radius.
   portal-search-vanilla-dimension-scaling: true
+  # The chance of lightning occurring during a thunderstorm, as a probability of 1/thunder-chance per chunk, every
+  # tick.
+  thunder-chance: 100000
   treasure-maps:
+    # If villagers should trade treasure maps and treasure maps from chests should lead to a feature.
     enabled: true
     find-already-discovered:
+      # Overrides the loot table-configured check for undiscovered structures. default allows loot tables to
+      # individually determine if the map should allow discovered locations in its search. All Vanilla loot tables
+      # default to skipping discovered locations so changing this to false would override that behavior and force them
+      # to search discovered locations.
       loot-tables: false
+      # Instructs the server to target the first treasure location found for maps obtained via trading with villagers.
       villager-trade: false
+  # The amount of void damage dealt per void damage attempt. May be set to disabled to completely disable void
+  # damage in the world.
   void-damage-amount: 4.0
+  # The offset from a world's minimum build height at which entities should receive void damage.
   void-damage-min-build-height-offset: -64.0
+  # Sets the speed at which water flows while over lava.
   water-over-lava-flow-speed: 5
+
 feature-seeds:
+  # The population seed of each listed feature, by feature id. Takes any whole number in the 64-bit range
+  # (-9223372036854775808 to 9223372036854775807). If set to -1, the Vanilla population seed stays unchanged
+  # and will not be overridden by generate-random-seeds-for-all.
+  features: {}
+  # Enables autofilling random seeds for all available features you haven't already set a seed to. Using this in a
+  # controlled environment is also a good way of receiving a full list of features you can set seeds for.
   generate-random-seeds-for-all: false
+
 fishing-time-range:
-  maximum: 600
-  minimum: 100
+  # The maximum number of RNG ticks before catching a fish.
+  maximum: 450
+  # The minimum number of RNG ticks needed to catch a fish.
+  minimum: 150
+
 fixes:
+  # Prevent enderpearls from storing the thrower when in an unloaded chunk.
   disable-unloaded-chunk-enderpearl-exploit: true
+  # The height at which falling blocks will be removed from the server. A value of disabled will disable this
+  # feature.
   falling-block-height-nerf: disabled
+  # Whether items should be prevented from merging through walls. Enabling this will incur a performance
+  # degradation. This is only necessary when entities.behavior.merge-radius.item is large enough to merge items
+  # through walls.
   fix-items-merging-through-walls: true
+  # The maximum number of primed TNT entities ticked per tick. Set to 0 or below to disable the limit.
+  max-tnt-per-tick: 50
+  # Instructs the server to keep Primed TNT entities from moving in flowing water.
   prevent-tnt-from-moving-in-water: false
+  # When set to false, loot tables will not attempt to split items with a stack size higher than the maximum into
+  # items of smaller stack sizes. This will prevent overstacked items from being lost or causing a chunk to become
+  # uninhabitable (due to players getting constantly kicked because of oversized packets) when a shulker box is
+  # broken in survival.
   split-overstacked-loot: true
+  # The height at which Primed TNT entities will be removed from the server. A value of disabled will disable this
+  # feature.
   tnt-entity-height-nerf: disabled
+
+# Percentage chance that a growth tick actually advances the plant.
+# 100 is vanilla speed, 50 is half as fast, 200 is twice as fast.
+growth-modifiers:
+  bamboo: 100
+  beetroot: 150
+  cactus: 150
+  cane: 150
+  carrot: 150
+  cave-vines: 100
+  cocoa: 150
+  glow-berry: 100
+  kelp: 100
+  melon: 150
+  mushroom: 120
+  nether-wart: 150
+  pitcher-plant: 100
+  potato: 150
+  pumpkin: 150
+  sapling: 120
+  sweet-berry: 150
+  torch-flower: 100
+  twisting-vines: 100
+  vine: 100
+  weeping-vines: 100
+  wheat: 150
+
 hopper:
+  # The number of items a hopper moves at a time, limited to the stack size.
+  amount: 1
+  # Whether hoppers may load chunks to pull from or push into containers across a chunk border.
+  can-load-chunks: false
+  # Instructs the server to apply a short cooldown when the hopper is full, instead of constantly trying to pull
+  # new items.
   cooldown-when-full: true
+  # Completely disables the InventoryMoveItemEvent for hoppers. Dramatically improves hopper performance but will
+  # break protection plugins and any others that depend on this event.
   disable-move-event: false
+  # Determines if hoppers will ignore containers inside occluding blocks, like a hopper minecart inside a sand
+  # block. Enabling this will improve performance for hoppers checking where to insert items.
   ignore-occluding-blocks: true
+
+# Exhaustion added by each action. Higher values make the hunger bar drain faster.
+hunger:
+  # How much exhaustion to give from attacking.
+  combat-exhaustion: 0.07
+  # How much exhaustion to give from sprint jumping.
+  jump-sprint-exhaustion: 0.12
+  # How much exhaustion to give from jump walking.
+  jump-walk-exhaustion: 0.035
+  # The exhaustion multiplier for normal walking and crouching.
+  other-multiplier: 0.0
+  # How much exhaustion to give from regenerating health.
+  regen-exhaustion: 4.6
+  # The exhaustion multiplier for sprinting on the ground.
+  sprint-multiplier: 0.1
+  # The exhaustion multiplier for when "swimming". This occurs when the player is:
+  # - actually swimming
+  # - walking underwater (eyes below surface)
+  # - walking on water (eyes above surface)
+  swim-multiplier: 0.01
+
 lootables:
+  # Instructs the server to automatically replenish lootable containers. This feature is useful for long-term
+  # worlds in which players are not expected to constantly explore to generate new chunks. Breaking such lootable
+  # containers disables replenishing after their initial looting.
   auto-replenish: false
+  # Sets the maximum number of times a lootable may be refilled. Note: The default value will allow a lootable to
+  # refill an infinite number of times.
   max-refills: -1
+  # The maximum amount of time that can pass before a lootable is refilled. Formatted as a duration with a single
+  # unit e.g. 10h or 25m. Supports d, h, m, and s.
   refresh-max: 2d
+  # The minimum amount of time that must pass before a lootable will be eligible to be refilled. Formatted as a
+  # duration with a single unit e.g. 10h or 25m. Supports d, h, m, and s.
   refresh-min: 12h
+  # Resets the loot seed each time the lootable is refilled, effectively randomizing the new loot items on each
+  # refill.
   reset-seed-on-fill: true
+  # Prevents the same players from coming back and re-looting the same containers over and over.
   restrict-player-reloot: true
+  # Per-player cooldown between reloots. Formatted as a duration with a single unit e.g. 10h or 25m. Supports d,
+  # h, m, and s.
   restrict-player-reloot-time: disabled
+  # Configures if breaking a shulker box via non-player means, e.g. a piston, should retain the shulker box's loot
+  # table if the shulker box has not been looted yet. Setting this option to false prevents players from moving
+  # shulker boxes with potentially refilling loot tables to new locations by breaking them via the likes of
+  # pistons.
   retain-unlooted-shulker-box-loot-table-on-non-player-break: true
+
 maps:
+  # The number of cursors (markers) allowed per map. A large number of cursors may be used to lag clients.
   item-frame-cursor-limit: 100
-  item-frame-cursor-update-interval: 20
+  # How often players who only see a map in item frames are sent its markers. Measured in ticks. When disabled, those players only get the markers once, when they start tracking the frame.
+  item-frame-map-cursor-update-interval: 100
+  # How often maps in item frames are updated and their pixels sent to players who only see them in item frames. Measured in ticks. When disabled, item frames no longer update their maps, so new frame markers are not added, and those players only get the map's pixels once, when they start tracking the frame.
+  item-frame-map-update-interval: 20
+
 max-growth-height:
   bamboo:
+    # Maximum height bamboo will naturally grow to.
     max: 16
+    # Minimum height bamboo will naturally grow to.
     min: 11
+  # Maximum height cactus blocks will naturally grow to.
   cactus: 3
+  # Maximum height sugar cane/reeds blocks will naturally grow to.
   reeds: 3
+
 misc:
+  # Disables an optimization which verifies that end crystals placed in the end are placed on the portal frame
+  # before any attempt is made at respawning the ender dragon. Enabling this setting allows remote ender dragon
+  # respawning to work again.
   allow-remote-ender-dragon-respawning: false
+  # Controls the order in which Alternate Current updates wires and neighboring blocks. Only has an effect when
+  # using the "ALTERNATE_CURRENT" redstone implementation. This can be one of the following values:
+  # - HORIZONTAL_FIRST_OUTWARD
+  # - HORIZONTAL_FIRST_INWARD
+  # - VERTICAL_FIRST_OUTWARD
+  # - VERTICAL_FIRST_INWARD
   alternate-current-update-order: HORIZONTAL_FIRST_OUTWARD
+  # Instructs the server to never send the end game credits when leaving the End.
   disable-end-credits: false
+  # Instructs the server to ignore shooter velocity when calculating the velocity of a fired arrow.
   disable-relative-projectile-velocity: false
+  # Determines if the server will interrupt a sprinting player if they are attacked. When set to true, you may be
+  # subject to a Vanilla bug where sprinting is stopped and started when attacking players.
   disable-sprint-interruption-on-attack: false
+  # Determines if the server uses legacy (pre-1.21.2) ender pearl behavior. If enabled, ender pearls will no
+  # longer load chunks and will not be saved with the launching player, instead being saved as independent
+  # entities in the world.
   legacy-ender-pearl-behavior: false
+  # Configure the maximum distance of a leash. If the distance to the leashed entity is greater, the leash will
+  # break.
   max-leash-distance: 14.0
+  # Specifies the redstone implementation that the server uses. Alternative implementations can greatly reduce the
+  # lag caused by redstone dust by optimizing power calculations and reducing the number of block and shape
+  # updates emitted.
+  # - VANILLA: The Vanilla redstone implementation.
+  # - EIGENCRAFT: The Eigencraft redstone implementation by theosib.
+  # - ALTERNATE_CURRENT: The Alternate Current redstone implementation by Space Walker.
+  # Both the Eigencraft and Alternate Current implementations change the behavior of redstone dust.
+  # For Alternate Current, see https://github.com/SpaceWalkerRS/alternate-current/blob/main/README.md.
   redstone-implementation: EIGENCRAFT
+  # Whether commands executed by sign click should show failure messages to players.
   show-sign-click-command-failure-msgs-to-player: false
+  # The number of blocks that these sounds are audible in. Set to 0 to use the Vanilla default (64 blocks).
+  # Has no effect while the global_sound_events game rule is true, which is the default.
+  sound-radius:
+    dragon-death: 0
+    end-portal: 0
+    wither-spawn: 0
+  # Controls whether the pathfinding of mobs is updated when a block is updated in the world. Disabling this
+  # option can improve the server performance significantly, while there is almost no noticeable effect on the
+  # game mechanics. This is recommended when there are lots of entities loaded, and you have automated farms or
+  # redstone clocks.
   update-pathfinding-on-block-update: true
+
 scoreboards:
+  # Instructs the server to always treat non-player entities as if they are never on a team. Disabling this may
+  # slightly decrease the amount of time the server spends calculating entity collisions.
   allow-non-player-entities-on-scoreboards: false
+  # Instructs the server to use the Vanilla scoreboard for player nickname coloring. Useful when playing on
+  # adventure maps made for the Vanilla server and client.
   use-vanilla-world-scoreboard-name-coloring: false
+
 spawn:
+  # Allows players to use signs while inside spawn protection.
   allow-using-signs-inside-spawn-protection: false
+
+# Salts used when deciding where structures generate.
+# Changing these changes where they appear in newly generated chunks.
+structure-seeds:
+  # Fills structure-sets with a random seed for every structure set that isn't listed yet.
+  generate-random-seeds-for-all: false
+  # Seeds for structure sets, by structure set id, e.g. "minecraft:villages: 10387312". Structure sets that are
+  # not listed use their vanilla (or datapack) value. The seed has to be a whole number between -2147483648 and
+  # 2147483647 (32-bit). Only strongholds accept 64-bit values.
+  # For mineshafts and buried treasure, this replaces the salt used for their frequency check.
+  structure-sets: {}
+
 tick-rates:
+  # Sets the tick rate of behaviors, by entity type and behavior name. -1 uses Vanilla. The names might change
+  # between updates!
   behavior:
     villager:
       acquirepoi: 85
       poicompetitorscan: 30
       validatenearbypoi: -1
+  # The rate, in ticks, at which the server updates containers and inventories. Higher values than 1 can cause
+  # item desync/ghosting or make block breaking progress appear to reset randomly. It can also create visual
+  # artifacts mimicking server lag to clients, despite this not being the case.
   container-update: 1
+  # Controls how frequently dry farmland blocks are ticked.
+  # Higher values slow down the rate at which farmland checks for moisture updates.
+  # Default (1) uses Vanilla behavior, -1 disables dry farmland random ticks.
   dry-farmland: 1
+  # Sets the delay, in ticks, at which the server attempts to spread grass. Higher values will result in a slower
+  # spread.
   grass-spread: 1
+  # Ticks between checks whether a hanging entity (item frame, painting) is still attached.
+  hanging-entity-check: 200
+  # Ticks a hopper waits before trying again after it could not move any item. 1 tries every tick, like vanilla.
+  # Keep this below hopper-transfer, otherwise a hopper can miss items that the hopper above it pushes onwards first.
+  hopper-check: 1
+  # Ticks between hopper transfer attempts.
+  hopper-transfer: 8
+  # How often mob spawners should tick to calculate available spawn areas and spawn new entities into the world. A
+  # value of -1 will disable all spawners.
   mob-spawner: 1
+  # Sets the tick rate of sensors, by entity type and sensor name. -1 uses Vanilla. The names might change between
+  # updates!
   sensor:
     villager:
       secondarypoisensor: 90
+  # Controls how frequently wet farmland blocks are ticked.
+  # Higher values slow down the rate at which farmland checks for moisture updates.
+  # Default (1) uses Vanilla behavior, -1 disables wet farmland random ticks.
   wet-farmland: 1
+
 unsupported-settings:
+  # Stops the ticking of the world when there are no players or force loaded chunks present in the world.
   disable-world-ticking-when-empty: false
+  # If set to false, the creation of invulnerable end crystals will be allowed. Fixes MC-108513.
   fix-invulnerable-end-crystal-exploit: true
   ticking:
+    # Controls whether the server ticks block entities.
     block-entities: true
+    # Controls whether the server ticks chunks. This includes mob spawning, random block ticking, thunder, and ice
+    # and snow creation.
     chunks: true

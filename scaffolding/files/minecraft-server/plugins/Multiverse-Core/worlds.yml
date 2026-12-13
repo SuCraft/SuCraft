@@ -1,6 +1,6 @@
 minecraft:filmworld_nether_2:
   adjust-spawn: true
-  alias: 'Nether'
+  alias: Nether
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true
@@ -31,7 +31,7 @@ minecraft:filmworld_nether_2:
     y: 75.0
     z: 2606.5
     pitch: 0.0
-    yaw: -180
+    yaw: -180.0
   spawning:
     monster:
       spawn: true
@@ -82,7 +82,7 @@ minecraft:filmworld_nether_2:
   version: 1.3
 minecraft:neb:
   adjust-spawn: true
-  alias: 'CapeTown World'
+  alias: CapeTown World
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true
@@ -164,7 +164,7 @@ minecraft:neb:
   version: 1.3
 minecraft:nworld:
   adjust-spawn: true
-  alias: 'FuglyVille World'
+  alias: FuglyVille World
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true
@@ -246,7 +246,7 @@ minecraft:nworld:
   version: 1.3
 minecraft:overworld:
   adjust-spawn: true
-  alias: 'Overworld'
+  alias: Overworld
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true
@@ -328,7 +328,7 @@ minecraft:overworld:
   version: 1.3
 minecraft:paulworld2:
   adjust-spawn: true
-  alias: 'Beta 1.6 World'
+  alias: Beta 1.6 World
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true
@@ -410,7 +410,7 @@ minecraft:paulworld2:
   version: 1.3
 minecraft:repaulfilmworld:
   adjust-spawn: true
-  alias: '2011 Rewind World'
+  alias: 2011 Rewind World
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true
@@ -492,7 +492,7 @@ minecraft:repaulfilmworld:
   version: 1.3
 minecraft:skydimension:
   adjust-spawn: true
-  alias: 'Sky Dimension'
+  alias: Sky Dimension
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true
@@ -574,7 +574,7 @@ minecraft:skydimension:
   version: 1.3
 minecraft:the_end:
   adjust-spawn: true
-  alias: 'End'
+  alias: End
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true
@@ -656,7 +656,7 @@ minecraft:the_end:
   version: 1.3
 minecraft:the_nether:
   adjust-spawn: true
-  alias: 'Old Nether'
+  alias: Old Nether
   allow-advancement-grant: true
   allow-flight: true
   allow-weather: true

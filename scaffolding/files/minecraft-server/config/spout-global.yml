@@ -40,7 +40,7 @@ recipes:
     add-missing-transitive-recipes: true
 server-side-translations:
   preferred-locales-in-order:
-  - en_us
+    - en_us
 tooltips:
   items:
     namespace: false

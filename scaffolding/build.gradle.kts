@@ -1,5 +1,8 @@
 import java.io.InputStream
 import java.net.URI
+import java.nio.ByteBuffer
+import java.nio.charset.CodingErrorAction
+import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.nio.file.attribute.PosixFilePermission
@@ -11,6 +14,7 @@ import kotlin.io.path.fileSize
 import kotlin.io.path.getLastModifiedTime
 import kotlin.io.path.inputStream
 import kotlin.io.path.pathString
+import kotlin.io.path.readBytes
 import kotlin.io.path.relativeTo
 import kotlin.io.path.writeBytes
 
@@ -22,9 +26,17 @@ fun InputStream.redirectTo(consumer: (String) -> Unit) {
     }.start()
 }
 
-fun Process.redirectOutputToGradleOutput() = apply {
+fun Process.redirectInfoToGradleOutput() = apply {
     inputStream.redirectTo(logger::lifecycle)
+}
+
+fun Process.redirectErrorToGradleOutput() = apply {
     errorStream.redirectTo(logger::warn)
+}
+
+fun Process.redirectOutputToGradleOutput() = apply {
+    redirectInfoToGradleOutput()
+    redirectErrorToGradleOutput()
 }
 
 val isWindows = System.getProperty("os.name").lowercase().contains("win")
@@ -35,7 +47,20 @@ fun sha256(data: ByteArray): String {
     return digest.digest().joinToString("") { "%02x".format(it) }
 }
 
-fun sha256(file: java.nio.file.Path) = sha256(file.inputStream().readAllBytes())
+fun sha256(file: java.nio.file.Path) =
+    sha256(file.inputStream().readAllBytes())
+
+fun gitDiff(file1: java.nio.file.Path, file2: java.nio.file.Path): String {
+    val process = ProcessBuilder(
+        "git", "diff", "--no-index", "--",
+        file1.toAbsolutePath().toString(),
+        file2.toAbsolutePath().toString()
+    ).start().redirectErrorToGradleOutput()
+    val output = process.inputStream.bufferedReader().readText().trim()
+    val exitCode = process.waitFor()
+    if (exitCode <= 1) return output
+    throw IllegalStateException("Git diff failed")
+}
 
 val lastUpdateGitRefFile: File = layout.projectDirectory.file(".gradle/caches/scaffolding/last_git_ref.txt").asFile
 
@@ -45,7 +70,7 @@ fun getCurrentGitRef(): String {
     ).directory(layout.projectDirectory.asFile.parentFile).start()
     val output = process.inputStream.bufferedReader().readText().trim()
     val exitCode = process.waitFor()
-    if (exitCode == 0) return output.trim()
+    if (exitCode == 0) return output
     throw IllegalStateException("Could not determine current git ref")
 }
 
@@ -141,7 +166,10 @@ class FileToUpdateByGradleTask(
 
     override fun createSourceFile() {
         logger.lifecycle("Performing Gradle task: $gradleTask")
-        (if (isWindows) ProcessBuilder("cmd.exe", "/c", "gradlew.bat", gradleTask) else ProcessBuilder("./gradlew", gradleTask))
+        (if (isWindows) ProcessBuilder("cmd.exe", "/c", "gradlew.bat", gradleTask) else ProcessBuilder(
+            "./gradlew",
+            gradleTask
+        ))
             .directory(project.layout.projectDirectory.asFile.parentFile)
             .start()
             .redirectOutputToGradleOutput()
@@ -217,83 +245,99 @@ val targetFiles = arrayListOf(
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/ColorText.jar",
+        // Check updates at: https://github.com/Dimianas/ColorText/releases
         "https://github.com/Dimianas/ColorText/releases/download/1.0/ColorText-1.0.jar",
         "0aeaebc97e798e36a77b79b9528cf459fa1b6c0b65820e97439ca3d8402cec32"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/CommandAPI.jar",
+        // Check updates at: https://github.com/CommandAPI/CommandAPI/releases
         "https://github.com/CommandAPI/CommandAPI/releases/download/12.1.0/CommandAPI-12.1.0-Paper.jar",
         "ab48e55fd06264dd239cf015b501936cb50eb6c38d967fbffca6c91a48064049"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/ImageFrame.jar",
-        "https://hangarcdn.papermc.io/plugins/LOOHP/ImageFrame/versions/2026.1.5/PAPER/ImageFrame-2026.1.5.0.jar",
-        "65b5c14eb6bd847f1cc0f4985efa95ab43d2f3e2f67dbaec2ecf3ea327fde9b1"
+        // Check updates at: https://hangar.papermc.io/LOOHP/ImageFrame/versions
+        "https://hangarcdn.papermc.io/plugins/LOOHP/ImageFrame/versions/2026.1.6/PAPER/ImageFrame-2026.1.6.0.jar",
+        "16f34cca7dbe363f6bc264af641b5ec945a8a475c3e8d61db8ae2173d3a34d4f"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/InventoryRollbackPlus.jar",
-        "https://cdn.modrinth.com/data/XWKWAzd8/versions/eDsOfX6z/InventoryRollbackPlus-1.8.5.jar?mr_download_reason=standalone&mr_game_version=26.3&mr_loader=paper",
-        "864825fa34fc2aeb10189f87afb767f418a6c0a32786f257730c5785ca9cf205"
+        // Check updates at: https://modrinth.com/plugin/inventoryrollbackplus/versions
+        "https://cdn.modrinth.com/data/XWKWAzd8/versions/XwGZ4WVN/InventoryRollbackPlus-1.8.6.jar?mr_download_reason=standalone",
+        "3b31bb96ec8721920949b0f3dd438406bbb4df3b481031be9ff63c529c1d0f71"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/Multiverse-Core.jar",
-        "https://github.com/Multiverse/Multiverse-Core/releases/download/5.8.1/multiverse-core-5.8.1.jar",
-        "bc3f34e2d747fdf024f44868747bb016b08fa11d98ccb4ffcac958f083151a83"
+        // Check updates at: https://github.com/Multiverse/Multiverse-Core/releases
+        "https://github.com/Multiverse/Multiverse-Core/releases/download/5.9.0-pre/multiverse-core-5.9.0-pre.jar",
+        "74db1f786c6e67abb858dc5cabcac501fcdbd2ce717455f3693f3befc521952b"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/Multiverse-NetherPortals.jar",
+        // Check updates at: https://github.com/Multiverse/Multiverse-NetherPortals/releases
         "https://github.com/Multiverse/Multiverse-NetherPortals/releases/download/5.1.0/multiverse-netherportals-5.1.0.jar",
         "a4b3750970b5b710aa942baaff07a8fcef56802cf286b9dcda7e69dd904492cc"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/Multiverse-Portals.jar",
+        // Check updates at: https://github.com/Multiverse/Multiverse-Portals/releases
         "https://github.com/Multiverse/Multiverse-Portals/releases/download/5.3.0/multiverse-portals-5.3.0.jar",
         "345f0f296bb54e1fd98494260f93fb1ab97ba92f8ad7f6bfba129ea90021ea8d"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/nuvotifier.jar",
+        // Check updates at: https://github.com/NuVotifier/NuVotifier/releases
         "https://github.com/NuVotifier/NuVotifier/releases/download/v2.7.3/nuvotifier.jar",
         "5fe5457e9ba7989dc9446f522a690e4e877236ba2fc5e90ed66fad33d3c69f39"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/OldGenerator.jar",
+        // Check updates at: https://hangar.papermc.io/Spottedleaf/OldGenerator/versions
         "https://hangarcdn.papermc.io/plugins/Spottedleaf/OldGenerator/versions/1.2.0/PAPER/oldgenerator-1.2.0.jar",
         "2ec8936c4e8ae515be3a193fe55db654f3c6f4bc40f434df515bd499e069365a"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/PlaceholderAPI.jar",
+        // Check updates at: https://github.com/PlaceholderAPI/PlaceholderAPI/releases
         "https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar",
         "fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/SeeU.jar",
-        "https://cdn.modrinth.com/data/coyNPDey/versions/BpDhqiyb/seeu-paper-0.9.5.jar?mr_download_reason=standalone&mr_game_version=26.3&mr_loader=paper",
-        "c62c45887948f0277148b19ad449faefbf9db0621382c94a5ce59b24eca57ee3"
+        // Check updates at: https://modrinth.com/plugin/seeu/versions
+        "https://cdn.modrinth.com/data/coyNPDey/versions/dFjv1rbl/seeu-paper-26.3-0.9.6.jar?mr_download_reason=standalone",
+        "a407da6c10d63de851f11e04257e69dc05fbfb4398ca1dcf18d72d9888221907"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/SkinsRestorer.jar",
-        "https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.6/SkinsRestorer.jar",
-        "a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c"
+        // Check updates at: https://github.com/SkinsRestorer/SkinsRestorer/releases
+        "https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.7/SkinsRestorer.jar",
+        "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/UltimateAdvancementAPI.jar",
+        // Check updates at: https://hangar.papermc.io/DevHeim/UltimateAdvancementAPI/versions
         "https://hangarcdn.papermc.io/plugins/DevHeim/UltimateAdvancementAPI/versions/3.0.0-beta-4/PAPER/UltimateAdvancementAPI-Plugin-3.0.0-beta-4.jar",
         "8be40e20c41a057d3d71f037474e6d829a4935d422756d63d9f16a584b5cd2fe"
     ),
     // FileToUpdateByDownloading(
     //     "minecraft-server/plugins/Voxy.jar",
+    //     // Check updates at: https://modrinth.com/plugin/voxy-server-side/versions
     //     "https://cdn.modrinth.com/data/84zcagOb/versions/bjO69Vv4/voxy-server-side-paper.jar?mr_download_reason=standalone&mr_game_version=26.3&mr_loader=paper",
     //     "57b5869f351c2e21b5c2e0556588b0c754de6afd76afad6e718591285c387b10"
     // ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/WorldEdit.jar",
-        "https://mediafilez.forgecdn.net/files/8962/666/worldedit-bukkit-7.4.6-beta-02.jar",
-        "166365c44bad4cd916200b288cf391d3770e3197d1eca84ff74f3914d933e289"
+        // Check updates at: https://hangar.papermc.io/EngineHub/WorldEdit/versions
+        "https://hangarcdn.papermc.io/plugins/EngineHub/WorldEdit/versions/7.4.7-beta-01/PAPER/worldedit-bukkit-7.4.7-beta-01.jar",
+        "2c93b35abf43251dc82f07cdf22fc1c9496498228359a31267b797970ad0883e"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/WorldGuard.jar",
-        "https://mediafilez.forgecdn.net/files/8911/284/worldguard-bukkit-7.0.19.jar",
-        "396df065f1cf38bab9878a0f53a776d5a085ebbf3c41813938b73f95d4eaca03"
+        // Check updates at: https://modrinth.com/plugin/worldguard/versions
+        "https://cdn.modrinth.com/data/DKY9btbd/versions/dsmlZDF4/worldguard-bukkit-7.0.22.jar?mr_download_reason=standalone",
+        "63cd44720f57312dc23bdeddab8996c4a9453f977ed7fece546fedb916e42291"
     )
 )
 val baseFilesFolderName = "files"
@@ -305,6 +349,51 @@ for (secret in arrayOf(false, true)) {
         val relativePath = file.relativeTo(filesFolder).path
         if (secret || !project.layout.projectDirectory.file("${secretFilesFolderName}/${relativePath}").asFile.exists()) {
             targetFiles += FileToUpdateFromIncludedSourceFile(relativePath, "$filesFolderName/$relativePath")
+        }
+    }
+}
+
+fun ByteArray.isValidUtf8() = try {
+    StandardCharsets.UTF_8.newDecoder()
+        .onMalformedInput(CodingErrorAction.REPORT)
+        .onUnmappableCharacter(CodingErrorAction.REPORT)
+        .decode(ByteBuffer.wrap(this))
+    true
+} catch (_: Exception) {
+    false
+}
+
+fun normalizeFileContentsForDirectChangeComparison(file: java.nio.file.Path): ByteArray {
+    val contents = file.readBytes()
+    if (!contents.isValidUtf8()) return contents // For binary files
+    var contentsAsString = String(contents)
+        .replace("\r", "") // Remove all carriage returns
+    // Replace whitespace before end of line
+    while (true) {
+        val newContentsAsString = contentsAsString.replace("[\r\t\n ]+\n".toRegex(), "\n")
+        if (newContentsAsString == contentsAsString) {
+            break
+        }
+        contentsAsString = newContentsAsString
+    }
+    return contentsAsString.toByteArray()
+}
+
+tasks.register("printDirectFileChanges") {
+    group = "scaffolding"
+    doFirst {
+        targetFiles.mapNotNull { it as? FileToUpdateFromIncludedSourceFile }.forEach {
+            if (!it.targetFile().exists()) {
+                println("Deleted file: ${it.targetPath}")
+                println()
+            } else if (
+                sha256(normalizeFileContentsForDirectChangeComparison(it.sourceFile())) !=
+                sha256(normalizeFileContentsForDirectChangeComparison(it.targetFile()))
+            ) {
+                println("Changed file: ${it.targetPath}")
+                println(gitDiff(it.sourceFile(), it.targetFile()))
+                println()
+            }
         }
     }
 }

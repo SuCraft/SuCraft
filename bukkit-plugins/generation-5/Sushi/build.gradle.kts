@@ -142,7 +142,15 @@ val generateResources by tasks.registering {
 val runDatagen = tasks.register<Exec>("runDatagen") {
     group = "data generation"
     workingDir = file("../../..")
-    commandLine(*((if (runDatagenWithXVFB) arrayOf("xvfb-run", "-a") else emptyArray()) + arrayOf("./gradlew${if (isWindows) ".bat" else ""}", ":plugins:Sushi:datagen:runDatagen"))) // Windows
+    commandLine(
+        *((if (runDatagenWithXVFB) arrayOf(
+            "xvfb-run",
+            "-a"
+        ) else emptyArray()) + arrayOf(
+            "./gradlew${if (isWindows) ".bat" else ""}",
+            ":plugins:Sushi:datagen:runDatagen"
+        ))
+    ) // Windows
 }
 
 tasks {
@@ -654,7 +662,17 @@ val extractVanillaAssets: TaskProvider<Task> = tasks.register("extractVanillaAss
                         IncludedVanillaFile("minecraft/blockstates/$it.json", "sucraft/blockstates/$it.json"),
                         IncludedVanillaFile("minecraft/items/$it.json", "sucraft/items/$it.json")
                     )
+                } + listOf(
+                includedVanillaJSONObjectFileMutated("minecraft/models/block/tall_seagrass_top.json") {
+                    getAsJsonObject("textures").apply {
+                        val originalTexture = get("texture").asString
+                        add("texture", JsonObject().apply {
+                            addProperty("force_translucent", true)
+                            addProperty("sprite", originalTexture)
+                        })
+                    }
                 }
+            )
         )
     }
 }
@@ -1381,6 +1399,7 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                         add("sucraft:swamp_duckweed_patches")
                         add("sucraft:patch_grass_extra")
                         add("sucraft:patch_tall_grass_swamp")
+                        add("sucraft:swamp_high_cover")
                     }
                 }
             } + includedVanillaJSONObjectFileMutated(
@@ -1482,7 +1501,8 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
             } + includedVanillaJSONObjectFileMutated("minecraft/worldgen/biome/flower_forest.json") {
                 getAsJsonArray("features").map { it.asJsonArray }
                     .first { it.contains(JsonPrimitive("minecraft:trees_flower_forest")) }.apply {
-                        insert(0, JsonPrimitive("sucraft:trees_wisteria"))
+                        insert(0, JsonPrimitive("sucraft:trees_wisteria_subbiome"))
+                        insert(1, JsonPrimitive("sucraft:trees_wisteria_lone"))
                     }
             } + includedVanillaJSONObjectFileMutated("minecraft/loot_table/chests/village/village_cartographer.json") {
                 getAsJsonArray("pools").add(JsonObject().apply {
@@ -1552,7 +1572,11 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                 "fire_protection" to listOf("minecraft:elytra"),
                 "fortune" to listOf("#minecraft:swords"),
                 "knockback" to listOf("#minecraft:hoes", "#minecraft:pickaxes", "#minecraft:shovels"),
-                "looting" to listOf("#minecraft:enchantable/bow", "#minecraft:enchantable/crossbow", "#minecraft:enchantable/trident"),
+                "looting" to listOf(
+                    "#minecraft:enchantable/bow",
+                    "#minecraft:enchantable/crossbow",
+                    "#minecraft:enchantable/trident"
+                ),
                 "projectile_protection" to listOf("minecraft:elytra"),
                 "protection" to listOf("minecraft:elytra"),
                 "sharpness" to listOf("#minecraft:hoes", "#minecraft:pickaxes", "#minecraft:shovels"),

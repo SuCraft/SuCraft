@@ -1,0 +1,92 @@
+{
+  "type": "minecraft:dual_noise",
+  "noise": {
+    "base_amplitude": 0.955388882960065,
+    "base_octave": -4
+  },
+  "scale": 1.0,
+  "seed": 27374,
+  "slow_noise": {
+    "base_amplitude": 0.955388882960065,
+    "base_octave": -8
+  },
+  "slow_scale": 1.0,
+  "states": [
+    {
+      "id": "sucraft:brown_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:orange_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:sepia_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:yellow_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:orange_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:brown_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:sepia_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:yellow_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:brown_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:sepia_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:orange_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    },
+    {
+      "id": "sucraft:yellow_banksia",
+      "properties": {
+        "half": "lower"
+      }
+    }
+  ],
+  "variety": [
+    1,
+    3
+  ]
+}

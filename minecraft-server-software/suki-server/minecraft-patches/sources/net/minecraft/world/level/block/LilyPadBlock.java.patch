@@ -9,7 +9,7 @@
      private static final VoxelShape SHAPE = Block.column(14.0, 0.0, 1.5);
  
      public LilyPadBlock(final BlockBehaviour.Properties properties) { // Spout - Common class tweakers - Make accessible
-@@ -55,4 +_,32 @@
+@@ -55,4 +_,38 @@
          FluidState fluidAbove = level.getFluidState(pos.above());
          return (fluidState.isSourceOfType(FluidTags.SUPPORTS_LILY_PAD) || state.is(BlockTags.SUPPORTS_LILY_PAD)) && fluidAbove.is(Fluids.EMPTY);
      }
@@ -37,8 +37,14 @@
 +    @Override
 +    public void performBonemeal(final ServerLevel level, final net.minecraft.util.RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
 +        var suki$growTargetBlockStates = suki$getGrowTargetBlockStates();
-+        var newState = suki$growTargetBlockStates[random.nextInt(suki$growTargetBlockStates.length)];
-+        org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockGrowEvent(level, pos, newState, Block.UPDATE_CLIENTS); // CraftBukkit
++        while (true) {
++            var newState = suki$growTargetBlockStates[random.nextInt(suki$growTargetBlockStates.length)];
++            if (newState.equals(state)) {
++                continue;
++            }
++            org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockGrowEvent(level, pos, newState, Block.UPDATE_CLIENTS); // CraftBukkit
++            break;
++        }
 +    }
 +    // Suki end - Grow lotus on lily pads
  }

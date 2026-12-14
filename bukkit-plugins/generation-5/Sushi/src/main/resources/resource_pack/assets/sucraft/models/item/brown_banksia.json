@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sucraft:block/banksia_item_backdrop",
+    "layer1": "sucraft:block/banksia_top_overlay_brown"
+  }
+}

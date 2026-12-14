@@ -1,7 +1,10 @@
 {
 	"credit": "Made by Farcr",
 	"textures": {
-		"texture": "sucraft:block/duckweed",
+		"texture": {
+      "force_translucent": true,
+      "sprite": "sucraft:block/duckweed"
+    },
 		"particle": "sucraft:block/duckweed"
 	},
 	"elements": [

@@ -23,8 +23,9 @@ public final class CustomBlockAdder {
                     event.registry().register(block.registryKey(), builder ->
                         block.applyToBlockBuilder((BlockTypeRegistryEntryBuilderNMS) builder)
                     );
-                    if (builderData.postConstruction != null) {
-                        builderData.postConstruction.accept(block, BuiltInRegistries.BLOCK.getValueForCopying(ResourceKey.create(Registries.BLOCK, block.identifier)).get());
+                    if (!builderData.postConstruction.isEmpty()) {
+                        var created = BuiltInRegistries.BLOCK.getValueForCopying(ResourceKey.create(Registries.BLOCK, block.identifier)).get();
+                        builderData.postConstruction.forEach(operation -> operation.accept(block, created));
                     }
                 }
             })

@@ -1,0 +1,16 @@
+--- a/net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionStructure.java
++++ b/net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionStructure.java
+@@ -72,9 +_,12 @@
+                 if (!level.isEmptyBlock(pos) && boundingBox.isInside(pos) && pieces.isInsidePiece(pos)) {
+                     for (int y = yStart - 1; y > minY; y--) {
+                         pos.setY(y);
+-                        if (!level.isEmptyBlock(pos) && !level.getBlockState(pos).liquid()) {
++                        // Suki start - Replace vegetation below woodland mansions with cobblestone too
++                        var state = level.getBlockState(pos);
++                        if (!(state.isAir() || state.liquid() || state.is(net.minecraft.tags.BlockTags.REPLACEABLE))) {
+                             break;
+                         }
++                        // Suki end - Replace vegetation below woodland mansions with cobblestone too
+ 
+                         level.setBlock(pos, Blocks.COBBLESTONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                     }

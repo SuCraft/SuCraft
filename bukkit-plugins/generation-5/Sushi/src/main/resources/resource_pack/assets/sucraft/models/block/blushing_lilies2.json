@@ -1,9 +1,18 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"2": "sucraft:block/blushing_lilies_flower",
-		"6": "sucraft:block/blushing_lilies_pad3",
-		"7": "sucraft:block/blushing_lilies_roots3",
+		"2": {
+      "force_translucent": true,
+      "sprite": "sucraft:block/blushing_lilies_flower"
+    },
+		"6": {
+      "force_translucent": true,
+      "sprite": "sucraft:block/blushing_lilies_pad3"
+    },
+		"7": {
+      "force_translucent": true,
+      "sprite": "sucraft:block/blushing_lilies_roots3"
+    },
 		"particle": "sucraft:block/blushing_lilies_pad"
 	},
 	"elements": [

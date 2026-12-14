@@ -90,6 +90,7 @@ import spout.gamecontent.builtin.block.SandSlabBlock;
 import spout.gamecontent.builtin.block.SandStairBlock;
 import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
 import spout.gamecontent.datadriven.block.subtypes.SubtypeCodecs;
+import spout.gamecontent.datadriven.block.subtypes.tint.BlockTintTypes;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
@@ -153,16 +154,17 @@ public final class SuCraftBlocks {
 
     // Flora / Banksia
 
-    public static final SuCraftBlockType BANKSIA = blockType("banksia")
-        .doubleFlower(Blocks.TALL_GRASS)
-        .dataGenerateModel((Consumer<Models.CollectedFactory>) null)
-        .updateItem(itemType ->
-            itemType.dataGenerateModel((factory, item) ->
-                factory.addItem(generators ->
-                    PlatformDependent.ItemModelGenerators.generateFlatItem(generators, item)
-                )
-            )
-        );
+    private static SuCraftBlockType banksia(String color) {
+        return blockType(color + "_banksia")
+            .doubleFlower(Blocks.TALL_GRASS)
+            .dataGenerateModel((Consumer<Models.CollectedFactory>) null)
+            .blockTint(BlockTintTypes.DOUBLE_TALL_GRASS);
+    }
+
+    public static final SuCraftBlockType BROWN_BANKSIA = banksia("brown");
+    public static final SuCraftBlockType ORANGE_BANKSIA = banksia("orange");
+    public static final SuCraftBlockType SEPIA_BANKSIA = banksia("sepia");
+    public static final SuCraftBlockType YELLOW_BANKSIA = banksia("yellow");
 
     // Flora / Bluebell
 
@@ -440,7 +442,7 @@ public final class SuCraftBlocks {
     // Flora / Wisteria
 
     public static final SuCraftBlockType WISTERIA = blockType("wisteria")
-        .update(blockType -> blockType.blockBuild(builder -> builder.factoryNMS(properties -> new LongHangingPlantBlock(BlockStateFunction.wrap(() -> blockType.getNMS(), (Function<BlockState, AABB>) (state -> new AABB(2.0D, state.getValue(LongHangingPlantBlock.PART) == LongPlantPart.BOTTOM ? 4.0D : 0.0D, 2.0D, 14.0D, 16.0D, 14.0D))), true, properties))))
+        .update(blockType -> blockType.blockBuild(builder -> builder.factoryNMS(properties -> new LongHangingPlantBlock(BlockStateFunction.wrap(() -> blockType.getNMS(), (Function<BlockState, AABB>) (state -> new AABB(2.0D, state.getValue(LongHangingPlantBlock.PART) == LongPlantPart.BOTTOM ? 4.0D : 0.0D, 2.0D, 14.0D, 16.0D, 14.0D))), properties))))
         .properties(() -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .noCollision()
@@ -450,6 +452,7 @@ public final class SuCraftBlocks {
             .offsetType(BlockBehaviour.OffsetType.NONE)
         )
         .dataGenerateBlockLootTableForDropSelf()
+        .blockTint(BlockTintTypes.FOLIAGE)
         .blockStateMappingAddLater(block -> List.of(
             builder -> {
                 builder.setFromEveryStateOfNMS(block);

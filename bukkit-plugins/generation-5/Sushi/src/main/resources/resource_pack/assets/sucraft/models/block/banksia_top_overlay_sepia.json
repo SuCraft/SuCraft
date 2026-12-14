@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "sucraft:block/banksia_top_overlay_sepia"
+  }
+}

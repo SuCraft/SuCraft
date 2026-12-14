@@ -10,8 +10,14 @@
     },
     {
       "type": "noise_based_count",
-      "noise_factor": 700,
-      "noise_offset": -0.71,
+      "noise_factor": 305,
+      "noise_offset": -0.4,
+      "noise_to_count_ratio": 1
+    },
+    {
+      "type": "noise_based_count",
+      "noise_factor": 167,
+      "noise_offset": -0.835,
       "noise_to_count_ratio": 1
     },
     {

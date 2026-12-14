@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": "sucraft:grass",
+      "weight": 100
+    },
+    {
+      "data": "sucraft:tall_grass",
+      "weight": 50
+    },
+    {
+      "data": "sucraft:banksia",
+      "weight": 10
+    }
+  ]
+}

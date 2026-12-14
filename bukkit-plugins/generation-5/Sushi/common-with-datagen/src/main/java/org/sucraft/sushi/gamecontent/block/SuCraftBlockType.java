@@ -87,6 +87,10 @@ import spout.clientview.packetmapping.blockstate.macro.SlabMacro;
 import spout.clientview.packetmapping.blockstate.macro.type.BlockStateMappingMacroType;
 import spout.clientview.packetmapping.blockstate.macro.type.BlockStateMappingMacroTypes;
 import spout.gamecontent.builtin.block.BroadFlowerBlock;
+import spout.gamecontent.datadriven.block.subtypes.tint.BlockTint;
+import spout.gamecontent.datadriven.block.subtypes.tint.BlockTintTypes;
+import spout.gamecontent.datadriven.block.subtypes.tint.CustomBlockTintRegistry;
+import spout.gamecontent.datadriven.block.subtypes.tint.UnitBlockTintType;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -118,7 +122,8 @@ public final class SuCraftBlockType implements ItemLike {
 
         public final boolean definedByCode;
         private List<Consumer<BlockTypeRegistryEntryBuilderNMS>> blockBuilding = new ArrayList<>();
-        public @Nullable BiConsumer<SuCraftBlockType, Block> postConstruction;
+        public List<BiConsumer<SuCraftBlockType, Block>> postConstruction = new ArrayList<>(1);
+        public @Nullable List<BlockTint> blockTints;
         public List<Supplier<List<Consumer<BlockStateMappingMacroRegistryEntryBuilderNMS>>>> blockStateMappingMacroBuilding = new ArrayList<>(1);
         public List<Supplier<List<Consumer<BlockStateMappingRegistryEntryNMS.Builder>>>> blockStateMappingBuilders = new ArrayList<>(0);
         private @Nullable Function<BlockBehaviour.Properties, Block> constructorForDataGeneration = Block::new;
@@ -455,10 +460,30 @@ public final class SuCraftBlockType implements ItemLike {
         return this.blockBuild(builder -> builder.factoryNMS(properties -> new PressurePlateBlock(blockSetType.get(), properties)));
     }
 
-    public SuCraftBlockType postConstruction(@Nullable BiConsumer<SuCraftBlockType, Block> postConstruction) {
+    public SuCraftBlockType removePostConstruction() {
         var builderData = this.builderData();
-        builderData.postConstruction = postConstruction;
+        builderData.postConstruction = new ArrayList<>(1);
         return this;
+    }
+
+    public SuCraftBlockType postConstruction(@Nullable BiConsumer<SuCraftBlockType, Block> postConstruction) {
+        if (postConstruction != null) {
+            var builderData = this.builderData();
+            builderData.postConstruction.add(postConstruction);
+        }
+        return this;
+    }
+
+    public SuCraftBlockType blockTint(List<BlockTint> tints) {
+        return this.postConstruction((_, block) -> CustomBlockTintRegistry.set(block, tints));
+    }
+
+    public SuCraftBlockType blockTint(BlockTint tint) {
+        return this.postConstruction((_, block) -> CustomBlockTintRegistry.set(block, tint));
+    }
+
+    public SuCraftBlockType blockTint(UnitBlockTintType tintType) {
+        return this.blockTint(tintType.tint);
     }
 
     public SuCraftBlockType flammable(int igniteOdds, int burnOdds) {
@@ -1215,7 +1240,9 @@ public final class SuCraftBlockType implements ItemLike {
     }
 
     public SuCraftBlockType tintedLeaves(int tintColor, @Nullable Block propertiesFrom, Block fallback, @Nullable Float leafParticleChance, MapColor mapColor, @Nullable ResourceKey<BlockSoundSet> blockSoundSet, Supplier<Block> sapling, float @Nullable [] saplingChances) {
-        return this.leaves(properties -> new TintedParticleLeavesBlock(leafParticleChance != null ? leafParticleChance : 0.01f, properties), properties -> new UntintedParticleLeavesBlock(0, null, Optional.empty(), properties), tintColor, propertiesFrom != null ? propertiesFrom : Blocks.CHERRY_LEAVES, fallback, mapColor, blockSoundSet, sapling, saplingChances);
+        this.leaves(properties -> new TintedParticleLeavesBlock(leafParticleChance != null ? leafParticleChance : 0.01f, properties), properties -> new UntintedParticleLeavesBlock(0, null, Optional.empty(), properties), tintColor, propertiesFrom != null ? propertiesFrom : Blocks.CHERRY_LEAVES, fallback, mapColor, blockSoundSet, sapling, saplingChances);
+        this.blockTint(BlockTintTypes.FOLIAGE);
+        return this;
     }
 
     public SuCraftBlockType leafLitter(Block fallback, boolean tinted) {
@@ -1252,6 +1279,7 @@ public final class SuCraftBlockType implements ItemLike {
     public SuCraftBlockType lotusLilyPad() {
         this.blockBuild(builder -> builder.factoryNMS(LotusLilyPadBlock::new));
         this.propertiesFull(Blocks.LILY_PAD);
+        this.blockTint(BlockTintTypes.LILY_PAD);
         this.blockStateMappingAdd((block, builder) -> {
             builder.setFromEveryStateOfNMS(block);
             builder.setToNMS(Blocks.LILY_PAD.defaultBlockState());

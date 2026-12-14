@@ -1,0 +1,273 @@
+{
+  "feature": "sucraft:swamp_high_cover",
+  "placement": [
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:height_range",
+        "max_inclusive": {
+          "below_top": 0
+        },
+        "min_inclusive": {
+          "absolute": 66
+        }
+      }
+    },
+    {
+      "type": "noise_based_count",
+      "noise_factor": 63,
+      "noise_offset": 0.0,
+      "noise_to_count_ratio": 25
+    },
+    {
+      "type": "noise_based_count",
+      "noise_factor": 17,
+      "noise_offset": 0.0,
+      "noise_to_count_ratio": 25
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y": {
+        "type": "minecraft:constant",
+        "value": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:air"
+          },
+          {
+            "type": "minecraft:matching_block_tag",
+            "offset": [0, 1, 0],
+            "tag": "minecraft:air"
+          },
+          {
+            "type": "minecraft:would_survive",
+            "state": {
+              "id": "minecraft:tall_grass",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -790,6 +790,7 @@ sometimes grows their respective flowers.
 The flowers are:
 
 * Short astilbe, astilbe and tall astilbe: pink flowers found in [lavender plains](#lavender-plains)
+* Banksia: brown, orange, sepia or yellow tall flowers found in [swamps](#swamp)
 * Bluebell: a blue flower found in [bluebell forests](#bluebell-forest)
 * Blue hydrangea: a tall blue flower found in [forests](#flowers-in-forests)
 * Fringed, twisted and tall lavender: purple flowers found in [lavender plains](#lavender-plains)

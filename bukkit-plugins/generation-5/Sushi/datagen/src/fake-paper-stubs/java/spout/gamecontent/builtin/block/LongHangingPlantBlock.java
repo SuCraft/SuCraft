@@ -9,7 +9,7 @@ public class LongHangingPlantBlock extends Block {
 
     public static final EnumProperty<LongPlantPart> PART = EnumProperty.create("part", LongPlantPart.class);
 
-    public LongHangingPlantBlock(final BlockStateFunction<AABB> shape, boolean requiresTint, final Properties properties) {
+    public LongHangingPlantBlock(final BlockStateFunction<AABB> shape, final Properties properties) {
         super(properties);
     }
 

@@ -56,7 +56,7 @@ public final class SuCraftItemType implements ItemLike {
 
         public final boolean definedByCode;
         private List<Consumer<ItemTypeRegistryEntryBuilderNMS>> itemBuilding = new ArrayList<>();
-        public @Nullable BiConsumer<SuCraftItemType, Item> postConstruction;
+        public List<BiConsumer<SuCraftItemType, Item>> postConstruction = new ArrayList<>(1);
         public List<Supplier<List<Consumer<ItemStackMappingRegistryEntryNMS.Builder>>>> itemStackMappingBuilders = new ArrayList<>(0);
         private @Nullable Function<Item.Properties, Item> constructorForDataGeneration = Item::new;
         private List<Consumer<CollectedFactories>> dataGenerating = new ArrayList<>();
@@ -207,9 +207,17 @@ public final class SuCraftItemType implements ItemLike {
         return this.itemBuild(ItemTypeRegistryEntryBuilderNMS::inheritsFromBlock);
     }
 
-    public SuCraftItemType postConstruction(@Nullable BiConsumer<SuCraftItemType, Item> postConstruction) {
+    public SuCraftItemType removePostConstruction() {
         var builderData = this.builderData();
-        builderData.postConstruction = postConstruction;
+        builderData.postConstruction = new ArrayList<>(1);
+        return this;
+    }
+
+    public SuCraftItemType postConstruction(@Nullable BiConsumer<SuCraftItemType, Item> postConstruction) {
+        if (postConstruction != null) {
+            var builderData = this.builderData();
+            builderData.postConstruction.add(postConstruction);
+        }
         return this;
     }
 

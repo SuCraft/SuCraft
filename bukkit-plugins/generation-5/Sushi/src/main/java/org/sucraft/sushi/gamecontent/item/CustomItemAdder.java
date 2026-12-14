@@ -23,8 +23,9 @@ public final class CustomItemAdder {
                     event.registry().register(item.registryKey(), builder ->
                         item.applyToItemBuilder((ItemTypeRegistryEntryBuilderNMS) builder)
                     );
-                    if (builderData.postConstruction != null) {
-                        builderData.postConstruction.accept(item, BuiltInRegistries.ITEM.getValueForCopying(ResourceKey.create(Registries.ITEM, item.identifier)).get());
+                    if (!builderData.postConstruction.isEmpty()) {
+                        var created = BuiltInRegistries.ITEM.getValueForCopying(ResourceKey.create(Registries.ITEM, item.identifier)).get();
+                        builderData.postConstruction.forEach(operation -> operation.accept(item, created));
                     }
                 }
             })

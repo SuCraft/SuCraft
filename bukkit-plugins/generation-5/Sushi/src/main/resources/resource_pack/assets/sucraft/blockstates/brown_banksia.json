@@ -1,0 +1,28 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "sucraft:block/banksia_bottom"
+      },
+      "when": {
+        "half": "lower"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/banksia_top_backdrop"
+      },
+      "when": {
+        "half": "upper"
+      }
+    },
+    {
+      "apply": {
+        "model": "sucraft:block/banksia_top_overlay_brown"
+      },
+      "when": {
+        "half": "upper"
+      }
+    }
+  ]
+}

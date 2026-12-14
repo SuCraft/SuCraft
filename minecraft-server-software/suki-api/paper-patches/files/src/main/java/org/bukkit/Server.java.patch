@@ -13,3 +13,18 @@
      /**
       * Gets a view of all currently logged in players. This {@linkplain
       * Collections#unmodifiableCollection(Collection) view} is a reused
+@@ -2493,6 +_,14 @@
+         public void restart() {
+             throw new UnsupportedOperationException("Not supported yet.");
+         }
++
++        // Suki start - Backwards compatibility support for plugins requesting Spigot config
++        public org.bukkit.configuration.file.YamlConfiguration getConfig() {
++            var config = new org.bukkit.configuration.file.YamlConfiguration();
++            config.set("settings.bungeecord", false); // Support AuthMe requesting Bungeecord setting
++            return config;
++        }
++        // Suki end - Backwards compatibility support for plugins requesting Spigot config
+     }
+ 
+     /**

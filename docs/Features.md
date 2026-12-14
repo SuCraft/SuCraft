@@ -358,9 +358,9 @@ Sunflowers are slightly more common.
 
 ### Swamp
 
-The biome now includes [lily pads with flowers](#lily-pad-flowers), [oat reeds](#swamp-oats)
+The biome now includes [lily pads with lotus flowers](#lily-pad-lotus-flowers), [oat reeds](#swamp-oats)
 [cattails](#cattail), [duckweed](#duckweed),
-[blushing lily patches](#blushing-lily-patch) and fallen trees.
+[blushing lily patches](#blushing-lily-patch), [banksias](#flowers) and fallen trees.
 The oak trees have been replaced by [swamp trees](#swamp-tree).
 Below the water, you will find the substrate is mostly [peat](#peat).
 
@@ -702,7 +702,7 @@ The wood type has:
 Unique barrels are added for most wood types.
 The vanilla barrel becomes the spruce barrel.
 
-### Blushing Lily Patch
+### Blushing lily patch
 
 Small patches with flowers that grow on water.
 They naturally generate in [swamps](#swamp).
@@ -790,7 +790,7 @@ sometimes grows their respective flowers.
 The flowers are:
 
 * Short astilbe, astilbe and tall astilbe: pink flowers found in [lavender plains](#lavender-plains)
-* Banksia: brown, orange, sepia or yellow tall flowers found in [swamps](#swamp)
+* Banksia: brown, orange, sepia or yellow tall flowers found in dry areas of [swamps](#swamp)
 * Bluebell: a blue flower found in [bluebell forests](#bluebell-forest)
 * Blue hydrangea: a tall blue flower found in [forests](#flowers-in-forests)
 * Fringed, twisted and tall lavender: purple flowers found in [lavender plains](#lavender-plains)
@@ -858,9 +858,9 @@ To craft a ladder of a particular type, replace the stick in the middle of the c
 by planks fo that type.
 To compensate for the increased cost, this recipe gives 4 ladders (which is also possible for oak).
 
-### Lily pad flowers
+### Lily pad lotus flowers
 
-Lily pads with flowers in 4 possible colors: white, pink, blue and yellow.
+Lily pads with lotus flowers in 4 possible colors: white, pink, blue and yellow.
 They naturally spawn in [swamps](#swamp),
 but can also be created by using bone meal on lily pads.
 When broken, they drop [lotus pistils](#lotus-pistils) (in addition to their lily pad).
@@ -1012,7 +1012,7 @@ Other languages (currently Chinese, Dutch, French, German, Japanese and Turkish)
 
 ### Lotus pistils
 
-Lotus pistils are obtained from [lily pad flowers](#lily-pad-flowers).
+Lotus pistils are obtained from [lily pad lotus flowers](#lily-pad-lotus-flowers).
 They currently have no use apart from composting.
 
 ## New biomes

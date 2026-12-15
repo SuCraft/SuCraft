@@ -1,0 +1,11 @@
+--- a/net/minecraft/network/protocol/game/ServerboundChatPacket.java
++++ b/net/minecraft/network/protocol/game/ServerboundChatPacket.java
+@@ -20,7 +_,7 @@
+         ByteBufCodecs.LONG,
+         ServerboundChatPacket::salt,
+         MessageSignature.STREAM_CODEC.apply(ByteBufCodecs::optional),
+-        ServerboundChatPacket::signature,
++        _ -> Optional.empty(), // Suki - No signed chat
+         LastSeenMessages.Update.STREAM_CODEC,
+         ServerboundChatPacket::lastSeenMessages,
+         ServerboundChatPacket::new

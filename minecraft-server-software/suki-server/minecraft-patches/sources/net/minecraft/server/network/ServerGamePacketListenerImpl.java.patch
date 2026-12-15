@@ -9,3 +9,20 @@
              this.chatSpamThrottler.tick();
              this.commandSpamThrottler.tick();
              this.dropSpamThrottler.tick();
+@@ -2833,6 +_,16 @@
+     }
+ 
+     public void sendPlayerChatMessage(final PlayerChatMessage message, final ChatType.Bound chatType) {
++        // Suki start - No signed chat
++        if (true) {
++            var filterMask = message.filterMask();
++            var content = filterMask.isEmpty() ? message.decoratedContent() : filterMask.applyWithFormatting(message.signedContent());
++            if (content != null) {
++                this.send(new ClientboundSystemChatPacket(chatType.decorate(content), false));
++            }
++            return;
++        }
++        // Suki end - No signed chat
+         // CraftBukkit start - SPIGOT-7262: if hidden we have to send as disguised message. Query whether we should send at all (but changing this may not be expected).
+         if (!this.getCraftPlayer().canSeePlayer(message.link().sender())) {
+             this.sendDisguisedChatMessage(message.decoratedContent(), chatType);

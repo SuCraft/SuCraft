@@ -1,0 +1,11 @@
+--- a/net/minecraft/network/protocol/game/ClientboundLoginPacket.java
++++ b/net/minecraft/network/protocol/game/ClientboundLoginPacket.java
+@@ -49,7 +_,7 @@
+         ByteBufCodecs.BOOL,
+         ClientboundLoginPacket::onlineMode,
+         ByteBufCodecs.BOOL,
+-        ClientboundLoginPacket::enforcesSecureChat,
++        _ -> true, // Suki - No signed chat
+         ClientboundLoginPacket::new
+     );
+ 

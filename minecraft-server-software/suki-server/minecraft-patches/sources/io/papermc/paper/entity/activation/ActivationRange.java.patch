@@ -1,0 +1,20 @@
+--- a/io/papermc/paper/entity/activation/ActivationRange.java
++++ b/io/papermc/paper/entity/activation/ActivationRange.java
+@@ -260,9 +_,16 @@
+                 if (animal.isBaby() || animal.isInLove()) {
+                     return 5;
+                 }
+-                if (entity instanceof final Sheep sheep && sheep.isSheared()) {
++                if (org.sucraft.suki.gamecontent.entity.activation.CustomEntityActivationSettings.Immunity.SHEARED_SHEEP && entity instanceof final Sheep sheep && sheep.isSheared()) { // Suki - Entity activation - Sheared sheep setting
+                     return 1;
+                 }
++                // Suki start - Entity activation - Non-sitting pet animals setting
++                if (org.sucraft.suki.gamecontent.entity.activation.CustomEntityActivationSettings.Immunity.NON_SITTING_PET_ANIMALS && entity instanceof net.minecraft.world.entity.TamableAnimal tamableAnimal) {
++                    if (tamableAnimal.getOwnerReference() != null && !tamableAnimal.isOrderedToSit()) {
++                        return 20;
++                    }
++                }
++                // Suki end - Entity activation - Non-sitting pet animals setting
+             }
+             if (entity instanceof final Creeper creeper && creeper.isIgnited()) { // isExplosive
+                 return 20;

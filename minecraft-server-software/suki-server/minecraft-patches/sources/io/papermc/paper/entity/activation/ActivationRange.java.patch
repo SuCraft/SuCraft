@@ -1,5 +1,32 @@
 --- a/io/papermc/paper/entity/activation/ActivationRange.java
 +++ b/io/papermc/paper/entity/activation/ActivationRange.java
+@@ -59,22 +_,22 @@
+         if (entity.activationType == ActivationType.VILLAGER) {
+             if (inactiveFor > config.entities.activationRange.wakeUpInactive.villagersEvery && world.wakeupInactiveRemainingVillagers > 0) {
+                 world.wakeupInactiveRemainingVillagers--;
+-                return config.entities.activationRange.wakeUpInactive.villagersFor;
++                return org.sucraft.suki.gamecontent.entity.activation.CustomEntityActivationSettings.WakeUpDuration.applyVariance(config.entities.activationRange.wakeUpInactive.villagersFor); // Suki - Entity activation - Variable wake-up duration
+             }
+         } else if (entity.activationType == ActivationType.ANIMAL) {
+             if (inactiveFor > config.entities.activationRange.wakeUpInactive.animalsEvery && world.wakeupInactiveRemainingAnimals > 0) {
+                 world.wakeupInactiveRemainingAnimals--;
+-                return config.entities.activationRange.wakeUpInactive.animalsFor;
++                return org.sucraft.suki.gamecontent.entity.activation.CustomEntityActivationSettings.WakeUpDuration.applyVariance(config.entities.activationRange.wakeUpInactive.animalsFor); // Suki - Entity activation - Variable wake-up duration
+             }
+         } else if (entity.activationType == ActivationType.FLYING_MONSTER) {
+             if (inactiveFor > config.entities.activationRange.wakeUpInactive.flyingMonstersEvery && world.wakeupInactiveRemainingFlying > 0) {
+                 world.wakeupInactiveRemainingFlying--;
+-                return config.entities.activationRange.wakeUpInactive.flyingMonstersFor;
++                return org.sucraft.suki.gamecontent.entity.activation.CustomEntityActivationSettings.WakeUpDuration.applyVariance(config.entities.activationRange.wakeUpInactive.flyingMonstersFor); // Suki - Entity activation - Variable wake-up duration
+             }
+         } else if (entity.activationType == ActivationType.MONSTER || entity.activationType == ActivationType.RAIDER) {
+             if (inactiveFor > config.entities.activationRange.wakeUpInactive.monstersEvery && world.wakeupInactiveRemainingMonsters > 0) {
+                 world.wakeupInactiveRemainingMonsters--;
+-                return config.entities.activationRange.wakeUpInactive.monstersFor;
++                return org.sucraft.suki.gamecontent.entity.activation.CustomEntityActivationSettings.WakeUpDuration.applyVariance(config.entities.activationRange.wakeUpInactive.monstersFor); // Suki - Entity activation - Variable wake-up duration
+             }
+         }
+         return -1;
 @@ -260,9 +_,16 @@
                  if (animal.isBaby() || animal.isInLove()) {
                      return 5;

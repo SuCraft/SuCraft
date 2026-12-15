@@ -1,0 +1,20 @@
+--- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
+@@ -60,7 +_,7 @@
+     private static final AtomicInteger UNIQUE_THREAD_ID = new AtomicInteger(0);
+     private static final Logger LOGGER = LogUtils.getLogger();
+     private static final java.util.concurrent.ExecutorService authenticatorPool = java.util.concurrent.Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("User Authenticator #", 0).uncaughtExceptionHandler(new DefaultUncaughtExceptionHandler(LOGGER)).factory()); // Paper - Virtual authenticator threads
+-    private static final int MAX_TICKS_BEFORE_LOGIN = 600;
++    private static final int MAX_TICKS_BEFORE_LOGIN = 1000; // Suki - Increase login timeout
+     private static final String PROTOCOL_ERROR_MESSAGE = "Protocol error";
+     public static final boolean SHOULD_AUTHENTICATE = true;
+     private static final String SERVER_NAME = "server";
+@@ -117,7 +_,7 @@
+     }
+     public void tickTimeout() {
+     // Paper end - login cookie API
+-        if (this.tick++ == 600) {
++        if (this.tick++ == MAX_TICKS_BEFORE_LOGIN) { // Suki - Increase login timeout
+             this.disconnectAsync(Component.translatable("multiplayer.disconnect.slow_login")); // Paper
+         }
+     }

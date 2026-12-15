@@ -1,5 +1,18 @@
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
+@@ -305,6 +_,12 @@
+         if (Runtime.getRuntime().availableProcessors() > 4) {
+             thread.setPriority(8);
+         }
++        // Suki start - Custom main thread priority
++        int suki$mainThreadPriority = Integer.getInteger("suki.mainthreadpriority", 0);
++        if (suki$mainThreadPriority > 0) {
++            thread.setPriority(suki$mainThreadPriority);
++        }
++        // Suki end - Custom main thread priority
+ 
+         S server = (S)factory.apply(thread);
+         serverReference.set(server);
 @@ -1272,6 +_,7 @@
              // everything is init before watchdog tick.
              // anything at 3+ won't be caught here but also will trip watchdog....

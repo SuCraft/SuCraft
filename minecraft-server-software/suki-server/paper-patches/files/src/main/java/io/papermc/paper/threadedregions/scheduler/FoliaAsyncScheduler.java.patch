@@ -1,0 +1,11 @@
+--- a/src/main/java/io/papermc/paper/threadedregions/scheduler/FoliaAsyncScheduler.java
++++ b/src/main/java/io/papermc/paper/threadedregions/scheduler/FoliaAsyncScheduler.java
+@@ -23,7 +_,7 @@
+ 
+     private static final Logger LOGGER = LogUtils.getClassLogger();
+ 
+-    private final Executor executors = new ThreadPoolExecutor(Math.max(4, Runtime.getRuntime().availableProcessors() / 2), Integer.MAX_VALUE,
++    private final Executor executors = new ThreadPoolExecutor(Integer.getInteger("suki.threads.foliaasync", Math.max(4, Runtime.getRuntime().availableProcessors() / 2)), Integer.MAX_VALUE, // Suki - Custom thread counts
+         30L, TimeUnit.SECONDS, new SynchronousQueue<>(),
+         new ThreadFactory() {
+             private final AtomicInteger idGenerator = new AtomicInteger();

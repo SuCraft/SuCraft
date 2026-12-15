@@ -1,0 +1,11 @@
+--- a/src/main/java/io/papermc/paper/util/MCUtil.java
++++ b/src/main/java/io/papermc/paper/util/MCUtil.java
+@@ -69,7 +_,7 @@
+             run.run();
+         }
+     };
+-    public static final ExecutorService ASYNC_EXECUTOR = Executors.newFixedThreadPool(2, new ThreadFactoryBuilder()
++    public static final ExecutorService ASYNC_EXECUTOR = Executors.newFixedThreadPool(Integer.getInteger("suki.threads.asyncexecutor", 3), new ThreadFactoryBuilder() // Suki - Custom thread counts
+         .setNameFormat("Paper Async Task Handler Thread - %1$d")
+         .setUncaughtExceptionHandler(new net.minecraft.DefaultUncaughtExceptionHandlerWithName(MinecraftServer.LOGGER))
+         .build()

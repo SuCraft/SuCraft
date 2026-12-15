@@ -63,16 +63,10 @@ java \
   -Daikars.new.flags=true \
   -XX:AutoBoxCacheMax=32767 \
   -Dpaper.explicit-flush=true \
-  -DPaper.WorkerThreadCount=2 \
-  -Ddisabled.suki.threads.levelexecutor=1 \
-  -Dsuki.systemcpus.forchunktasks=4 \
-  -Dsuki.systemcpus.forexecutors=4 \
-  -Dsuki.systemcpus.fortracker=4 \
-  -Dsuki.threads.asyncexecutor=4 \
-  -Dsuki.threads.tracker=4 \
-  -Dsuki.threads.upgradeworld=2 \
+  -DPaper.WorkerThreadCount=3 \
+  -Dsuki.threads.asyncexecutor=3 \
+  -Dsuki.threads.foliaasync=3 \
   -Dsuki.mainthreadpriority=8 \
-  -Dsuki.viewdistance.max=32 \
   -Dpaper.playerconnection.keepalive=300000 \
   -Dio.papermc.paper.suppress.sout.nags=true \
   -Xlog:async \

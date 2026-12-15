@@ -1,0 +1,42 @@
+--- a/net/minecraft/network/protocol/game/ClientboundPlayerInfoUpdatePacket.java
++++ b/net/minecraft/network/protocol/game/ClientboundPlayerInfoUpdatePacket.java
+@@ -187,7 +_,7 @@
+         // Paper end - Prevent causing expired keys from impacting new joins
+         ),
+         UPDATE_GAME_MODE(
+-            2, (entry, input) -> entry.gameMode = GameType.STREAM_CODEC.decode(input), (output, entry) -> GameType.STREAM_CODEC.encode(output, entry.gameMode)
++            2, (entry, input) -> entry.gameMode = GameType.STREAM_CODEC.decode(input), (output, entry) -> GameType.STREAM_CODEC.encode(output, suki$getMaskedGameMode(entry)) // Suki - Hide player game modes
+         ),
+         UPDATE_LISTED(3, (entry, input) -> entry.listed = input.readBoolean(), (output, entry) -> output.writeBoolean(entry.listed())),
+         UPDATE_LATENCY(4, (entry, input) -> entry.latency = input.readVarInt(), (output, entry) -> output.writeVarInt(entry.latency())),
+@@ -278,4 +_,30 @@
+             );
+         }
+     }
++
++    // Suki start - Hide player game modes
++    private static GameType suki$getMaskedGameMode(Entry entry) {
++        var original = entry.gameMode;
++        if (original.equals(GameType.SURVIVAL) || original.equals(GameType.SPECTATOR)) {
++            // Survival and spectator are not masked: send original
++            return original;
++        }
++        var clientView = spout.clientview.packetmapping.clientviewlookup.ThreadLocalClientViewLookup.getThreadLocalClientView();
++        if (clientView == null) {
++            // Unknown target: send original
++            return original;
++        }
++        var clientViewPlayer = clientView.getPlayerNMS();
++        if (clientViewPlayer == null) {
++            // Unknown target: send original
++            return original;
++        }
++        if (clientViewPlayer.getUUID().equals(entry.profileId)) {
++            // The game mode change is for the target themselves: send original
++            return original;
++        }
++        // Mask as survival
++        return GameType.SURVIVAL;
++    }
++    // Suki end - Hide player game modes
+ }

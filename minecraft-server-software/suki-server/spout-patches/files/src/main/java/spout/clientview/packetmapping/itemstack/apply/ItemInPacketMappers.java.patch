@@ -1,6 +1,6 @@
 --- a/src/main/java/spout/clientview/packetmapping/itemstack/apply/ItemInPacketMappers.java
 +++ b/src/main/java/spout/clientview/packetmapping/itemstack/apply/ItemInPacketMappers.java
-@@ -162,6 +_,10 @@
+@@ -186,6 +_,10 @@
                          LOGGER.warn("Stopping server because of an invalid item mapping...");
                          throw new IllegalStateException("Stopping server because of an invalid item mapping for " + item.keyInItemRegistry + " for client views of type " + awarenessLevel);
                      }

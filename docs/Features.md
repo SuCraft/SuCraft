@@ -253,6 +253,52 @@ Tridents can be enchanted with looting.
 Villagers wait for 5 seconds before picking up dropped items.
 This allows hoppers to pick up items like food before villagers do.
 
+Butchers can buy charcoal.
+
+Librarians can sell [bookshelves of every wood type](#bookshelves)
+and candles of every color.
+
+Masons can sell bricks and chiseled bricks of various stone types.
+They only offer 1 per emerald.
+
+### Wandering trader
+
+The wandering trader has additional trades.
+They will have 2 buy offers, 7 common offers and 3 uncommon offers.
+
+They will commonly sell:
+* [Astilbe](#flowers)
+* [Banksia](#flowers)
+* [Bluebell](#flowers)
+* [Blushing lily patch](#blushing-lily-patch)
+* [Cattail](#cattail)
+* [Duckweed](#duckweed)
+* [Blue hydrangea](#flowers)
+* [Lavender](#flowers)
+* [White lavender](#flowers)
+* [Lotus pistils](#lotus-pistils)
+* [Oats](#oats)
+* [Pink and white rose bush](#flowers)
+* [Frost sapling](#frost-wood)
+* [Maple sapling](#maple-wood)
+* [Swamp sapling](#swamp-wood)
+* [Wisteria sapling](#wisteria-sapling)
+* [Wisteria](#wisteria)
+
+They will uncommonly sell:
+* [Azalea log](#azalea-wood)
+* [Frost log](#frost-wood)
+* [Maple log](#maple-wood)
+* [Swamp log](#swamp-wood)
+* [Peat](#peat)
+* Potion of healing II
+* Potion of infestation
+* Potion of weaving
+
+They will buy:
+* [Draconic end stone](#chiseled-end-stone-bricks)
+* [Sculpted stone bricks](#stone-bricks)
+
 ### Wither
 
 Withers do not despawn when players move far away.

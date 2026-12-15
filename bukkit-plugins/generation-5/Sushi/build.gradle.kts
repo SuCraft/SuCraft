@@ -846,6 +846,24 @@ fun JsonObject.createFancyOakWisteria(beehiveProbability: Double) {
     }
 }
 
+fun JsonObject.addRandomizedItemTypeGivesItemModifier(types: List<String>) {
+    add("gives_item_modifier", JsonObject().apply {
+        addProperty("type", "minecraft:sequence")
+        add("functions", JsonArray().apply {
+            types.forEachIndexed { index, type ->
+                add(JsonObject().apply {
+                    addProperty("type", "minecraft:set_item")
+                    addProperty("item", type)
+                    add("condition", JsonObject().apply {
+                        addProperty("type", "minecraft:random_chance")
+                        addProperty("chance", (types.size - index) / types.size.toDouble())
+                    })
+                })
+            }
+        })
+    })
+}
+
 val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData") {
     group = "vanilla client files"
 
@@ -1604,6 +1622,178 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                         }
                     }
                 )
+            } + includedVanillaJSONObjectFileMutated("minecraft/trade_set/librarian/level_5.json") {
+                addProperty("trades", "sucraft:librarian/5/randomly_colored_candle")
+            } + includedVanillaJSONObjectFileMutated(
+                "minecraft/villager_trade/librarian/5/emerald_red_candle.json",
+                "sucraft/villager_trade/librarian/5/randomly_colored_candle.json"
+            ) {
+                addRandomizedItemTypeGivesItemModifier(
+                    listOf(
+                        "minecraft:candle",
+                        "minecraft:black_candle",
+                        "minecraft:blue_candle",
+                        "minecraft:brown_candle",
+                        "minecraft:cyan_candle",
+                        "minecraft:gray_candle",
+                        "minecraft:green_candle",
+                        "minecraft:light_blue_candle",
+                        "minecraft:light_gray_candle",
+                        "minecraft:lime_candle",
+                        "minecraft:magenta_candle",
+                        "minecraft:orange_candle",
+                        "minecraft:pink_candle",
+                        "minecraft:purple_candle",
+                        "minecraft:red_candle",
+                        "minecraft:white_candle",
+                        "minecraft:yellow_candle"
+                    )
+                )
+            } + includedVanillaJSONObjectFileMutated("minecraft/villager_trade/librarian/1/emerald_bookshelf.json") {
+                addRandomizedItemTypeGivesItemModifier(
+                    listOf(
+                        "minecraft:bookshelf",
+                        "sucraft:acacia_bookshelf",
+                        "sucraft:bamboo_bookshelf",
+                        "sucraft:birch_bookshelf",
+                        "sucraft:cherry_bookshelf",
+                        "sucraft:crimson_bookshelf",
+                        "sucraft:dark_oak_bookshelf",
+                        "sucraft:jungle_bookshelf",
+                        "sucraft:mangrove_bookshelf",
+                        "sucraft:spruce_bookshelf",
+                        "sucraft:warped_bookshelf",
+                        "sucraft:azalea_bookshelf",
+                        "sucraft:maple_bookshelf",
+                        "sucraft:swamp_bookshelf",
+                    )
+                )
+            } + includedVanillaJSONObjectFileMutated("minecraft/villager_trade/mason/2/emerald_chiseled_stone_bricks.json") {
+                // Reduce count to 1 to avoid infinite emeralds through reversed stonecutting recipes added in SuCraft
+                getAsJsonObject("gives").addProperty("count", 1)
+                addRandomizedItemTypeGivesItemModifier(
+                    listOf(
+                        "minecraft:chiseled_stone_bricks",
+                        "sucraft:sculpted_stone_bricks"
+                    )
+                )
+            } + includedVanillaJSONObjectFileMutated("minecraft/villager_trade/mason/3/emerald_dripstone_block.json") {
+                // Reduce count to 1 to avoid infinite emeralds through reversed stonecutting recipes added in SuCraft
+                getAsJsonObject("gives").addProperty("count", 1)
+                addRandomizedItemTypeGivesItemModifier(
+                    listOf(
+                        "minecraft:dripstone_block",
+                        "sucraft:polished_dripstone",
+                        "sucraft:dripstone_bricks",
+                        "sucraft:chiseled_dripstone_bricks"
+                    )
+                )
+            } + includedVanillaJSONObjectFileMutated("minecraft/villager_trade/mason/3/emerald_polished_andesite.json") {
+                // Reduce count to 1 to avoid infinite emeralds through reversed stonecutting recipes added in SuCraft
+                getAsJsonObject("gives").addProperty("count", 1)
+                addRandomizedItemTypeGivesItemModifier(
+                    listOf(
+                        "minecraft:polished_andesite",
+                        "sucraft:andesite_bricks",
+                        "sucraft:chiseled_andesite_bricks"
+                    )
+                )
+            } + includedVanillaJSONObjectFileMutated("minecraft/villager_trade/mason/3/emerald_polished_diorite.json") {
+                // Reduce count to 1 to avoid infinite emeralds through reversed stonecutting recipes added in SuCraft
+                getAsJsonObject("gives").addProperty("count", 1)
+                addRandomizedItemTypeGivesItemModifier(
+                    listOf(
+                        "minecraft:polished_diorite",
+                        "sucraft:diorite_bricks",
+                        "sucraft:chiseled_diorite_bricks"
+                    )
+                )
+            } + includedVanillaJSONObjectFileMutated("minecraft/villager_trade/mason/3/emerald_polished_granite.json") {
+                // Reduce count to 1 to avoid infinite emeralds through reversed stonecutting recipes added in SuCraft
+                getAsJsonObject("gives").addProperty("count", 1)
+                addRandomizedItemTypeGivesItemModifier(
+                    listOf(
+                        "minecraft:polished_granite",
+                        "sucraft:granite_bricks",
+                        "sucraft:chiseled_granite_bricks"
+                    )
+                )
+            } + includedVanillaJSONObjectFileMutated(
+                "minecraft/villager_trade/butcher/2/coal_emerald.json",
+                "sucraft/villager_trade/butcher/2/charcoal_emerald.json"
+            ) {
+                getAsJsonObject("wants").addProperty("id", "minecraft:charcoal")
+            } + (listOf(
+                "short_astilbe",
+                "astilbe",
+                "tall_astilbe",
+                "brown_banksia",
+                "orange_banksia",
+                "sepia_banksia",
+                "yellow_banksia",
+                "bluebell",
+                "blushing_lilies",
+                "cattail",
+                "duckweed",
+                "blue_hydrangea",
+                "fringed_lavender",
+                "twisted_lavender",
+                "tall_lavender",
+                "white_fringed_lavender",
+                "white_twisted_lavender",
+                "white_tall_lavender",
+                "swamp_oats",
+                "pink_rose_bush",
+                "white_rose_bush",
+                "wisteria"
+            ).map { "allium" to it } + listOf(
+                "lotus_pistils"
+            ).map { "pink_dye" to it } + listOf(
+                "peat"
+            ).map { "podzol" to it } + listOf(
+                "frost_sapling",
+                "orange_maple_sapling",
+                "red_maple_sapling",
+                "yellow_maple_sapling",
+                "swamp_sapling",
+                "wisteria_oak_sapling"
+            ).map { "oak_sapling" to it } + listOf(
+                "azalea_log",
+                "frost_log",
+                "maple_log",
+                "swamp_log"
+            ).map { "oak_log" to it }).map { (original, new) ->
+                includedVanillaJSONObjectFileMutated(
+                    "minecraft/villager_trade/wandering_trader/emerald_$original.json",
+                    "sucraft/villager_trade/wandering_trader/emerald_$new.json"
+                ) {
+                    getAsJsonObject("gives").addProperty("id", "sucraft:$new")
+                }
+            } + listOf(
+                "strong_healing",
+                "infested",
+                "weaving"
+            ).map { "long_invisibility" to it }.map { (original, new) ->
+                includedVanillaJSONObjectFileMutated(
+                    "minecraft/villager_trade/wandering_trader/emerald_${original}_potion.json",
+                    "sucraft/villager_trade/wandering_trader/emerald_${new}_potion.json"
+                ) {
+                    getAsJsonObject("given_item_modifier").addProperty("id", "minecraft:$new")
+                }
+            } + listOf(
+                "draconic_end_stone",
+                "sculpted_stone_bricks"
+            ).map { "hay_block" to it }.map { (original, new) ->
+                includedVanillaJSONObjectFileMutated(
+                    "minecraft/villager_trade/wandering_trader/${original}_emerald.json",
+                    "sucraft/villager_trade/wandering_trader/${new}_emerald.json"
+                ) {
+                    getAsJsonObject("wants").addProperty("id", "sucraft:$new")
+                }
+            } + includedVanillaJSONObjectFileMutated("minecraft/trade_set/wandering_trader/common.json") {
+                addProperty("amount", 7)
+            } + includedVanillaJSONObjectFileMutated("minecraft/trade_set/wandering_trader/uncommon.json") {
+                addProperty("amount", 3)
             }
         )
     }

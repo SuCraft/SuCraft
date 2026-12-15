@@ -1,0 +1,10 @@
+--- a/src/main/resources/default_resource_pack_contents/pack.mcmeta
++++ b/src/main/resources/default_resource_pack_contents/pack.mcmeta
+@@ -2,6 +_,6 @@
+   "pack": {
+     "min_format": [81, 1],
+     "max_format": [104, 0],
+-    "description": "Spout server resource pack"
++    "description": "SuCraft"
+   }
+ }

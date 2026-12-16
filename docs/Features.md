@@ -148,6 +148,10 @@ Dispensers can be crafted from droppers, by adding a bow or surrounding them wit
 
 A dragon egg is spawned for every dragon death (not just the first).
 
+### Ender chest
+
+Ender chests always drop themselves.
+
 ### Glass
 
 Glass (panes) always drop themselves.

@@ -19,6 +19,7 @@ import org.sucraft.sushi.datageneration.flora.Coral;
 import org.sucraft.sushi.datageneration.flora.Flowers;
 import org.sucraft.sushi.datageneration.glass.Glass;
 import org.sucraft.sushi.datageneration.ice.Ice;
+import org.sucraft.sushi.datageneration.inventory.EnderChest;
 import org.sucraft.sushi.datageneration.mineral.Coal;
 import org.sucraft.sushi.datageneration.mineral.Copper;
 import org.sucraft.sushi.datageneration.mineral.Flint;
@@ -95,6 +96,9 @@ public class SushiDataGenerator implements DataGeneratorEntrypoint {
 
         // Ice
         Ice.add(factories);
+
+        // Inventory
+        EnderChest.add(factories);
 
         // Mineral / Coal
         Coal.add(factories);

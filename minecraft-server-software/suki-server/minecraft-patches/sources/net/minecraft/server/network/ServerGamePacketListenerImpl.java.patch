@@ -9,6 +9,14 @@
              this.chatSpamThrottler.tick();
              this.commandSpamThrottler.tick();
              this.dropSpamThrottler.tick();
+@@ -2599,6 +_,7 @@
+             this.disconnectAsync(Component.translatable("multiplayer.disconnect.illegal_characters"), org.bukkit.event.player.PlayerKickEvent.Cause.ILLEGAL_CHARACTERS); // Paper - add proper async disconnect
+         } else if (this.player.isRemoved() || (!isCommand && this.player.getChatVisibility() == ChatVisiblity.HIDDEN)) { // CraftBukkit - dead men tell no tales
+             this.send(new ClientboundSystemChatPacket(Component.translatable("chat.disabled.options").withStyle(ChatFormatting.RED), false));
++        } else if (player.joining) { return; // Suki - Do not handle chats from joining players
+         } else {
+             this.player.resetLastActionTime();
+             // CraftBukkit start
 @@ -2681,7 +_,7 @@
          // CraftBukkit start
          String rawMessage = message.signedContent();

@@ -1,0 +1,15 @@
+--- a/net/minecraft/server/commands/ReloadCommand.java
++++ b/net/minecraft/server/commands/ReloadCommand.java
+@@ -51,6 +_,12 @@
+     public static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
+         dispatcher.register(Commands.literal("reload").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).executes(s -> {
+             CommandSourceStack source = s.getSource();
++            // Suki start - Make reload command a no-op
++            if (true) {
++                source.sendSuccess(() -> Component.translatable("commands.reload.success"), true);
++                return 0;
++            }
++            // Suki end - Make reload command a no-op
+             MinecraftServer server = source.getServer();
+             PackRepository packRepository = server.getPackRepository();
+             WorldData worldData = server.getWorldData();

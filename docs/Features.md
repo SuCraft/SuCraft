@@ -73,6 +73,69 @@ Crafting copper grates or cut copper using the crafting tables yields an amount 
 
 Coral blocks can be crafted from 2x2 of their respective coral (fan).
 
+### Correct tool
+
+Some blocks need a specific type of tool (usually a pickaxe) or a minimum tier (like at least iron)
+to drop any items or experience.
+To prevent accidents, these requirements are relaxed for some blocks.
+
+The type requirement has been removed from the following blocks:
+* Ancient debris
+* Anvil
+* Blast furnace
+* Block of coal
+* Block of copper
+* Block of diamond
+* Block of emerald
+* Block of gold
+* Block of iron
+* Block of lapis lazuli
+* Block of netherite
+* Block of raw copper
+* Block of raw gold
+* Block of raw iron
+* Block of redstone
+* [Blockcutter](#blockcutter)
+* Bone block
+* Cauldron
+* Chiseled copper
+* Copper bars
+* Copper bulb
+* Copper chain
+* Copper chest
+* Copper grate
+* Copper trapdoor
+* Coral
+* Coral block
+* Coral fan
+* Cut copper
+* Dispenser
+* Dropper
+* Enchanting table
+* Furnace
+* Grindstone
+* Hopper
+* Iron bars
+* Iron chain
+* Iron trapdoor
+* Lightning rod
+* Lodestone
+* Observer
+* Petrified oak slab
+* Respawn anchor
+* Smoker
+* Spawner
+
+The tier requirement has been removed from the following blocks:
+* Block of netherite
+* Anything made from copper, except ore
+* Crafter
+* Anything made from diamond, except ore
+* Anything made from emerald, except ore
+* Anything made from gold, except ore
+* Anything made from iron, except ore
+* Respawn anchor
+
 ### Crops
 
 Crops are not trampled by players or mobs.

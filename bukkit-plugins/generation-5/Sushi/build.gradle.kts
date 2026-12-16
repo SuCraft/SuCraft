@@ -1794,6 +1794,52 @@ val extractVanillaData: TaskProvider<Task> = tasks.register("extractVanillaData"
                 addProperty("amount", 7)
             } + includedVanillaJSONObjectFileMutated("minecraft/trade_set/wandering_trader/uncommon.json") {
                 addProperty("amount", 3)
+            } + listOf(
+                Triple(
+                    "stone",
+                    listOf(
+                        "#minecraft:lightning_rods",
+                        "minecraft:crafter",
+                        "minecraft:lapis_block",
+                    ),
+                    listOf(
+                        { element: String -> "copper" in element && "copper_ore" !in element },
+                        { element: String -> "iron" in element && "iron_ore" !in element }
+                    )
+                ),
+                Triple(
+                    "iron",
+                    emptyList(),
+                    listOf(
+                        { element: String -> "diamond" in element && "diamond_ore" !in element },
+                        { element: String -> "emerald" in element && "emerald_ore" !in element },
+                        { element: String -> "gold" in element && "gold_ore" !in element }
+                    )
+                ),
+                Triple(
+                    "diamond",
+                    listOf(
+                        "minecraft:netherite_block",
+                        "minecraft:respawn_anchor"
+                    ),
+                    emptyList()
+                )
+            ).map { (type, elements, predicates) ->
+                val tag = "needs_${type}_tool"
+                includedVanillaJSONObjectFileMutated("minecraft/tags/block/$tag.json") {
+                    addProperty("replace", true)
+                    getAsJsonArray("values").apply {
+                        elements.forEach { element ->
+                            if (JsonPrimitive(element) !in this) {
+                                throw IllegalStateException("Tried to remove $element from $tag, but it wasn't present")
+                            }
+                            remove(element)
+                        }
+                        predicates.forEach { predicate ->
+                            this@apply.removeAll { predicate(it.asString) }
+                        }
+                    }
+                }
             }
         )
     }

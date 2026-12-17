@@ -1,0 +1,22 @@
+--- a/src/main/java/spout/clientview/packetmapping/itemstack/apply/onlyapplicablestonecuttingrecipes/UpdateRecipesPacketFilter.java
++++ b/src/main/java/spout/clientview/packetmapping/itemstack/apply/onlyapplicablestonecuttingrecipes/UpdateRecipesPacketFilter.java
+@@ -36,6 +_,19 @@
+             return new SelectableRecipe.SingleInputSet<>(Collections.emptyList());
+         }
+         return new SelectableRecipe.SingleInputSet<>(set.entries().stream().filter(entry -> {
++            // Suki start - Filter recipes for client view
++            // TODO Currently disabled because it messes up the button order, so we need reverse-mapping on the packets coming back from the client
++            // var optionalRecipe = entry.recipe().recipe();
++            // if (optionalRecipe.isEmpty()) {
++            //     return false;
++            // }
++            // var recipe = optionalRecipe.get().value();
++            // var outputTemplate = ((net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay) recipe.resultDisplay()).stack();
++            // var requiredAwarenessLevel = org.sucraft.suki.gamecontent.item.ItemClientViewCompatibility.getMinimumAwarenessLevel(outputTemplate.item().value());
++            // if (clientView.getAwarenessLevel().getId() < requiredAwarenessLevel.getId()) {
++            //     return false;
++            // }
++            // Suki end - Filter recipes for client view
+             Ingredient input = entry.input();
+             Set<ItemStack> inputAsItemStacks = input.itemStacks();
+             ItemStack itemStack = inputAsItemStacks != null ? inputAsItemStacks.stream().findFirst().orElse(null) : null;

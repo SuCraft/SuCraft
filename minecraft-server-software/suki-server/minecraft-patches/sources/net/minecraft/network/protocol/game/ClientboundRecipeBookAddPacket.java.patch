@@ -1,0 +1,39 @@
+--- a/net/minecraft/network/protocol/game/ClientboundRecipeBookAddPacket.java
++++ b/net/minecraft/network/protocol/game/ClientboundRecipeBookAddPacket.java
+@@ -11,7 +_,35 @@
+ public record ClientboundRecipeBookAddPacket(List<ClientboundRecipeBookAddPacket.Entry> entries, boolean replace) implements Packet<ClientGamePacketListener> {
+     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundRecipeBookAddPacket> STREAM_CODEC = StreamCodec.composite(
+         ClientboundRecipeBookAddPacket.Entry.STREAM_CODEC.apply(ByteBufCodecs.list()),
+-        packet -> packet.entries.stream().filter(entry -> entry.contents.display().type() != net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay.TYPE).toList(), // Spout - Client view / Packet mapping / Item stacks / Apply / Send only applicable stonecutter recipes - Do not send stonecutter recipes
++        // Suki start - Filter recipes for client view
++        packet -> packet.entries.stream().filter(entry -> entry.contents.display().type() != net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay.TYPE).filter(entry -> {
++            var clientView = spout.clientview.packetmapping.clientviewlookup.ThreadLocalClientViewLookup.getThreadLocalClientView();
++            if (clientView == null) {
++                return false;
++            }
++            if (entry.contents().resultItems(net.minecraft.util.context.ContextMap.EMPTY).stream().anyMatch(itemStack ->
++                clientView.getAwarenessLevel().getId() < org.sucraft.suki.gamecontent.item.ItemClientViewCompatibility.getMinimumAwarenessLevel(itemStack.getItem()).getId()
++            )) {
++                return false;
++            }
++            var requirements = entry.contents().craftingRequirements();
++            if (requirements.isPresent()) {
++                if (requirements.stream().flatMap(List::stream).anyMatch(ingredient -> {
++                    if (ingredient.itemStacks() != null) {
++                        return ingredient.itemStacks().stream().allMatch(itemStack ->
++                            clientView.getAwarenessLevel().getId() < org.sucraft.suki.gamecontent.item.ItemClientViewCompatibility.getMinimumAwarenessLevel(itemStack.getItem()).getId()
++                        );
++                    }
++                    return ingredient.items().allMatch(item ->
++                        clientView.getAwarenessLevel().getId() < org.sucraft.suki.gamecontent.item.ItemClientViewCompatibility.getMinimumAwarenessLevel(item.value()).getId()
++                    );
++                })) {
++                    return false;
++                }
++            }
++            return true;
++        }).toList(), // Spout - Client view / Packet mapping / Item stacks / Apply / Send only applicable stonecutter recipes - Do not send stonecutter recipes
++        // Suki end - Filter recipes for client view
+         ByteBufCodecs.BOOL,
+         ClientboundRecipeBookAddPacket::replace,
+         ClientboundRecipeBookAddPacket::new

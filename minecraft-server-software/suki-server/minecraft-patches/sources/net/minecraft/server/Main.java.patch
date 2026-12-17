@@ -29,3 +29,12 @@
  
              // Paper start - Detect headless JRE
              String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
+@@ -311,6 +_,8 @@
+             }
+             spout.clientview.packetmapping.blockstate.apply.BlockStateInPacketMapper.checkMappingsExistForAllNonVanilla(); // Spout - Packet mapping / Block states - Check that mappings exist for all non-vanilla
+             spout.clientview.packetmapping.itemstack.apply.ItemInPacketMappers.checkMappingsExistForAllNonVanilla(); // Spout - Packet mapping / Item stacks - Check that mappings exist for all non-vanilla
++            org.sucraft.suki.gamecontent.block.BlockStateClientViewCompatibility.populate(); // Suki - Store which block states are fully mapped
++            org.sucraft.suki.gamecontent.item.ItemClientViewCompatibility.populate(); // Suki - Store which items are fully mapped
+ 
+             /*
+             RegistryAccess.Frozen registryHolder = worldStem.registries().compositeAccess();

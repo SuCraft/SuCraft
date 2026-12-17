@@ -3,6 +3,7 @@ package org.sucraft.sushi.main;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.sucraft.sushi.clientview.reminder.SpoutcraftReminder;
 import org.sucraft.sushi.gamecontent.block.SuCraftBlocks;
 import org.sucraft.sushi.gamecontent.item.ReplaceOldItemsInInventories;
 import org.sucraft.sushi.gamecontent.item.SuCraftItems;
@@ -43,6 +44,9 @@ public final class SushiPlugin extends JavaPlugin {
         logger = this.getLogger();
         componentLogger = this.getComponentLogger();
         hasEnablingStarted = true;
+
+        // Register commands
+        SpoutcraftReminder.register(this);
 
         // Register events
         Bukkit.getPluginManager().registerEvents(new ReplaceOldItemsInInventories(), this);

@@ -1,0 +1,17 @@
+--- a/src/main/java/spout/server/paper/impl/resourcepack/send/ResourcePackSending.java
++++ b/src/main/java/spout/server/paper/impl/resourcepack/send/ResourcePackSending.java
+@@ -62,8 +_,12 @@
+             vanillaPack.getSHA1Hash(),
+             false,
+             Optional.of(Component.literal("\n")
+-                .append(Component.literal("\nThis server adds additional custom blocks and items"))
+-                .append(Component.literal("\nTo use them, click \"Yes\" below (Optional)")))
++                // Suki start - Customize resource pack request message
++                .append(Component.literal("\nTo use custom blocks, click \""))
++                .append(Component.literal("Yes").withStyle(net.minecraft.ChatFormatting.BOLD))
++                .append(Component.literal("\" below (Recommended)"))
++                .withColor(0x94dfff))
++            // Suki end - Customize resource pack request message
+         );
+         clientModPacket = new ClientboundResourcePackPushPacket(
+             clientModPack.getUUID(),

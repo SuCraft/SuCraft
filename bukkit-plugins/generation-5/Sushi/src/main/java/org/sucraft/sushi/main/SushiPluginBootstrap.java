@@ -7,6 +7,7 @@ import org.sucraft.sushi.clientview.packetmapping.blockstate.CustomBlockStateMap
 import org.sucraft.sushi.clientview.packetmapping.blockstate.CustomBlockStateMappingMacroAdder;
 import org.sucraft.sushi.clientview.packetmapping.blockstate.OldReplacedBlockMappings;
 import org.sucraft.sushi.clientview.packetmapping.itemstack.CustomItemStackMappingAdder;
+import org.sucraft.sushi.clientview.packetmapping.itemstack.ItemClientViewCompatibilityLoreAdder;
 import org.sucraft.sushi.clientview.packetmapping.itemstack.OldReplacedItemMappings;
 import org.sucraft.sushi.gamecontent.block.CustomBlockAdder;
 import org.sucraft.sushi.gamecontent.item.CustomItemAdder;
@@ -16,7 +17,7 @@ import spout.server.paper.api.SpoutEvents;
 
 import java.util.Objects;
 
-@SuppressWarnings({"unused", "UnstableApiUsage"})
+@SuppressWarnings("unused")
 class SushiPluginBootstrap implements PluginBootstrap {
 
     @Override
@@ -33,6 +34,7 @@ class SushiPluginBootstrap implements PluginBootstrap {
         TranslationKeyMapping.register(context);
         OldReplacedBlockMappings.register(context);
         OldReplacedItemMappings.register(context);
+        ItemClientViewCompatibilityLoreAdder.register(context);
 
         // Register included data and resource packs
         registerIncludedDataPack(context);

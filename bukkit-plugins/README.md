@@ -10,7 +10,7 @@ contain the plugins custom-made for SuCraft.
 
 * `generation-1`\
   Plugins made mostly around 2011-2012.\
-  These were mostly just some quick Bukkit hacks to customize things in other plugins.
+  These were mostly just some small features.
 * `generation-2`\
   Plugins made mostly around 2012-2019.\
   These plugins started the coherent suite of functions (homes, warps, shops, achievements etc.)

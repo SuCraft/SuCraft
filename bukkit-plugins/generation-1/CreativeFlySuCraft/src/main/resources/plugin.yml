@@ -1,0 +1,26 @@
+name: CreativeFlySuCraft
+main: me.muizers.CreativeFlySuCraft.CreativeFlySuCraft
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+softdepend: [IdealLogbook]
+commands:
+  fly:
+    description: Start or stop flying
+    permission: martijns_creativefly.command.fly
+permissions:
+  martijns_creativefly.command.fly:
+    description: Use the fly command
+    default: op
+  creativefly.fly.survival:
+    description: Use the fly command in Survival
+    default: op
+  creativefly.fly.adventure:
+    description: Use the fly command in Adventure
+    default: op
+  creativefly.nolog:
+    description: Fly without it being logged
+    default: false
+  creativefly.ignorereminder:
+    description: Not get the reminder messages
+    default: op

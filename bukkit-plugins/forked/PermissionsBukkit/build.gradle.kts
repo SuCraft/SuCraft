@@ -11,5 +11,14 @@ dependencies {
     compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
 }
 
-group = "com.platymuus"
-version = "2.5-SuCraft"
+tasks {
+    processResources {
+        val props = mapOf(
+            "version" to version,
+            "apiVersion" to "\"${project.providers.gradleProperty("apiVersion").get()}\"",
+        )
+        filesMatching("plugin.yml") {
+            expand(props)
+        }
+    }
+}

@@ -239,6 +239,16 @@ val targetFiles = arrayListOf(
         ":plugins:permissions-bukkit:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/CreativeFlySuCraft.jar",
+        "bukkit-plugins/generation-1/CreativeFlySuCraft/build/libs/CreativeFlySuCraft-2.0.jar",
+        ":plugins:CreativeFlySuCraft:jar"
+    ),
+    FileToUpdateByGradleTask(
+        "minecraft-server/plugins/IdealLogbook.jar",
+        "bukkit-plugins/generation-2/IdealLogbook/build/libs/IdealLogbook-x.2.0.jar",
+        ":plugins:IdealLogbook:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/Suteki.jar",
         "bukkit-plugins/generation-4/Suteki/build/libs/Suteki-0.3-SNAPSHOT-all.jar",
         ":plugins:Suteki:shadowJar"

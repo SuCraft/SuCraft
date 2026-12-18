@@ -1,0 +1,6 @@
+name: IdealLogbook
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.IdealLogbook.IdealLogbook

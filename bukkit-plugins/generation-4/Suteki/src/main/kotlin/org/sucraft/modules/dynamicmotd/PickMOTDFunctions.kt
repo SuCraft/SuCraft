@@ -43,8 +43,9 @@ private fun pickMOTDForFewPlayers(names: List<String>) =
 
 private fun pickMOTDIndependentOfPlayers(): Component {
 	// Show a donator MOTD (only if donator names have been computed already)
-	if (testProbability(donatorMOTDProbability))
-		pickDonatorMOTD()/*?*/.let { return it }
+    // Temporarily disabled
+	// if (testProbability(donatorMOTDProbability))
+	// 	pickDonatorMOTD()/*?*/.let { return it }
 	// Show a randomly picked MOTD
 	return miscMOTDs.random()
 		.colorIfAbsent(pickFocusColor())

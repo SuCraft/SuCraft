@@ -433,17 +433,17 @@ val performanceSettings: Array<PerformanceSetting<*>> = arrayOf(
     // 	{ BackupTaskExecutor.areBackupsEnabled = it }
     // ),
 
-    boolean(
-        "chunk-unload-check-followers",
-        { TeleportFollowingMobsBeforeUnload.checkOnChunkUnload },
-        { TeleportFollowingMobsBeforeUnload.checkOnChunkUnload = it }
-    ),
+    // boolean(
+    //     "chunk-unload-check-followers",
+    //     { TeleportFollowingMobsBeforeUnload.checkOnChunkUnload },
+    //     { TeleportFollowingMobsBeforeUnload.checkOnChunkUnload = it }
+    // ),
 
-    boolean(
-        "disable-ice-and-snow",
-        { mainWorld.paperConfig.environment.disableIceAndSnow },
-        { mainWorld.paperConfig.environment.disableIceAndSnow = it }
-    ),
+    // boolean(
+    //     "disable-ice-and-snow",
+    //     { mainWorld.paperConfig.environment.disableIceAndSnow },
+    //     { mainWorld.paperConfig.environment.disableIceAndSnow = it }
+    // ),
 
     boolean(
         "update-pathfinding-on-block-update",

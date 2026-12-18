@@ -21,7 +21,7 @@ object ZombieHorseJockeys : SuCraftModule<ZombieHorseJockeys>() {
 	// Components
 
 	override val components = listOf(
-		SpawnZombieHorseJockeys,
+		// SpawnZombieHorseJockeys, // Disabled because vanilla added a similar mechanic
 		JoinZombieHorseAndRiderDeath
 	)
 

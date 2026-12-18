@@ -31,7 +31,7 @@ object OpMeCommand : SuCraftModule<OpMeCommand>() {
 					758333640985647128L, null,
 					name
 				) {
-					ITALIC * (GRAY * "[Server: Made" + variable + "a server operator]") +
+					ITALIC * (GRAY * ("[Server: Made" + variable + "a server operator]")) +
 							DARK_GRAY * "*SIKE*"
 				}
 			}

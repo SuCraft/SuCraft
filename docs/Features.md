@@ -144,6 +144,8 @@ Crops are not trampled by players or mobs.
 
 Dispensers can be crafted from droppers, by adding a bow or surrounding them with the bow recipe.
 
+Dispensers can light nether portals.
+
 ### Dragon egg
 
 A dragon egg is spawned for every dragon death (not just the first).
@@ -188,6 +190,10 @@ Sculk growth is disabled.
 ### Shulker box
 
 Shulker boxes can be un-dyed in a crafting table with ice or a water bucket.
+
+### Sign
+
+You can write on signs with [hex color codes](https://www.spigotmc.org/attachments/example2-png.188806/).
 
 ### Snow
 
@@ -259,6 +265,12 @@ when not visible.
 
 Banners can be worn in the head slot.
 
+### Book
+
+You can write in books with [hex color codes](https://www.spigotmc.org/attachments/example2-png.188806/).
+
+You can unsign written books with `/unsign`.
+
 ### Bow
 
 Bows can be enchanted with looting.
@@ -288,9 +300,17 @@ Despawning times are modified:
 
 An elytra can be enchanted with thorns and every type of protection.
 
+You can use the `/10years` command while holding an elytra,
+to create a special celebratory elytra that leaves a trail of fireworks.
+
 ### Hoe
 
 Hoes can be enchanted with bane of arthropods, fire aspect, knockback, sharpness and smite.
+
+### Item frame
+
+You can make a placed item frame invisible by shift-right-clicking it.
+Shift-right-clicking it again will make it visible again.
 
 ### Minecart
 
@@ -314,6 +334,145 @@ Swords can be enchanted with efficiency, fortune and silk touch.
 Tridents can be enchanted with looting.
 
 ## Changes to entities
+
+### Ender dragon
+
+The ender dragon sometimes drops an elytra when killed.
+
+### Fall damage
+
+Fall damage for some entities is reduced or completely disabled.
+
+For the following farm animals, fall damage is reduced by 60%:
+* Chicken
+* Cow
+* Mooshroom
+* Pig
+* Sheep
+
+For the following mobs that can be ridden, fall damage is reduced by 75%:
+* Horse (including donkey, mule, skeleton and zombie)
+* Llama (including trader llama)
+* Strider
+
+For the following villager-like mobs, fall damage is reduced by 75%:
+* Villager
+* Wandering trader
+* Zombie villager
+
+For the following pet-like mobs, fall damage is reduced by 80%:
+* Dolphin
+* Wolf
+
+For the following mobs that regularly jump or fly, fall damage is disabled (reduced by 100%):
+* Axolotl
+* Bee
+* Cat
+* Fox
+* Frog
+* Goat
+* Magma cube
+* Ocelot
+* Panda
+* Parrot
+* Rabbit
+* Slime
+* Tadpole
+* Turtle
+
+### Followers
+
+Following mobs, such as tamed wolves, will be teleported to you when you leave the server.
+This is to avoid the mob getting lost when you next log in and start moving before their chunk is loaded.
+
+They will also be teleported to you when they fall into the void.
+However, due to the way the void works, if they fall too fast, this may not work.
+
+### Giant
+
+[Giants](https://minecraft.wiki/w/Giant) spawn rarely.
+
+### Jockeys
+
+Zombies, skeletons and creepers can spawn riding spiders, cows, pigs and sheep.
+
+### Mob heads
+
+Most mobs drop a head when killed by a charged creeper.
+These are implemented as player heads with a texture that resembles the mob.
+
+The following mobs have custom mob heads:
+* Allay
+* Axolotl (for each color)
+* Bat
+* Bee (for each state: angry, pollinated, angry + pollinated)
+* Blaze
+* Cat (for each color)
+* Cave spider
+* Chicken
+* Cod
+* Cow
+* Charged creeper
+* Dolphin
+* Donkey
+* Drowned
+* Elder guardian
+* Enderman
+* Endermite
+* Evoker
+* Fox (for each color)
+* Frog (for each color)
+* Ghast
+* Glow squid
+* Goat (for each state: normal, screaming)
+* Guardian
+* Hoglin
+* Horse (for each color)
+* Husk
+* Illusioner
+* Iron golem
+* Llama (for each color)
+* Magma cube
+* Mooshroom (for each color)
+* Mule
+* Ocelot
+* Panda (for each type)
+* Parrot (for each color)
+* Phantom
+* Pig
+* Piglin brute
+* Pillager
+* Polar bear
+* Pufferfish
+* Rabbit (for each color, including The Killer Bunny and Toast)
+* Ravager
+* Salmon
+* Sheep (for each color)
+* Shulker
+* Silverfish
+* Skeleton horse
+* Slime
+* Snow golem
+* Spider
+* Squid
+* Strray
+* Strider (for each state: normal, shivering)
+* Tadpole
+* Trader llama (for each color)
+* Tropical fish
+* Turtle
+* Vex
+* Villager (for each profession, including none and nitwit)
+* Vindicator
+* Wandering trader
+* Warden
+* Witch
+* Wither (for each state: normal, armored, invulnerable, armored + invulernable)
+* Wolf (for each state: normal, angry)
+* Zoglin
+* Zombie horse
+* Zombie villager (for each profession, including none and nitwit)
+* Zombified piglin
 
 ### Villager
 
@@ -488,13 +647,16 @@ Wood-including rooms, such as a bookshelves room or a tree room, can be made of 
 
 ## Changes to mechanics
 
-### Books
+### Anvil
 
-You can use color codes when writing books.
+The "Too Expensive!" message is removed:
+you can do expensive repairs.
 
-### Chat
+The repair cost is capped at 69 levels.
+Any repair that is normally more expensive will cost 69 levels.
 
-Donators can chat with color codes.
+Renaming items is free, but you must have at least 1 level while doing so.
+When you are only renaming an item, the anvil does not take damage.
 
 ### Crafting
 
@@ -594,6 +756,10 @@ The lead snapping distance is increased from 12 to 14 blocks.
 ### Mob griefing
 
 Endermen, ravagers and the ender dragon cannot break blocks.
+Creeper and wither explosions also do not break blocks.
+
+Ghast explosions do not break blocks, but do cause fire.
+
 Entities can not break item frames or paintings.
 
 ### Mob spawning
@@ -606,10 +772,14 @@ so mob spawning speed is not affected by how many other players are in the same 
 Utility and management plugins are hidden from the plugin list.
 Only plugin information that is relevant to players is shown.
 
+Plugin commands are also hidden to players that do not have permission to use them.
+
 ### Server information
 
 The server identifies itself as "SuCraft",
 which is also the name used to identify the server software.
+
+The MOTD is randomly picked from a list and given a color.
 
 ### Skins
 
@@ -628,6 +798,15 @@ then stone can be cut into stone brick stairs directly.
 ### Trident
 
 Tridents despawn after 40 minutes.
+
+### Vehicles
+
+When leaving the server, in some conditions,
+the vehicle you are in will not despawn with you.
+For example, if you leave the server while in a boat,
+and another entity is also in that boat.
+
+When leaving a minecart, it drops as an item.
 
 ### Worlds
 
@@ -1123,6 +1302,23 @@ It can be smelted from a regular block.
 All items have a custom name in English.
 Other languages (currently Chinese, Dutch, French, German, Japanese and Turkish) are still incomplete.
 
+### Alcoholic drinks
+
+You can craft 3 types of alcoholic drink:
+* Beer: crated from 1 bottle of water and 1 wheat
+* Kvass: crated from 1 bottle of water and 1 bread
+* Vodka: crated from 1 bottle of water and 1 potato
+
+Drinking alcohol may make you dizzy.
+
+### Beta golden apple
+
+You can craft a beta golden apple from an apple surrounded by 8 gold blocks.
+
+<img src="https://staticg.sportskeeda.com/editor/2021/03/303b7-16165725513957-800.jpg">
+
+A beta golden apple restores half of your hunger bar and gives the regeneration effect for 30 seconds.
+
 ### Lotus pistils
 
 Lotus pistils are obtained from [lily pad lotus flowers](#lily-pad-lotus-flowers).
@@ -1233,9 +1429,44 @@ It contains a barrel and chest with some loot.
 
 CoreProtect logs all changes, and can be used to roll back.
 
+### Crafting table command
+
+The `/craft` commands opens a crafting table.
+
+This command still exists, but players can no longer use it (it was not deemed suitable for survival gameplay).
+
+### Death messages
+
+When you die, you receive a message with a relevant quote.
+
+### Discord command
+
+The `/discord` command points people to the Discord server.
+
 ### Donator perks
 
-Donators can equip any item in their head slot.
+There are 4 tiers of donators: Stone, Iron, Gold and Diamond.
+
+* Stone donators can equip any item in their head slot.
+* Iron donators can create [mystery boxes](#mystery-boxes)
+* Iron donators can create [player compasses](#player-compasses)
+* Iron donators can sit on pandas by right-clicking them
+* Gold donators can use the `/lightning` command to summon decorative lightning.
+* Diamond donators can chat with color codes.
+
+### Easter egg command
+
+`/easteregg` reminds you of Easter.
+
+### Ender chest command
+
+The `/enderchest` commands opens the ender chest.
+
+This command still exists, but players can no longer use it (it was not deemed suitable for survival gameplay).
+
+### Homes
+
+When you teleport to a home, you receive a message with a relevant quote.
 
 ### Images in item frames
 
@@ -1245,3 +1476,93 @@ This feature is subject to change if incompatibilities or issues arise.
 ### Inventory rollback
 
 Inventories are logged in detail, and can be rolled back.
+
+### Moderator abilities
+
+Moderators have additional abilities to help them in their moderator tasks.
+The usable moderator commands are different per player.
+It is not allowed to use these abilities to cheat.
+Use of moderator commands is logged.
+
+Player management commands:
+* `/kick <name>` - Kick a player
+* `/ban <name>` - Ban a player
+* `/ban-ip <ip>` - Ban an IP address
+* `/pardon <name>` - Unban a player
+* `/pardon-ip <ip>` - Unban an IP address
+
+History checking commands:
+* `/co inspect` (or `/in` for short)- Enable/disable inspection mode
+
+Commands only for emergency reasons:
+* `/fly` - Enable/disable flying
+
+### Monster-free areas
+
+Some areas do not spawn hostile mobs. An example is Gotha.
+These areas can be defined by Martijn.
+Hostile mobs will still spawn below y = 45, except for drowned.
+
+### Mystery boxes
+
+Iron donators can create a mystery box, by holding a shulker box and using the `/mysterybox` command.
+
+Mystery boxes are shulker boxes of which the contents are hidden while in the inventory.
+When a mystery box is placed, its contents can be viewed.
+
+### Opme command
+
+The `/opme` command trolls the player by sending them a message as if they have been op.
+You can tell players who ask for op to use this command.
+
+### Performance
+
+Performance is automatically adapted based on live MSPT.
+
+The following values are changed dynamically:
+* Arrow despawn time
+* Container update rate
+* Entity activation range
+* Entity activation rate
+* Experience orb merge radius
+* Grass spread rate
+* Hanging entity check rate
+* Item despawn time
+* Item merge radius
+* Spawner mob spawning rate
+* Max entity collisions
+* Max concurrent chunk loads
+* Max player joins per tick
+* Max TNT ignitions per tick
+* Natural mob spawning range
+* Natural mob spawning rate
+* Player data auto-save rate
+* Simulation distance
+* Trident despawn time
+* View distance
+* Villager AI update rate
+* Whether armor stands are ticked
+* Whether armor stands have a collision box
+* Whether inactive villagers are ticked
+* Whether pillager patrols spawn
+* Whether to update pathfinding of all nearby mobs whenever a block is changed
+* Whether zombified piglins spawn in nether portals
+* World data auto-save rate
+
+### Ping command
+
+The `/ping` command can be used to check the server TPS,
+and the network ping between you and the server.
+
+The `/pong` command is a corresponding joke command.
+
+### Player compasses
+
+Iron donators can create a player compass, by holding a compass and using the `/playercompass` command.
+
+The compass will then always point to them (the player that created it).
+It can be given to other players.
+
+### Rules command
+
+The `/rules` command shows the rules.

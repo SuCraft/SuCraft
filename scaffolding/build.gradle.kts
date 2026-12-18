@@ -228,6 +228,11 @@ val targetFiles = arrayListOf(
         "minecraft-server-software/suki-server/build/libs/suki-bundler-26.4-R0.1-SNAPSHOT.jar",
         ":minecraft-server-software:suki-server:createBundlerJar"
     ),
+    FileToUpdateByGradleTask(
+        "minecraft-server/plugins/ColoredSigns.jar",
+        "bukkit-plugins/forked/Colored-Signs/plugin/build/libs/ColoredSigns-6.3.1-SuCraft.jar",
+        ":plugins:Colored-Signs:plugin:shadowJar"
+    ),
     FileToUpdateByMavenPackage(
         "minecraft-server/plugins/CoreProtect.jar",
         "bukkit-plugins/forked/CoreProtect/target/CoreProtect-24.1-SuCraft.jar",

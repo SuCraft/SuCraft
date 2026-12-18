@@ -9,6 +9,7 @@ includeBuild("../minecraft-server-software") {
     }
 }
 
+includeBuild("forked/Colored-Signs") { name = "Colored-Signs"}
 includeBuild("forked/CoreProtect") { name = "CoreProtect"}
 includeBuild("forked/PermissionsBukkit") { name = "permissions-bukkit"}
 includeBuild("generation-1/CreativeFlySuCraft") { name = "CreativeFlySuCraft" }

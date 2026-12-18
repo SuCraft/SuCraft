@@ -5,7 +5,7 @@ website: "${pluginWebsite}"
 
 main: "${pluginMainClass}"
 version: "${pluginVersion}"
-api-version: "1.13"
+api-version: 26.4 # SuCraft - Update API version
 
 authors:
   - "SirBlobman"

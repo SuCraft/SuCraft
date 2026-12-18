@@ -176,7 +176,7 @@ If you use WSL, follow the instructions for Linux below.
    Wait until it completes (this may take 10+ minutes).
 1. In the Gradle window, open **scaffolding** > **Tasks** > **scaffolding**
    and double-click **updateAndRun**\
-   Wait for the server to start (this may take 5+ minutes).\
+   Wait for the server to start (this may take 10+ minutes).\
    On Windows, the server console will open in a new window.\
    On Linux and macOS, the server console will open in the bottom terminal window inside IntelliJ.\
    The server is ready when you see one of the last lines in the server console saying something like

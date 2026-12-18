@@ -9,7 +9,7 @@ val jenkinsBuildNumber = fetchEnv("BUILD_NUMBER", null, "Unofficial")
 
 val betaBoolean = betaString.toBoolean()
 val betaVersion = if (betaBoolean) "Beta-" else ""
-val calculatedVersion = "$baseVersion.$betaVersion$jenkinsBuildNumber"
+val calculatedVersion = "$baseVersion-SuCraft" // SuCraft - Mark SuCraft version
 rootProject.ext.set("calculatedVersion", calculatedVersion)
 
 fun fetchProperty(propertyName: String, defaultValue: String): String {
@@ -46,8 +46,10 @@ subprojects {
     apply(plugin = "java")
 
     java {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        // SuCraft start - Use modern Java
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
+        // SuCraft end - Use modern Java
     }
 
     repositories {

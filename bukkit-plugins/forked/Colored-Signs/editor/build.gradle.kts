@@ -1,14 +1,19 @@
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    // SuCraft start - Use modern Java
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    // SuCraft end - Use modern Java
 }
 
 repositories {
-    maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
-    maven("https://oss.sonatype.org/content/repositories/snapshots/")
+    // SuCraft start - Use our own Bukkit API
+    // maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
+    // maven("https://oss.sonatype.org/content/repositories/snapshots/")
+    maven("https://repo.papermc.io/repository/maven-public/")
+    // SuCraft end - Use our own Bukkit API
 }
 
 dependencies {
     compileOnly(project(":abstract"))
-    compileOnly("org.spigotmc:spigot-api:1.18.2-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT") // SuCraft - Use our own Bukkit API
 }

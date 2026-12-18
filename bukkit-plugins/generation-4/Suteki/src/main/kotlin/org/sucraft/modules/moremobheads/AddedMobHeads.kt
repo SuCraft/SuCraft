@@ -502,12 +502,12 @@ object AddedMobHeads {
 			"ad36c426-036c-4637-9826-ed499011f649",
 			"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDFlZTc2ODFhZGYwMDA2N2YwNGJmNDI2MTFjOTc2NDEwNzVhNDRhZTJiMWMwMzgxZDVhYzZiMzI0NjIxMWJmZSJ9fX0="
 		),
-		// Piglin
-		singleDropForEntityType(
-			PIGLIN,
-			"661973b6-702f-42b0-8249-cdb1a39b6f9b",
-			"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODFhZmQ4NTM5MTE4MmE5ZjlkZTRmY2UyOWVhZjAyNTE0Y2MyZTA0NDgxNTc3ZGE1ZWRlYjU4YjE3ZTc1NzEzNSJ9fX0="
-		),
+		// Piglin // Disabled because it was added in vanilla
+		// singleDropForEntityType(
+		// 	PIGLIN,
+		// 	"661973b6-702f-42b0-8249-cdb1a39b6f9b",
+		// 	"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODFhZmQ4NTM5MTE4MmE5ZjlkZTRmY2UyOWVhZjAyNTE0Y2MyZTA0NDgxNTc3ZGE1ZWRlYjU4YjE3ZTc1NzEzNSJ9fX0="
+		// ),
 		// Piglin brute
 		singleDropForEntityType(
 			PIGLIN_BRUTE,

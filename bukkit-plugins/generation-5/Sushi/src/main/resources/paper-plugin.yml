@@ -7,8 +7,6 @@ bootstrapper: org.sucraft.sushi.main.SushiPluginBootstrap
 api-version: '26.4'
 load: POSTWORLD
 
-# Add yourself below
 authors:
   - Martijn Muijsers
-# Replace with your own website
 website: https://discord.gg/egH7dGX

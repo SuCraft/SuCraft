@@ -482,7 +482,7 @@ public final class SuCraftBlocks {
         .tintedLeaves(
             FoliageColor.FOLIAGE_DEFAULT,
             Blocks.OAK_LEAVES,
-            Blocks.OAK_LEAVES,
+            Blocks.FLOWERING_AZALEA_LEAVES,
             null,
             MapColor.PLANT,
             null,

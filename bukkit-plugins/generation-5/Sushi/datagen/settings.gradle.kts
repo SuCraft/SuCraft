@@ -13,11 +13,4 @@ pluginManagement {
     }
 }
 
-includeBuild("../../../../minecraft-server-software") {
-    dependencySubstitution {
-        substitute(module("org.sucraft.suki:suki-api"))
-            .using(project(":suki-api"))
-    }
-}
-
 rootProject.name = "Sushi-datagen"

@@ -1,0 +1,126 @@
+name: Suteki
+description: '$description'
+version: '$version'
+
+main: org.sucraft.main.SuCraftPlugin
+api-version: '26.4'
+
+dependencies:
+  server:
+    CommandAPI:
+      load: BEFORE
+      required: true
+    PacketWrapper:
+      load: BEFORE
+      required: true
+    PermissionsBukkit:
+      load: BEFORE
+      required: true
+    ProtocolLib:
+      load: BEFORE
+      required: true
+    WorldGuard:
+      load: BEFORE
+      required: true
+    AntiCheatReloaded:
+      load: BEFORE
+      required: false
+    AsyncWorldEdit:
+      load: BEFORE
+      required: false
+    AuthMe:
+      load: BEFORE
+      required: false
+    BKCommonLib:
+      load: BEFORE
+      required: false
+    ColoredSigns:
+      load: BEFORE
+      required: false
+    CoreProtect:
+      load: BEFORE
+      required: false
+    CreativeFlySuCraft:
+      load: BEFORE
+      required: false
+    FartherViewDistance:
+      load: BEFORE
+      required: false
+    FastAsyncWorldEdit:
+      load: BEFORE
+      required: false
+    FastLogin:
+      load: BEFORE
+      required: false
+    GrimAC:
+      load: BEFORE
+      required: false
+    ImageOnMap:
+      load: BEFORE
+      required: false
+    InventoryRollback:
+      load: BEFORE
+      required: false
+    InventoryRollbackPlus:
+      load: BEFORE
+      required: false
+    LightCleaner:
+      load: BEFORE
+      required: false
+    LWC:
+      load: BEFORE
+      required: false
+    Multiverse-Core:
+      load: BEFORE
+      required: false
+    Multiverse-Inventories:
+      load: BEFORE
+      required: false
+    Multiverse-NetherPortals:
+      load: BEFORE
+      required: false
+    Multiverse-Portals:
+      load: BEFORE
+      required: false
+    NoCheatPlus:
+      load: BEFORE
+      required: false
+    PlaceHolderAPI:
+      load: BEFORE
+      required: false
+    PlugMan:
+      load: BEFORE
+      required: false
+    RealBlockOldUsers:
+      load: BEFORE
+      required: false
+    Redye:
+      load: BEFORE
+      required: false
+    RoyalGrenadier:
+      load: BEFORE
+      required: false
+    UltimatedAdvancementAPI:
+      load: BEFORE
+      required: false
+    ViaBackwards:
+      load: BEFORE
+      required: false
+    ViaRewind:
+      load: BEFORE
+      required: false
+    ViaVersionStatus:
+      load: BEFORE
+      required: false
+    Votifier:
+      load: BEFORE
+      required: false
+    WebConsole:
+      load: BEFORE
+      required: false
+    WorldEdit:
+      load: BEFORE
+      required: false
+authors:
+  - Martijn Muijsers
+website: https://discord.gg/egH7dGX

@@ -233,10 +233,15 @@ val targetFiles = arrayListOf(
         "bukkit-plugins/forked/CoreProtect/target/CoreProtect-24.1-SuCraft.jar",
         "bukkit-plugins/forked/CoreProtect"
     ),
-    FileToUpdateByMavenPackage(
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/PermissionsBukkit.jar",
-        "bukkit-plugins/forked/PermissionsBukkit/target/bukkit-permissions-2.5-SuCraft.jar",
-        "bukkit-plugins/forked/PermissionsBukkit"
+        "bukkit-plugins/forked/PermissionsBukkit/build/libs/bukkit-permissions-2.5-SuCraft.jar",
+        ":plugins:permissions-bukkit:jar"
+    ),
+    FileToUpdateByGradleTask(
+        "minecraft-server/plugins/Suteki.jar",
+        "bukkit-plugins/generation-4/Suteki/build/libs/Suteki-0.3-SNAPSHOT-all.jar",
+        ":plugins:Suteki:shadowJar"
     ),
     FileToUpdateByGradleTask(
         "minecraft-server/plugins/Sushi.jar",
@@ -298,10 +303,22 @@ val targetFiles = arrayListOf(
         "2ec8936c4e8ae515be3a193fe55db654f3c6f4bc40f434df515bd499e069365a"
     ),
     FileToUpdateByDownloading(
+        "minecraft-server/plugins/PacketWrapper.jar",
+        // Check updates at: https://ci.dmulloy2.net/job/PacketWrapper/
+        "https://ci.dmulloy2.net/job/PacketWrapper/71/artifact/PacketWrapper/target/PacketWrapper.jar",
+        "e3250bd7b2701cccefb944177762bac4bfb1dc4520f2eeb6ed096dd15ad0df51"
+    ),
+    FileToUpdateByDownloading(
         "minecraft-server/plugins/PlaceholderAPI.jar",
         // Check updates at: https://github.com/PlaceholderAPI/PlaceholderAPI/releases
         "https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar",
         "fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437"
+    ),
+    FileToUpdateByDownloading(
+        "minecraft-server/plugins/ProtocolLib.jar",
+        // Check updates at: https://ci.dmulloy2.net/job/ProtocolLib/
+        "https://ci.dmulloy2.net/job/ProtocolLib/779/artifact/build/libs/ProtocolLib.jar",
+        "aa35fdddb288c0d76838605e5af8d5f86fd90af85c4835212158ef0c0ce8ce5c"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/SeeU.jar",

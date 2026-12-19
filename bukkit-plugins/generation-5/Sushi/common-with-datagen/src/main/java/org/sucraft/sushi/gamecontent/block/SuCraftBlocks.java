@@ -577,7 +577,6 @@ public final class SuCraftBlocks {
             ))
             .slab()
             .stairs()
-            .stoneWall()
             .propertiesFinalizer(SuCraftBlocks::finalizeFlintBlockProperties)
             .build();
 

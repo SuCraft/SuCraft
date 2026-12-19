@@ -1,0 +1,8 @@
+name: MartijnsUtils
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.util.minecraft.wrapper.main.MartijnsUtilsWrapperPlugin
+depend: [Suteki]
+softdepend: [LWC, WorldGuard, Multiverse-Core, SkinsRestorer, CoreProtect]

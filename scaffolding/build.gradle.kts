@@ -279,6 +279,11 @@ val targetFiles = arrayListOf(
         ":plugins:IdealVanish:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsUtils.jar",
+        "bukkit-plugins/generation-3/MartijnsUtils/WrapperPlugin/build/libs/MartijnsUtilsWrapper-x.3.0-SNAPSHOT-all.jar",
+        ":plugins:MartijnsutilsWrapper:shadowJar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/Suteki.jar",
         "bukkit-plugins/generation-4/Suteki/build/libs/Suteki-0.3-SNAPSHOT-all.jar",
         ":plugins:Suteki:shadowJar"

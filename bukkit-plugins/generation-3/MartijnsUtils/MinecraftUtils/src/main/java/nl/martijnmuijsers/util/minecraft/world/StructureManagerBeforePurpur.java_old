@@ -1,0 +1,1437 @@
+package nl.martijnmuijsers.util.minecraft.world;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
+import org.bukkit.Location;
+import org.bukkit.StructureType;
+import org.bukkit.World;
+import org.bukkit.World.Environment;
+import org.bukkit.block.Biome;
+import org.bukkit.craftbukkit.v1_16_R3.CraftChunk;
+import org.bukkit.entity.Entity;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.world.ChunkLoadEvent;
+import org.bukkit.event.world.ChunkUnloadEvent;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.BoundingBox;
+import org.bukkit.util.Vector;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Value;
+import net.minecraft.server.v1_16_R3.NBTTagCompound;
+import net.minecraft.server.v1_16_R3.StructureBoundingBox;
+import net.minecraft.server.v1_16_R3.StructureGenerator;
+import net.minecraft.server.v1_16_R3.StructurePiece;
+import net.minecraft.server.v1_16_R3.StructureStart;
+import nl.martijnmuijsers.util.collection.Pair;
+import nl.martijnmuijsers.util.collection.Wrapper;
+import nl.martijnmuijsers.util.math.MathUtils;
+import nl.martijnmuijsers.util.minecraft.log.Logger;
+import nl.martijnmuijsers.util.minecraft.plugin.dependent.BasePluginDependent;
+import nl.martijnmuijsers.util.minecraft.world.StructureManagerBeforePurpur.ChunkCoordinatesForStructures.ChunkCoordinatesSearchCenter;
+import nl.martijnmuijsers.util.minecraft.world.StructureManagerBeforePurpur.ChunkCoordinatesForStructures.ChunkCoordinatesWithinDistanceIterator;
+
+public final class StructureManagerBeforePurpur extends BasePluginDependent implements Listener {
+	
+	private static @Nullable StructureManagerBeforePurpur instance;
+	public static @NotNull StructureManagerBeforePurpur instance() {
+		if (instance == null) {
+			instance = new StructureManagerBeforePurpur();
+		}
+		return instance;
+	}
+	
+	@Value@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+	public static class ChunkCoordinatesForStructures {
+		
+		@NotNull String worldName;
+		int x, z;
+		
+		public Optional<Chunk> getOptionalBukkitChunk() {
+			return getOptionalWorld().map(world -> world.getChunkAt(x, z));
+		}
+		
+		public Optional<Chunk> getOptionalBukkitChunkIfLoaded() {
+			return getOptionalWorld().flatMap(world -> world.isChunkLoaded(x, z) ? Optional.of(world.getChunkAt(x, z)) : Optional.empty());
+		}
+		
+		public @NotNull Chunk getBukkitChunk() throws WorldDoesNotExistException {
+			return getWorld().getChunkAt(x, z);
+		}
+		
+		public @NotNull Optional<World> getOptionalWorld() {
+			return Optional.ofNullable(Bukkit.getWorld(worldName));
+		}
+		
+		public @NotNull World getWorld() throws WorldDoesNotExistException {
+			@Nullable World world = Bukkit.getWorld(worldName);
+			if (world == null) {
+				throw new WorldDoesNotExistException("A world with the name '" + worldName + "' does not exist");
+			}
+			return world;
+		}
+		
+		public boolean isInWorld(@NotNull World world) {
+			return world.getName().equals(worldName);
+		}
+		
+		public @NotNull ChunkCoordinatesForStructures getRelative(int relativeChunkX, int relativeChunkZ) {
+			return getForChunkCoordinates(worldName, x + relativeChunkX, z + relativeChunkZ);
+		}
+		
+		@Override
+		public String toString() {
+			return "{ " + worldName + ": " + x + " , " + z + " }";
+		}
+		
+		public static @NotNull ChunkCoordinatesForStructures getForChunkCoordinates(@NotNull String worldName, int chunkX, int chunkZ) {
+			return new ChunkCoordinatesForStructures(worldName, chunkX, chunkZ);
+		}
+		
+		public static @NotNull ChunkCoordinatesForStructures getForChunkCoordinates(@NotNull World world, int chunkX, int chunkZ) {
+			return new ChunkCoordinatesForStructures(world.getName(), chunkX, chunkZ);
+		}
+		
+		public static @NotNull ChunkCoordinatesForStructures get(@NotNull Chunk chunk) {
+			return getForChunkCoordinates(chunk.getWorld().getName(), chunk.getX(), chunk.getZ());
+		}
+		
+		public static @NotNull ChunkCoordinatesForStructures getForBlockCoordinates(@NotNull String worldName, int blockX, int blockZ) {
+			return getForChunkCoordinates(worldName, blockX >> 4, blockZ >> 4);
+		}
+		
+		public static @NotNull ChunkCoordinatesForStructures getForBlockCoordinates(@NotNull World world, int blockX, int blockZ) {
+			return getForBlockCoordinates(world.getName(), blockX, blockZ);
+		}
+		
+		public static @NotNull Iterable<ChunkCoordinatesForStructures> fromTo(@NotNull ChunkCoordinatesForStructures from, @NotNull ChunkCoordinatesForStructures to) {
+			if (!from.getWorldName().equals(to.getWorldName())) {
+				throw new IllegalArgumentException("Called ChunkCoordinatesForStructures.fromTo(from, to) with from and to having different worlds");
+			}
+			return () -> new Iterator<ChunkCoordinatesForStructures>() {
+				
+				public static final int maxIterations = 1000;
+				
+				int x = from.getX();
+				int z = from.getZ();
+				
+				int iterations = 0;
+				
+				private boolean isInvalidSize() {
+					long size = Math.abs((((long) from.getX())-((long) to.getX())+1)*(((long) from.getZ())-((long) to.getZ())+1));
+					return size > maxIterations;
+				}
+				
+				@Override
+				public boolean hasNext() {
+					if (isInvalidSize()) {
+						System.out.println("Called ChunkCoordinatesForStructures.fromTo().iterator().hasNext() with an invalid size: " + from + " -> " + to + ", printing stack trace:");
+						new IllegalStateException().printStackTrace();
+						return false;
+					}
+					if (iterations >= maxIterations) {
+						System.out.println("Called ChunkCoordinatesForStructures.fromTo().iterator().hasNext() with too many iterations already done: " + from + " -> " + to + ", printing stack trace:");
+						new IllegalStateException().printStackTrace();
+						return false;
+					}
+					return (from.getZ() < to.getZ()) ? z <= to.getZ() : z >= to.getZ();
+				}
+				
+				@Override
+				public @NotNull ChunkCoordinatesForStructures next() throws IllegalStateException {
+					if (!hasNext()) {
+						throw new IllegalStateException("Called ChunkCoordinatesForStructures.fromTo().iterator().next() when hasNext() was false");
+					}
+					iterations++;
+					@NotNull ChunkCoordinatesForStructures next = ChunkCoordinatesForStructures.getForChunkCoordinates(from.getWorldName(), x, z);
+					boolean wrappedX = false;
+					if (from.getX() < to.getX()) {
+						x++;
+						if (x > to.getX()) {
+							x = from.getX();
+							wrappedX = true;
+						}
+					} else {
+						x--;
+						if (x < to.getX()) {
+							x = from.getX();
+							wrappedX = true;
+						}
+					}
+					if (wrappedX) {
+						if (from.getZ() < to.getZ()) {
+							z++;
+						} else {
+							z--;
+						}
+					}
+					return next;
+				}
+				
+			};
+			
+		}
+		
+		@Value@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+		public static class ChunkCoordinatesSearchCenter {
+			
+			@NotNull World world;
+			@NotNull BoundingBox boundingBox;
+			
+			public double getMinX() {
+				return boundingBox.getMinX();
+			}
+			
+			public double getMinY() {
+				return boundingBox.getMinY();
+			}
+			
+			public double getMinZ() {
+				return boundingBox.getMinZ();
+			}
+			
+			public double getMaxX() {
+				return boundingBox.getMaxX();
+			}
+			
+			public double getMaxY() {
+				return boundingBox.getMaxY();
+			}
+			
+			public double getMaxZ() {
+				return boundingBox.getMaxZ();
+			}
+			
+			public @NotNull Vector getCenter() {
+				return boundingBox.getCenter();
+			}
+			
+			public double getDistance(@NotNull MartijnsStructurePiece piece) {
+				return getDistance(piece.getBoundingBox());
+			}
+			
+			public double getDistance(@SuppressWarnings("hiding") @NotNull MartijnsStructureBoundingBox boundingBox) {
+				return boundingBox.getDistance(this.boundingBox);
+			}
+			
+			public static @NotNull ChunkCoordinatesSearchCenter get(@NotNull World world, @NotNull BoundingBox boundingBox) {
+				return new ChunkCoordinatesSearchCenter(world, boundingBox);
+			}
+			
+			public static @NotNull ChunkCoordinatesSearchCenter get(@NotNull Entity entity) {
+				return new ChunkCoordinatesSearchCenter(entity.getWorld(), entity.getBoundingBox());
+			}
+			
+			public static @NotNull ChunkCoordinatesSearchCenter get(@NotNull World world, double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
+				return get(world, new BoundingBox(minX, minY, minZ, maxX, maxY, maxZ));
+			}
+			
+			public static @NotNull ChunkCoordinatesSearchCenter get(@NotNull World world, @NotNull Vector vector) {
+				return get(world, vector.getX(), vector.getY(), vector.getZ(), vector.getX(), vector.getY(), vector.getZ());
+			}
+			
+			public static @NotNull ChunkCoordinatesSearchCenter get(@NotNull Location location) {
+				return get(location.getWorld(), location.clone().toVector());
+			}
+			
+			public static @NotNull ChunkCoordinatesSearchCenter get(@NotNull World world, @NotNull MartijnsStructureBoundingBox boundingBox) {
+				return get(world, boundingBox.getFloatingPointMinX(), boundingBox.getFloatingPointMinY(), boundingBox.getFloatingPointMinZ(), boundingBox.getFloatingPointMaxX(), boundingBox.getFloatingPointMaxY(), boundingBox.getFloatingPointMaxZ());
+			}
+			
+			public static @NotNull ChunkCoordinatesSearchCenter get(@NotNull MartijnsStructure structure) throws WorldDoesNotExistException {
+				return get(structure.getWorld(), structure.getBoundingBox());
+			}
+			
+			public static @NotNull ChunkCoordinatesSearchCenter get(@NotNull MartijnsStructurePiece structurePiece) throws WorldDoesNotExistException {
+				return get(structurePiece.getWorld(), structurePiece.getBoundingBox());
+			}
+			
+		}
+		
+		@Value@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
+		public static class ChunkCoordinatesWithinDistanceIterable implements Iterable<ChunkCoordinatesForStructures> {
+			
+			@NotNull ChunkCoordinatesSearchCenter center;
+			double distance;
+			boolean enforceDistance;
+			
+			@Override
+			public @NotNull ChunkCoordinatesWithinDistanceIterator iterator() {
+				return new ChunkCoordinatesWithinDistanceIterator(this);
+			}
+			
+		}
+		
+		@Getter
+		public static class ChunkCoordinatesWithinDistanceIterator implements Iterator<ChunkCoordinatesForStructures> {
+			
+			public static final boolean debug = false;
+			public static final int maxIterations = 10000;
+			
+			private static final int[][] directions = {
+					{0, 1},
+					{-1, 0},
+					{0, -1},
+					{1, 0}
+			};
+			
+			private final @NotNull ChunkCoordinatesWithinDistanceIterable iterable;
+			private final @NotNull ChunkCoordinatesForStructures firstChunk;
+			private final @NotNull ChunkCoordinatesForStructures minChunk;
+			private final @NotNull ChunkCoordinatesForStructures maxChunk;
+			private int relativeChunkX = 0, relativeChunkZ = 0;
+			private int directionI = 0;
+			private int movedIntoDirection = 0;
+			private int directionMoveTarget = 1;
+			private boolean isFirstForMoveTarget = true;
+			private boolean foundAtLeastOneValidInCurrentDirection = true;
+			
+			private int iterations = 0;
+			
+			ChunkCoordinatesWithinDistanceIterator(@NotNull ChunkCoordinatesWithinDistanceIterable iterable) {
+				this.iterable = iterable;
+				ChunkCoordinatesSearchCenter center = iterable.getCenter();
+				this.firstChunk = ChunkCoordinatesForStructures.getForBlockCoordinates(center.getWorld(), center.getCenter().getBlockX(), center.getCenter().getBlockZ());
+				this.minChunk = ChunkCoordinatesForStructures.getForBlockCoordinates(center.getWorld(), (int) Math.floor(center.getMinX() - iterable.getDistance()), (int) Math.floor(center.getMinZ() - iterable.getDistance()));
+				this.maxChunk = ChunkCoordinatesForStructures.getForBlockCoordinates(center.getWorld(), (int) Math.floor(center.getMaxX() + iterable.getDistance()), (int) Math.floor(center.getMaxZ() + iterable.getDistance()));
+				if (debug) {
+					System.out.println("Created search for " + center.getCenter() + " over distance " + iterable.getDistance() + ":");
+					System.out.println("* first chunk = " + firstChunk);
+					System.out.println("* min chunk = " + minChunk);
+					System.out.println("* max chunk = " + maxChunk);
+				}
+			}
+			
+			@Override
+			public boolean hasNext() {
+				if (debug) {
+					System.out.println("Checking if has next...");
+				}
+				if (iterations >= maxIterations) {
+					System.out.println("Called ChunkCoordinatesWithinDistanceIterator.hasNext() with too many iterations already done: " + iterable.getCenter() + " -> " + iterable.getDistance() + ", printing stack trace:");
+					new IllegalStateException().printStackTrace();
+					return false;
+				}
+				boolean hasNext = canStillGiveLocationWithinRange(iterable.getDistance());
+				if (debug) {
+					System.out.println("Has next: " + hasNext);
+				}
+				return hasNext;
+			}
+			
+			@Override
+			public @NotNull ChunkCoordinatesForStructures next() {
+				iterations++;
+				ChunkCoordinatesForStructures toReturn = firstChunk.getRelative(relativeChunkX, relativeChunkZ);
+				if (debug) {
+					System.out.println("Prepared next to return: " + toReturn);
+				}
+				goToNextRelativePosition();
+				if (debug) {
+					System.out.println("Returning earlier prepared next: " + toReturn);
+				}
+				return toReturn;
+			}
+			
+			private boolean isCurrentPositionOutsideOfChunkRange() {
+				int currentChunkX = firstChunk.getX() + relativeChunkX;
+				int currentChunkZ = firstChunk.getZ() + relativeChunkZ;
+				return currentChunkX < minChunk.getX() || currentChunkZ < minChunk.getZ() || currentChunkX > maxChunk.getX() || currentChunkZ > maxChunk.getZ();
+			}
+			
+			private void goToNextDirection() {
+				if (debug) {
+					System.out.println("Going going to next direction:");
+					printPositionState();
+				}
+				directionI++;
+				if (directionI == 4) {
+					directionI = 0;
+				}
+				movedIntoDirection = 0;
+				if (isFirstForMoveTarget) {
+					isFirstForMoveTarget = false;
+				} else {
+					directionMoveTarget++;
+					isFirstForMoveTarget = true;
+				}
+				foundAtLeastOneValidInCurrentDirection = !isCurrentPositionOutsideOfChunkRange();
+				if (debug) {
+					System.out.println("After going to next direction:");
+					printPositionState();
+				}
+			}
+			
+			private void goToNextRelativePosition() {
+				
+				if (debug) {
+					System.out.println("Before going to next relative position:");
+					printPositionState();
+				}
+				
+				while (true) {
+				
+					if (!hasNext()) {
+						return;
+					}
+					
+					relativeChunkX += directions[directionI][0];
+					relativeChunkZ += directions[directionI][1];
+					movedIntoDirection++;
+					
+					if (foundAtLeastOneValidInCurrentDirection && isCurrentPositionOutsideOfChunkRange()) {
+						goToNextDirection();
+						continue;
+					}
+					if (movedIntoDirection >= directionMoveTarget) {
+						goToNextDirection();
+					}
+					
+					break;
+					
+				}
+				
+				if (debug) {
+					System.out.println("After going to next relative position:");
+					printPositionState();
+				}
+				
+			}
+			
+			private void printPositionState() {
+				System.out.println("* relativeChunkX = " + relativeChunkX);
+				System.out.println("* relativeChunkZ = " + relativeChunkZ);
+				System.out.println("* directionI = " + directionI);
+				System.out.println("* movedIntoDirection = " + movedIntoDirection);
+				System.out.println("* directionMoveTarget = " + directionMoveTarget);
+				System.out.println("* isFirstForMoveTarget = " + isFirstForMoveTarget);
+				System.out.println("* foundAtLeastOneValidInCurrentDirection = " + foundAtLeastOneValidInCurrentDirection);
+			}
+			
+			public boolean canStillGiveLocationWithinRange(double distance) {
+				if (relativeChunkX == 0 && relativeChunkZ == 0) {
+					return true;
+				}
+				int distanceOfMovementFromFirstChunkInBlocks = 16 * Math.max(0, Math.max(Math.abs(relativeChunkX) - 1, Math.abs(relativeChunkZ) - 1));
+				if (iterable.getCenter().getMinX() - distance <= firstChunk.getX() * 16 - distanceOfMovementFromFirstChunkInBlocks) {
+					return true;
+				}
+				if (iterable.getCenter().getMinZ() - distance <= firstChunk.getZ() * 16 - distanceOfMovementFromFirstChunkInBlocks) {
+					return true;
+				}
+				if (iterable.getCenter().getMaxX() + distance >= (firstChunk.getX() + 1) * 16 + distanceOfMovementFromFirstChunkInBlocks) {
+					return true;
+				}
+				if (iterable.getCenter().getMaxZ() + distance >= (firstChunk.getZ() + 1) * 16 + distanceOfMovementFromFirstChunkInBlocks) {
+					return true;
+				}
+				return false;
+			}
+			
+		}
+		
+		public static @NotNull ChunkCoordinatesWithinDistanceIterable withinBlockDistance(ChunkCoordinatesSearchCenter center, double distance, boolean enforceDistance) {
+			return new ChunkCoordinatesWithinDistanceIterable(center, distance, enforceDistance);
+		}
+		
+	}
+	
+	@Value
+	public static class MartijnsStructureBoundingBox {
+		
+		// Note that this is (probably) originally intended to be inclusive block coordinates, so 1 must be added to max coordinates to get a correct floating-point bounding box
+		int minX, minY, minZ, maxX, maxY, maxZ;
+		
+		public double getFloatingPointMinX() {
+			return minX;
+		}
+		
+		public double getFloatingPointMinY() {
+			return minY;
+		}
+		
+		public double getFloatingPointMinZ() {
+			return minZ;
+		}
+		
+		public double getFloatingPointMaxX() {
+			return maxX + 1;
+		}
+		
+		public double getFloatingPointMaxY() {
+			return maxY + 1;
+		}
+		
+		public double getFloatingPointMaxZ() {
+			return maxZ + 1;
+		}
+		
+		public boolean isValid() {
+			for (int coordinate : new int[] {minX, minY, minZ, maxX, maxY, maxZ}) {
+				if (coordinate >= 134217727 || coordinate <= -134217727) {
+					return false;
+				}
+			}
+			return true;
+		}
+		
+		public static @NotNull MartijnsStructureBoundingBox get(StructureBoundingBox boundingBox) {
+			return new MartijnsStructureBoundingBox(boundingBox.a, boundingBox.b, boundingBox.c, boundingBox.d, boundingBox.e, boundingBox.f);
+		}
+		
+		public double getDistance(double otherMinX, double otherMinY, double otherMinZ, double otherMaxX, double otherMaxY, double otherMaxZ) {
+			double dx = Math.max(0, Math.max(getFloatingPointMinX() - otherMaxX, otherMinX - getFloatingPointMaxX()));
+			double dy = Math.max(0, Math.max(getFloatingPointMinY() - otherMaxY, otherMinY - getFloatingPointMaxY()));
+			double dz = Math.max(0, Math.max(getFloatingPointMinZ() - otherMaxZ, otherMinZ - getFloatingPointMaxZ()));
+			return Math.sqrt(dx*dx+dy*dy+dz*dz);
+		}
+		
+		public double getDistance(@NotNull MartijnsStructureBoundingBox other) {
+			return getDistance(other.getFloatingPointMinX(), other.getFloatingPointMinY(), other.getFloatingPointMinZ(), other.getFloatingPointMaxX(), other.getFloatingPointMaxY() + 1, other.getFloatingPointMaxZ() + 1);
+		}
+		
+		public double getDistance(@NotNull Vector vector) {
+			return getDistance(vector.getX(), vector.getY(), vector.getZ(), vector.getX(), vector.getY(), vector.getZ());
+		}
+		
+		public double getDistance(@NotNull Location location) {
+			return getDistance(location.clone().toVector());
+		}
+		
+		public double getDistance(@NotNull BoundingBox boundingBox) {
+			return getDistance(boundingBox.getMinX(), boundingBox.getMinY(), boundingBox.getMinZ(), boundingBox.getMaxX(), boundingBox.getMaxY(), boundingBox.getMaxZ());
+		}
+		
+		public double getDistance(@NotNull Entity entity) {
+			return getDistance(entity.getBoundingBox());
+		}
+		
+		public boolean overlaps(@NotNull MartijnsStructureBoundingBox other) {
+			return getDistance(other) < MathUtils.epsilon;
+		}
+		
+		public boolean contains(@NotNull Vector vector) {
+			return getDistance(vector) < MathUtils.epsilon;
+		}
+		
+		public boolean contains(@NotNull Location location) {
+			return getDistance(location) < MathUtils.epsilon;
+		}
+		
+		public boolean overlaps(@NotNull BoundingBox boundingBox) {
+			return getDistance(boundingBox) < MathUtils.epsilon;
+		}
+		
+		public boolean overlaps(@NotNull Entity entity) {
+			return getDistance(entity) < MathUtils.epsilon;
+		}
+		
+		public int getXLengthInBlocks() {
+			return maxX + 1 - minX;
+		}
+		
+		public int getYLengthInBlocks() {
+			return maxY + 1 - minY;
+		}
+		
+		public int getZLengthInBlocks() {
+			return maxZ + 1 - minZ;
+		}
+		
+		public double getDiagonalLength() {
+			long xLength = getXLengthInBlocks();
+			long yLength = getYLengthInBlocks();
+			long zLength = getZLengthInBlocks();
+			return Math.sqrt(xLength*xLength + yLength*yLength + zLength*zLength);
+		}
+		
+	}
+	
+	@Value
+	public static class MartijnsStructure {
+		
+		@NotNull ChunkCoordinatesForStructures chunk;
+		@NotNull StructureType type;
+		
+		transient @NotNull MartijnsStructureBoundingBox boundingBox;
+		
+		transient @NotNull List<@NotNull MartijnsStructurePiece> pieces = new ArrayList<>();
+		
+		public @NotNull Optional<String> getTemplateName() {
+			return pieces.stream().flatMap(piece -> piece.getStructureTemplateName().stream()).findFirst();
+		}
+		
+		public @NotNull String getWorldName() {
+			return chunk.getWorldName();
+		}
+		
+		public @Nullable Biome getOriginalBiome() {
+			Chunk bukkitChunk = getOptionalBukkitChunk().orElse(null);
+			if (bukkitChunk == null) {
+				return null;
+			}
+			int y = (boundingBox.getMinY() + boundingBox.getMaxY()) / 2;
+			return bukkitChunk.getBlock(0, y, 0).getBiome();
+		}
+		
+		public @NotNull Optional<Chunk> getOptionalBukkitChunk() {
+			return chunk.getOptionalBukkitChunk();
+		}
+		
+		public @NotNull Optional<Chunk> getOptionalBukkitChunkIfLoaded() {
+			return chunk.getOptionalBukkitChunkIfLoaded();
+		}
+		
+		public @NotNull Chunk getBukkitChunk() throws WorldDoesNotExistException {
+			return chunk.getBukkitChunk();
+		}
+		
+		public @NotNull Optional<World> getOptionalWorld() {
+			return chunk.getOptionalWorld();
+		}
+		
+		public @NotNull World getWorld() throws WorldDoesNotExistException {
+			return chunk.getWorld();
+		}
+		
+		public boolean isInWorld(@NotNull World world) {
+			return chunk.isInWorld(world);
+		}
+		
+		public @NotNull Optional<Double> getDistanceAsAWhole(@NotNull MartijnsStructurePiece otherPiece) {
+			return getWorldName().equals(otherPiece.getWorldName()) ? Optional.of(boundingBox.getDistance(otherPiece.getBoundingBox())) : Optional.empty();
+		}
+		
+		public @NotNull Optional<Double> getDistanceAsAWhole(@NotNull MartijnsStructure other) {
+			return getWorldName().equals(other.getWorldName()) ? Optional.of(boundingBox.getDistance(other.getBoundingBox())) : Optional.empty();
+		}
+		
+		public @NotNull Optional<Double> getDistanceAsAWhole(@NotNull Location location) {
+			return isInWorld(location.getWorld()) ? Optional.of(boundingBox.getDistance(location)) : Optional.empty();
+		}
+		
+		public @NotNull Optional<Double> getDistanceAsAWhole(@NotNull Entity entity) {
+			return isInWorld(entity.getWorld()) ? Optional.of(boundingBox.getDistance(entity)) : Optional.empty();
+		}
+		
+		public boolean overlapsAsAWhole(@NotNull MartijnsStructure other) {
+			return getDistanceAsAWhole(other).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public boolean overlapsAsAWhole(@NotNull MartijnsStructurePiece otherPiece) {
+			return getDistanceAsAWhole(otherPiece).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public boolean containsAsAWhole(@NotNull Location location) {
+			return getDistanceAsAWhole(location).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public boolean overlapsAsAWhole(@NotNull Entity entity) {
+			return getDistanceAsAWhole(entity).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public @NotNull Optional<Double> getDistancePiecewise(@NotNull MartijnsStructurePiece otherPiece) {
+			return getWorldName().equals(otherPiece.getWorldName()) ? pieces.stream().map(piece -> piece.getDistance(otherPiece).get()).min(Double::compare) : Optional.empty();
+		}
+		
+		public @NotNull Optional<Double> getDistancePiecewise(@NotNull MartijnsStructure other) {
+			return getWorldName().equals(other.getWorldName()) ? pieces.stream().map(piece -> other.getDistancePiecewise(piece).get()).min(Double::compare) : Optional.empty();
+		}
+		
+		public @NotNull Optional<Double> getDistancePiecewise(@NotNull Location location) {
+			return isInWorld(location.getWorld()) ? pieces.stream().map(piece -> piece.getDistance(location).get()).min(Double::compare) : Optional.empty();
+		}
+		
+		public @NotNull Optional<Double> getDistancePiecewise(@NotNull Entity entity) {
+			return isInWorld(entity.getWorld()) ? pieces.stream().map(piece -> piece.getDistance(entity).get()).min(Double::compare) : Optional.empty();
+		}
+		
+		public boolean overlapsPiecewise(@NotNull MartijnsStructurePiece otherPiece) {
+			return getDistancePiecewise(otherPiece).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public boolean overlapsPiecewise(@NotNull MartijnsStructure other) {
+			return getDistancePiecewise(other).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public boolean containsPiecewise(@NotNull Location location) {
+			return getDistancePiecewise(location).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public boolean overlapPiecewise(@NotNull Entity entity) {
+			return getDistancePiecewise(entity).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+	}
+	
+	@Value
+	public static class MartijnsStructurePiece {
+		
+		@NotNull MartijnsStructure parent;
+		int indexInParentList;
+		
+		transient @NotNull MartijnsStructureBoundingBox boundingBox;
+		transient Optional<String> structureTemplateName;
+		transient Optional<String> name;
+		transient Optional<String> fullNBTString;
+		
+		public boolean hasName(@SuppressWarnings("hiding") @NotNull String name) {
+			return this.name.isPresent() && this.name.get().equals(name);
+		}
+		
+		public boolean hasStructureTemplateName(@SuppressWarnings("hiding") @NotNull String structureTemplateName) {
+			return this.structureTemplateName.isPresent() && this.structureTemplateName.get().equals(structureTemplateName);
+		}
+		
+		public @NotNull String getWorldName() {
+			return parent.getWorldName();
+		}
+		
+		public @NotNull World getWorld() throws WorldDoesNotExistException {
+			return parent.getWorld();
+		}
+		
+		public boolean isInWorld(@NotNull World world) {
+			return parent.isInWorld(world);
+		}
+		
+		public @NotNull Iterable<@NotNull ChunkCoordinatesForStructures> getContainingChunks() {
+			return ChunkCoordinatesForStructures.fromTo(ChunkCoordinatesForStructures.getForBlockCoordinates(parent.getChunk().getWorldName(), boundingBox.getMinX(), boundingBox.getMinZ()), ChunkCoordinatesForStructures.getForBlockCoordinates(parent.getChunk().getWorldName(), boundingBox.getMaxX(), boundingBox.getMaxZ()));
+		}
+		
+		public @NotNull Optional<Double> getDistance(@NotNull MartijnsStructurePiece other) {
+			return getWorldName().equals(other.getWorldName()) ? Optional.of(boundingBox.getDistance(other.getBoundingBox())) : Optional.empty();
+		}
+		
+		public @NotNull Optional<Double> getDistance(@NotNull Location location) {
+			return isInWorld(location.getWorld()) ? Optional.of(boundingBox.getDistance(location)) : Optional.empty();
+		}
+		
+		public @NotNull Optional<Double> getDistance(@NotNull Entity entity) {
+			return isInWorld(entity.getWorld()) ? Optional.of(boundingBox.getDistance(entity)) : Optional.empty();
+		}
+		
+		public boolean overlaps(@NotNull MartijnsStructurePiece other) {
+			return getDistance(other).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public boolean contains(@NotNull Location location) {
+			return getDistance(location).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+		public boolean overlaps(@NotNull Entity entity) {
+			return getDistance(entity).map(distance -> distance < MathUtils.epsilon).orElse(false);
+		}
+		
+	}
+	
+	final @NotNull Logger logger;
+	
+	private StructureManagerBeforePurpur() {
+		super();
+		logger = new Logger(getBasePlugin(), "Structures");
+		logger.info(Logger.initializingText);
+		logger.info(Logger.registeringEventsText);
+		this.getBasePlugin().registerEvents(this);
+		logger.info(Logger.schedulingTasksText);
+		if (logger.debugEnabled()) {
+			final Logger structureStatusLogger = new Logger(logger, "Status");
+			new BukkitRunnable() {
+				
+				@Override
+				public void run() {
+					if (!Bukkit.getOnlinePlayers().isEmpty()) {
+						int chunksProcessed = chunkToTypeToStartingStructure.size();
+						long chunksProcessedWithStructureStart = chunkToTypeToStartingStructure.values().stream().filter(map -> map.values().stream().filter(structure -> !structure.getPieces().isEmpty()).count() > 0).count();
+						int chunksProcessedWithStructurePieces = chunkToTypeToStructurePieceList.size();
+						long structuresProcessed = chunkToTypeToStartingStructure.values().stream().map(map -> map.values().stream().filter(structure -> !structure.getPieces().isEmpty()).count()).reduce(Long::sum).orElse(0L);
+						int structurePiecesProcessed = chunkToTypeToStartingStructure.values().stream().flatMap(map -> map.values().stream()).map(structure -> structure.getPieces().size()).reduce(Integer::sum).orElse(0);
+						int structurePieceContainingChunksProcessed = chunkToTypeToStructurePieceList.values().stream().flatMap(map -> map.values().stream()).map(list -> list.size()).reduce(Integer::sum).orElse(0);
+						structureStatusLogger.info("Chunks: " + chunksProcessed + " | Chunks with structure start: " + chunksProcessedWithStructureStart + " | Chunks with structure pieces: " + chunksProcessedWithStructurePieces + " | Structures: " + structuresProcessed + " | Structure pieces: " + structurePiecesProcessed + " | Structure piece and containing chunk pairs: " + structurePieceContainingChunksProcessed);
+					}
+				}
+				
+			}.runTaskTimer(getBasePlugin(), printStructuresInMemoryIntervalInTicks, printStructuresInMemoryIntervalInTicks);
+		}
+	}
+	
+	public static final long printStructuresInMemoryIntervalInTicks = 20 * 120; // 2 minutes
+	
+	public static final long flushUnloadedStructuresIntervalInTicks = 20 * 60; // 1 minute
+	public static final long chunksProcessedToFlushUnloadedStructures = 30000;
+	
+	public static final int perChunkMapInitialCapacity = 20000;
+	public static final int perStructureTypeStructureMapInitialCapacity = 1;
+	public static final int perStructureTypeStructurePieceMapInitialCapacity = 3;
+	public static final int structurePieceListInitialCapacity = 1;
+	
+	final @NotNull Map<ChunkCoordinatesForStructures, Map<StructureType, MartijnsStructure>> chunkToTypeToStartingStructure = new HashMap<>(perChunkMapInitialCapacity);
+	final @NotNull Map<ChunkCoordinatesForStructures, Map<StructureType, List<@NotNull MartijnsStructurePiece>>> chunkToTypeToStructurePieceList = new HashMap<>(perChunkMapInitialCapacity);
+	
+	void executeChunkProcess(@NotNull Chunk chunk) {
+		
+		@NotNull ChunkCoordinatesForStructures chunkCoordinates = ChunkCoordinatesForStructures.get(chunk);
+		
+		synchronized (processAndFlushLock) {
+			
+			@Nullable Map<StructureType, MartijnsStructure> chunk_typeToStartingStructure = chunkToTypeToStartingStructure.get(chunkCoordinates);
+			if (chunk_typeToStartingStructure != null) {
+				logger.warning("Something is wrong: chunk's type to starting structure map was not null while the chunk was marked as not processed");
+			}
+			chunk_typeToStartingStructure = new HashMap<>(perStructureTypeStructureMapInitialCapacity);
+			chunkToTypeToStartingStructure.put(chunkCoordinates, chunk_typeToStartingStructure);
+			
+			try {
+				for (@NotNull StructureType structureType : getAllPotentialStructureTypesForWorld(chunk.getWorld())) {
+					
+					if (chunk_typeToStartingStructure.containsKey(structureType)) {
+						continue;
+					}
+					
+					try {
+						@NotNull Optional<StructureGenerator<?>> optionalStructureGenerator = getGeneratorForType(structureType);
+						if (optionalStructureGenerator.isPresent()) {
+							@NotNull StructureGenerator<?> structureGenerator = optionalStructureGenerator.get();
+							if (chunk instanceof CraftChunk) {
+								@NotNull CraftChunk craftChunk = (CraftChunk) chunk;
+								Map<StructureGenerator<?>, StructureStart<?>> structureStartMap = craftChunk.getHandle().h();
+								if (structureStartMap != null) {
+									StructureStart<?> structureStart = structureStartMap.get(structureGenerator);
+									if (structureStart != null) {
+										
+										StructureBoundingBox structureBoundingBox = structureStart.c();
+										if (structureBoundingBox != null) {
+											
+											@NotNull MartijnsStructureBoundingBox martijnsStructureBoundingBox = MartijnsStructureBoundingBox.get(structureBoundingBox);
+											@NotNull MartijnsStructure martijnsStructure = new MartijnsStructure(chunkCoordinates, structureType, martijnsStructureBoundingBox);
+											
+											try {
+												List<StructurePiece> structurePieces = structureStart.d();
+												if (structurePieces != null) {
+													
+													for (StructurePiece structurePiece : structurePieces) {
+														try {
+															
+															if (structurePiece != null) {
+																String fullNBTString = null;
+																String structureTemplateName = null;
+																String structurePieceName = null;
+																try {
+																	NBTTagCompound structurePieceNBT = structurePiece.f();
+																	if (structurePieceNBT != null) {
+																		
+																		try {
+																			fullNBTString = structurePieceNBT.asString();
+																		} catch (@SuppressWarnings("unused") Exception e) {}
+																		
+																		try {
+																			structureTemplateName = structurePieceNBT.getString("Template");
+																			int colonIndex = structureTemplateName.indexOf(':');
+																			if (colonIndex != -1) {
+																				structureTemplateName = structureTemplateName.substring(colonIndex + 1);
+																			}
+																		} catch (@SuppressWarnings("unused") Exception e) {}
+																		
+																		try {
+																			NBTTagCompound poolElementNBT = structurePieceNBT.getCompound("pool_element");
+																			if (poolElementNBT != null) {
+																				structurePieceName = poolElementNBT.getString("location");
+																				int colonIndex = structurePieceName.indexOf(':');
+																				if (colonIndex != -1) {
+																					structurePieceName = structurePieceName.substring(colonIndex + 1);
+																				}
+																			}
+																		} catch (@SuppressWarnings("unused") Exception e) {}
+																		
+																	}
+																} catch (@SuppressWarnings("unused") Exception e) {}
+																
+																if (structureTemplateName.trim().isEmpty()) {
+																	structureTemplateName = null;
+																}
+																if (structurePieceName.trim().isEmpty()) {
+																	structurePieceName = null;
+																}
+																
+																StructureBoundingBox structurePieceBoundingBox = structurePiece.g();
+																if (structurePieceBoundingBox != null) {
+																	@NotNull MartijnsStructureBoundingBox martijnsStructurePieceBoundingBox = MartijnsStructureBoundingBox.get(structurePieceBoundingBox);
+																	if (martijnsStructurePieceBoundingBox.isValid()) {
+																		@NotNull MartijnsStructurePiece martijnsStructurePiece = new MartijnsStructurePiece(martijnsStructure, martijnsStructure.getPieces().size(), martijnsStructurePieceBoundingBox, Optional.ofNullable(structureTemplateName), Optional.ofNullable(structurePieceName), Optional.ofNullable(fullNBTString));
+																		martijnsStructure.getPieces().add(martijnsStructurePiece);
+																	}
+																}
+															}
+															
+														} catch (@SuppressWarnings("unused") Exception e) {}
+													}
+													
+												}
+											} catch (@SuppressWarnings("unused") Exception e) {}
+											
+											chunk_typeToStartingStructure.put(structureType, martijnsStructure);
+											for (@NotNull MartijnsStructurePiece martijnsStructurePiece : martijnsStructure.getPieces()) {
+												for (@NotNull ChunkCoordinatesForStructures containingChunk : martijnsStructurePiece.getContainingChunks()) {
+													
+													@Nullable Map<StructureType, List<MartijnsStructurePiece>> chunk_typeToStructurePieceList = chunkToTypeToStructurePieceList.get(containingChunk);
+													if (chunk_typeToStructurePieceList == null) {
+														chunk_typeToStructurePieceList = new HashMap<>(perStructureTypeStructurePieceMapInitialCapacity);
+														chunkToTypeToStructurePieceList.put(containingChunk, chunk_typeToStructurePieceList);
+													}
+													
+													@Nullable List<MartijnsStructurePiece> chunk_type_structurePieceList = chunk_typeToStructurePieceList.get(structureType);
+													if (chunk_type_structurePieceList == null) {
+														chunk_type_structurePieceList = new ArrayList<>(structurePieceListInitialCapacity);
+														chunk_typeToStructurePieceList.put(structureType, chunk_type_structurePieceList);
+													}
+													
+													chunk_type_structurePieceList.add(martijnsStructurePiece);
+													
+												}
+											}
+											
+										}
+									}
+								}
+							}
+						}
+						
+					} catch (@SuppressWarnings("unused") Exception e) {}
+					
+				}
+			} catch (@SuppressWarnings("unused") Exception e) {}
+			
+		}
+		
+	}
+	
+	private final @NotNull Object processAndFlushLock = new Object();
+	
+	private final @NotNull Set<@NotNull ChunkCoordinatesForStructures> currentlyLoadedChunks = new HashSet<>();
+	private final @NotNull Set<@NotNull ChunkCoordinatesForStructures> currentlyProcessedChunks = new HashSet<>();
+	
+	public static final int minimumOtherProcessesBeforeChunk = 5;
+	public static final long processChunkIntervalInTicks = 1;
+	public static final int chunkTryProcessBatchSize = 10;
+	public static final int chunkProcessBatchSize = 5;
+	
+	private long processChunkTicker = 0;
+	private final @NotNull LinkedList<@NotNull Pair<@NotNull ChunkCoordinatesForStructures, @NotNull Long>> processChunkQueue = new LinkedList<>();
+	private final @NotNull Set<@NotNull ChunkCoordinatesForStructures> processChunkQueueSet = new HashSet<>();
+	private @Nullable BukkitTask processChunkTask = null;
+	
+	public static final long minimumMillisBeforeFlushCunk = 1000*30;
+	public static final long flushChunkIntervalInTicks = 1;
+	public static final int chunkTryFlushBatchSize = 10;
+	public static final int chunkFlushBatchSize = 5;
+	
+	private long queueFlushChunkIndex = 0;
+	private final @NotNull Map<ChunkCoordinatesForStructures, Long> lastChunkQueueFlushChunkIndex = new HashMap<>();
+	private final @NotNull LinkedList<@NotNull Pair<@NotNull ChunkCoordinatesForStructures, Pair<@NotNull Long, @NotNull Long>>> flushChunkQueue = new LinkedList<>();
+	private @Nullable BukkitTask flushChunkTask = null;
+	
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void onChunkLoad(ChunkLoadEvent event) {
+		synchronized (processAndFlushLock) {
+			
+			@NotNull ChunkCoordinatesForStructures coordinates = ChunkCoordinatesForStructures.get(event.getChunk());
+			
+			currentlyLoadedChunks.add(coordinates);
+			
+			if (processChunkQueueSet.add(coordinates)) {
+				processChunkQueue.addLast(new Pair<>(coordinates, processChunkTicker + minimumOtherProcessesBeforeChunk));
+			}
+			
+			startChunkProcessTaskIfNotStarted();
+			
+		}
+	}
+	
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void onChunkUnload(ChunkUnloadEvent event) {
+		synchronized (processAndFlushLock) {
+			
+			@NotNull ChunkCoordinatesForStructures coordinates = ChunkCoordinatesForStructures.get(event.getChunk());
+			
+			currentlyLoadedChunks.remove(coordinates);
+			
+			long currentTime = System.currentTimeMillis();
+			flushChunkQueue.addLast(new Pair<>(coordinates, new Pair<>(currentTime, queueFlushChunkIndex)));
+			lastChunkQueueFlushChunkIndex.put(coordinates, queueFlushChunkIndex);
+			queueFlushChunkIndex++;
+			
+			startChunkFlushTaskIfNotStarted();
+			
+		}
+	}
+	
+	private void executeChunkQueueProcessStep() {
+		synchronized (processAndFlushLock) {
+		
+			processChunkTicker++;
+			
+			int tries = 0;
+			
+			forBatch: for (int i = 0; i < chunkProcessBatchSize; i++) {
+				
+				ChunkCoordinatesForStructures coordinates = null;
+				
+				while (true) {
+					
+					tries++;
+					if (tries > chunkTryProcessBatchSize) {
+						return;
+					}
+					
+					@Nullable Pair<@NotNull ChunkCoordinatesForStructures, @NotNull Long> queueItem = processChunkQueue.peekFirst();
+					
+					if (queueItem == null) {
+						break forBatch;
+					}
+					if (queueItem.second() > processChunkTicker) {
+						break forBatch;
+					}
+					
+					processChunkQueue.removeFirst();
+					coordinates = queueItem.first();
+					
+					if (!currentlyLoadedChunks.contains(coordinates)) {
+						continue;
+					}
+					if (currentlyProcessedChunks.contains(coordinates)) {
+						continue;
+					}
+					
+					processChunkQueueSet.remove(coordinates);
+					
+					break;
+					
+				}
+				
+				Optional<Chunk> bukkitChunk = coordinates.getOptionalBukkitChunkIfLoaded();//getOptionalBukkitChunk();
+				if (bukkitChunk.isPresent()) {
+					executeChunkProcess(bukkitChunk.get());
+					currentlyProcessedChunks.add(coordinates);
+				}
+				
+			}
+			
+			if (processChunkQueue.isEmpty()) {
+				if (processChunkTask != null) {
+					processChunkTask.cancel();
+					processChunkTask = null;
+				}
+			}
+			
+		}
+	}
+	
+	private void executeChunkQueueFlushStep() {
+		synchronized (processAndFlushLock) {
+			
+			int tries = 0;
+			
+			forBatch: for (int i = 0; i < chunkFlushBatchSize; i++) {
+				
+				ChunkCoordinatesForStructures coordinates = null;
+				
+				while (true) {
+					
+					tries++;
+					if (tries > chunkTryFlushBatchSize) {
+						return;
+					}
+					
+					@Nullable Pair<@NotNull ChunkCoordinatesForStructures, Pair<@NotNull Long, @NotNull Long>> queueItem = flushChunkQueue.peekFirst();
+					
+					if (queueItem == null) {
+						break forBatch;
+					}
+					long timeToFlush = queueItem.second().first() + minimumMillisBeforeFlushCunk;
+					if (System.currentTimeMillis() < timeToFlush) {
+						break forBatch;
+					}
+					
+					flushChunkQueue.removeFirst();
+					coordinates = queueItem.first();
+					
+					long lastUnloadIndex = lastChunkQueueFlushChunkIndex.get(coordinates);
+					if (lastUnloadIndex != queueItem.second().second()) {
+						continue;
+					}
+					
+					if (currentlyLoadedChunks.contains(coordinates)) {
+						continue;
+					}
+					if (!currentlyProcessedChunks.contains(coordinates)) {
+						continue;
+					}
+					
+					lastChunkQueueFlushChunkIndex.remove(coordinates);
+					
+					break;
+					
+				}
+				
+				@Nullable Map<StructureType, MartijnsStructure> chunk_typeToStartingStructure = chunkToTypeToStartingStructure.remove(coordinates);
+				if (chunk_typeToStartingStructure == null) {
+					continue;
+				}
+				
+				for (@NotNull MartijnsStructure structure : chunk_typeToStartingStructure.values()) {
+					for (@NotNull MartijnsStructurePiece structurePiece : structure.getPieces()) {
+						for (@NotNull ChunkCoordinatesForStructures containingChunk : structurePiece.getContainingChunks()) {
+							
+							@Nullable Map<StructureType, List<@NotNull MartijnsStructurePiece>> chunk_typeToStructurePieceList = chunkToTypeToStructurePieceList.get(containingChunk);
+							if (chunk_typeToStructurePieceList == null) {
+								continue;
+							}
+							@Nullable List<@NotNull MartijnsStructurePiece> chunk_type_structurePieceList = chunk_typeToStructurePieceList.get(structure.getType());
+							if (chunk_type_structurePieceList == null) {
+								continue;
+							}
+							
+							chunk_type_structurePieceList.remove(structurePiece);
+							
+							if (chunk_type_structurePieceList.isEmpty()) {
+								chunk_typeToStructurePieceList.remove(structure.getType());
+							}
+							if (chunk_typeToStructurePieceList.isEmpty()) {
+								chunkToTypeToStructurePieceList.remove(containingChunk);
+							}
+							
+						}
+					}
+				}
+				
+				currentlyProcessedChunks.remove(coordinates);
+				
+			}
+			
+			if (flushChunkQueue.isEmpty()) {
+				if (flushChunkTask != null) {
+					flushChunkTask.cancel();
+					flushChunkTask = null;
+				}
+			}
+			
+		}
+	}
+	
+	private void startChunkProcessTaskIfNotStarted() {
+		synchronized (processAndFlushLock) {
+			
+			if (processChunkTask == null || processChunkTask.isCancelled()) {
+				processChunkTask = Bukkit.getScheduler().runTaskTimerAsynchronously(getBasePlugin(), this::executeChunkQueueProcessStep, processChunkIntervalInTicks, processChunkIntervalInTicks);
+			}
+			
+		}
+	}
+	
+	private void startChunkFlushTaskIfNotStarted() {
+		synchronized (processAndFlushLock) {
+			
+			if (flushChunkTask == null || flushChunkTask.isCancelled()) {
+				flushChunkTask = Bukkit.getScheduler().runTaskTimerAsynchronously(getBasePlugin(), this::executeChunkQueueFlushStep, flushChunkIntervalInTicks, flushChunkIntervalInTicks);
+			}
+			
+		}
+	}
+	
+	private static final Map<StructureType, StructureGenerator<?>> generatorForStructureTypeMap = new HashMap<>();
+	static {
+		generatorForStructureTypeMap.put(StructureType.BASTION_REMNANT, StructureGenerator.BASTION_REMNANT);
+		generatorForStructureTypeMap.put(StructureType.BURIED_TREASURE, StructureGenerator.BURIED_TREASURE);
+		generatorForStructureTypeMap.put(StructureType.DESERT_PYRAMID, StructureGenerator.DESERT_PYRAMID);
+		generatorForStructureTypeMap.put(StructureType.END_CITY, StructureGenerator.ENDCITY);
+		generatorForStructureTypeMap.put(StructureType.IGLOO, StructureGenerator.IGLOO);
+		generatorForStructureTypeMap.put(StructureType.JUNGLE_PYRAMID, StructureGenerator.JUNGLE_PYRAMID);
+		generatorForStructureTypeMap.put(StructureType.MINESHAFT, StructureGenerator.MINESHAFT);
+		generatorForStructureTypeMap.put(StructureType.NETHER_FORTRESS, StructureGenerator.FORTRESS);
+		generatorForStructureTypeMap.put(StructureType.NETHER_FOSSIL, StructureGenerator.NETHER_FOSSIL);
+		generatorForStructureTypeMap.put(StructureType.OCEAN_MONUMENT, StructureGenerator.MONUMENT);
+		generatorForStructureTypeMap.put(StructureType.OCEAN_RUIN, StructureGenerator.OCEAN_RUIN);
+		generatorForStructureTypeMap.put(StructureType.PILLAGER_OUTPOST, StructureGenerator.PILLAGER_OUTPOST);
+		generatorForStructureTypeMap.put(StructureType.RUINED_PORTAL, StructureGenerator.RUINED_PORTAL);
+		generatorForStructureTypeMap.put(StructureType.SHIPWRECK, StructureGenerator.SHIPWRECK);
+		generatorForStructureTypeMap.put(StructureType.STRONGHOLD, StructureGenerator.STRONGHOLD);
+		generatorForStructureTypeMap.put(StructureType.SWAMP_HUT, StructureGenerator.SWAMP_HUT);
+		generatorForStructureTypeMap.put(StructureType.VILLAGE, StructureGenerator.VILLAGE);
+		generatorForStructureTypeMap.put(StructureType.WOODLAND_MANSION, StructureGenerator.MANSION);
+	}
+	
+	public static @NotNull Optional<StructureGenerator<?>> getGeneratorForType(@NotNull StructureType type) {
+		return Optional.ofNullable(generatorForStructureTypeMap.get(type));
+	}
+	
+	private static final @NotNull List<@NotNull StructureType>
+	netherAllStructureTypes = Arrays.asList(new StructureType[] {
+			StructureType.BASTION_REMNANT,
+			StructureType.NETHER_FORTRESS,
+			StructureType.NETHER_FOSSIL,
+			StructureType.RUINED_PORTAL
+	}),
+	overworldAllStructureTypes =  Arrays.asList(new StructureType[] {
+			StructureType.BURIED_TREASURE,
+			StructureType.DESERT_PYRAMID,
+			StructureType.IGLOO,
+			StructureType.JUNGLE_PYRAMID,
+			StructureType.MINESHAFT,
+			StructureType.OCEAN_MONUMENT,
+			StructureType.OCEAN_RUIN,
+			StructureType.PILLAGER_OUTPOST,
+			StructureType.RUINED_PORTAL,
+			StructureType.SHIPWRECK,
+			StructureType.STRONGHOLD,
+			StructureType.SWAMP_HUT,
+			StructureType.VILLAGE,
+			StructureType.WOODLAND_MANSION
+	}),
+	endAllStructureTypes = Arrays.asList(new StructureType[] {
+			StructureType.END_CITY
+	});
+	
+	public static @NotNull List<@NotNull StructureType> getAllStructureTypesInEnvironment(@NotNull Environment environment) {
+		switch (environment) {
+		case NETHER:
+			return netherAllStructureTypes;
+		case NORMAL:
+			return overworldAllStructureTypes;
+		case THE_END:
+			return endAllStructureTypes;
+		}
+		return Collections.emptyList();
+	}
+	
+	private static final Map<StructureType, Double> defaultCountAsInsideForStructureTypeDistanceMap = new HashMap<>();
+	static {
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.BASTION_REMNANT, 2d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.BURIED_TREASURE, 5d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.DESERT_PYRAMID, 2d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.END_CITY, 8d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.IGLOO, 2d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.JUNGLE_PYRAMID, 3d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.MINESHAFT, 3d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.NETHER_FORTRESS, 3d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.NETHER_FOSSIL, 4d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.OCEAN_MONUMENT, 2d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.OCEAN_RUIN, 3d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.PILLAGER_OUTPOST, 10d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.RUINED_PORTAL, 12d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.SHIPWRECK, 4d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.STRONGHOLD, 2d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.SWAMP_HUT, 8d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.VILLAGE, 8d);
+		defaultCountAsInsideForStructureTypeDistanceMap.put(StructureType.WOODLAND_MANSION, 5d);
+	}
+	
+	public static double getDefaultCountAsInsideForStructureTypeDistance(@NotNull StructureType structureType) {
+		return defaultCountAsInsideForStructureTypeDistanceMap.getOrDefault(structureType, 2d);
+	}
+	
+	public static @NotNull List<@NotNull StructureType> getAllPotentialStructureTypesForWorld(@NotNull World world) {
+		return getAllStructureTypesInEnvironment(world.getEnvironment());
+	}
+	
+	public static @NotNull List<@NotNull StructureType> getAllPotentialStructureTypesForLocation(@NotNull Location location) {
+		return getAllPotentialStructureTypesForWorld(location.getWorld());
+	}
+	
+	/**
+	 * Processes all structure pieces within the given distance
+	 * @param center The center to search around
+	 * @param distance The floating-point distance to search for from the given search center
+	 * @param optionalStructureType Optionally: a specific structure type to search for
+	 * @param enforceDistance Whether to enforce the distance: if true, only pieces that match the given search distance are processed, while if false, all pieces that are found by the search mechanism based on the search distance (although some may possibly be further away) are processed without much additional time cost
+	 * @param optionalPredicate Optionally: only pieces that fulfill this predicate will be processed
+	 * @param processAndQuitFunction The function to process the found structure pieces (and possibly use information from the chunk iterator), and return whether to quit searching
+	 */
+	public void processStructurePiecesWithinDistance(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Function<@NotNull StructureType, @NotNull Double> distanceForStructureTypeFunction, @NotNull Optional<StructureType> optionalStructureType, boolean enforceDistance, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPredicate, @NotNull BiFunction<@NotNull MartijnsStructurePiece, @NotNull ChunkCoordinatesWithinDistanceIterator, @NotNull Boolean> processAndQuitFunction) {
+		@NotNull Function<@NotNull StructureType, @NotNull Double> distanceWithEpsilonForStructureTypeFunction = distanceForStructureTypeFunction.andThen(distance -> distance + MathUtils.epsilon);
+		double overallDistance = optionalStructureType.isPresent() ? distanceWithEpsilonForStructureTypeFunction.apply(optionalStructureType.get()) : getAllPotentialStructureTypesForWorld(center.getWorld()).stream().map(distanceWithEpsilonForStructureTypeFunction).max(Double::compare).get();
+		@NotNull Set<@NotNull MartijnsStructurePiece> processedStructurePieces = new HashSet<>();
+		@NotNull Predicate<@NotNull MartijnsStructurePiece> predicate = optionalPredicate.orElse(piece -> true);
+		@NotNull ChunkCoordinatesWithinDistanceIterator chunkCoordinatesWithinDistanceIterator = ChunkCoordinatesForStructures.withinBlockDistance(center, overallDistance, enforceDistance).iterator();
+		while (chunkCoordinatesWithinDistanceIterator.hasNext()) {
+			
+			@NotNull ChunkCoordinatesForStructures chunk = chunkCoordinatesWithinDistanceIterator.next();
+			
+			synchronized (processAndFlushLock) {
+				
+				@Nullable Map<StructureType, List<@NotNull MartijnsStructurePiece>> chunk_typeToStructurePieceList = chunkToTypeToStructurePieceList.get(chunk);
+				if (chunk_typeToStructurePieceList == null) {
+					continue;
+				}
+				@NotNull Iterable<@NotNull List<@NotNull MartijnsStructurePiece>> chunk_types_StructurePieceList;
+				if (optionalStructureType.isPresent()) {
+					@Nullable List<@NotNull MartijnsStructurePiece> chunk_type_StructurePieceList = chunk_typeToStructurePieceList.get(optionalStructureType.get());
+					if (chunk_type_StructurePieceList == null) {
+						continue;
+					}
+					chunk_types_StructurePieceList = Collections.singletonList(chunk_type_StructurePieceList);
+				} else {
+					chunk_types_StructurePieceList = chunk_typeToStructurePieceList.values();
+				}
+				for (@NotNull List<@NotNull MartijnsStructurePiece> chunk_type_StructurePieceList : chunk_types_StructurePieceList) {
+					for (@NotNull MartijnsStructurePiece piece : chunk_type_StructurePieceList) {
+						if (predicate.test(piece)) {
+							if (!enforceDistance || center.getDistance(piece) <= distanceWithEpsilonForStructureTypeFunction.apply(piece.getParent().getType())) {
+								if (processedStructurePieces.add(piece)) {
+									if (processAndQuitFunction.apply(piece, chunkCoordinatesWithinDistanceIterator)) {
+										return;
+									}
+								}
+							}
+						}
+					}
+				}
+			
+			}
+			
+		}
+	}
+	
+	public @NotNull Optional<MartijnsStructurePiece> getClosestStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Function<@NotNull StructureType, @NotNull Double> maxSearchDistanceForStructureTypeFunction, @NotNull Optional<StructureType> optionalStructureType, boolean enforceMaxDistance, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPredicate) {
+		@NotNull Wrapper<@Nullable MartijnsStructurePiece> closestPiece = new Wrapper<>();
+		@NotNull Wrapper<@Nullable Double> closestPieceDistance = new Wrapper<>();
+		processStructurePiecesWithinDistance(center, maxSearchDistanceForStructureTypeFunction, optionalStructureType, enforceMaxDistance, optionalPredicate, (piece, iterator) -> {
+			double distance = center.getDistance(piece);
+			if (closestPiece.getValue() == null || distance < closestPieceDistance.getValue()) {
+				closestPiece.setValue(piece);
+				closestPieceDistance.setValue(distance);
+			}
+			return !iterator.canStillGiveLocationWithinRange(closestPieceDistance.getValue());
+		});
+		return Optional.ofNullable(closestPiece.getValue());
+	}
+	
+	public @NotNull Optional<MartijnsStructurePiece> getClosestStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, double maxSearchDistance, @NotNull Optional<StructureType> optionalStructureType, boolean enforceMaxDistance, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPredicate) {
+		return getClosestStructurePiece(center, structureType -> maxSearchDistance, optionalStructureType, enforceMaxDistance, optionalPredicate);
+	}
+	
+	/**
+	 * Does not enforce max search distance
+	 */
+	public @NotNull Optional<MartijnsStructurePiece> getClosestStructurePieceDefault(@NotNull ChunkCoordinatesSearchCenter center, double maxSearchDistance, @NotNull Optional<StructureType> optionalStructureType) {
+		return getClosestStructurePiece(center, maxSearchDistance, optionalStructureType, false, Optional.empty());
+	}
+	
+	/**
+	 * Does not enforce max search distance
+	 */
+	public @NotNull Optional<MartijnsStructurePiece> getClosestStructurePieceDefault(@NotNull ChunkCoordinatesSearchCenter center, double maxSearchDistance) {
+		return getClosestStructurePieceDefault(center, maxSearchDistance, Optional.empty());
+	}
+	
+	public @NotNull Optional<Double> getDistanceToClosestStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Function<@NotNull StructureType, @NotNull Double> maxSearchDistanceForStructureTypeFunction, @NotNull Optional<StructureType> optionalStructureType, boolean enforceMaxDistance, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPredicate) {
+		return getClosestStructurePiece(center, maxSearchDistanceForStructureTypeFunction, optionalStructureType, enforceMaxDistance, optionalPredicate).map(piece -> center.getDistance(piece));
+	}
+	
+	public @NotNull Optional<Double> getDistanceToClosestStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, double maxSearchDistance, @NotNull Optional<StructureType> optionalStructureType, boolean enforceMaxDistance, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPredicate) {
+		return getDistanceToClosestStructurePiece(center, structureType -> maxSearchDistance, optionalStructureType, enforceMaxDistance, optionalPredicate);
+	}
+	
+	/**
+	 * Does not enforce max search distance
+	 */
+	public @NotNull Optional<Double> getDistanceToClosestStructurePieceDefault(@NotNull ChunkCoordinatesSearchCenter center, double maxSearchDistance, @NotNull Optional<StructureType> optionalStructureType) {
+		return getDistanceToClosestStructurePiece(center, structureType -> maxSearchDistance, optionalStructureType, false, Optional.empty());
+	}
+	
+	/**
+	 * Does not enforce max search distance
+	 */
+	public @NotNull Optional<Double> getDistanceToClosestStructurePieceDefault(@NotNull ChunkCoordinatesSearchCenter center, double maxSearchDistance) {
+		return getDistanceToClosestStructurePieceDefault(center,  maxSearchDistance, Optional.empty());
+	}
+	
+	public boolean isNearStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Function<@NotNull StructureType, @NotNull Double> maxDistanceForStructureTypeFunction, @NotNull Optional<StructureType> optionalStructureType, @NotNull Optional<Predicate<MartijnsStructurePiece>> optionalPredicate) {
+		return getClosestStructurePiece(center, maxDistanceForStructureTypeFunction, optionalStructureType, true, optionalPredicate).isPresent();
+	}
+	
+	public boolean isNearStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, double maxDistance, @NotNull Optional<StructureType> optionalStructureType, @NotNull Optional<Predicate<MartijnsStructurePiece>> optionalPredicate) {
+		return isNearStructurePiece(center, structureType -> maxDistance, optionalStructureType, optionalPredicate);
+	}
+	
+	public boolean isNearStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, double maxDistance, @NotNull Optional<StructureType> optionalStructureType) {
+		return isNearStructurePiece(center, maxDistance, optionalStructureType, Optional.empty());
+	}
+	
+	public boolean isNearStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, double maxDistance) {
+		return isNearStructurePiece(center, maxDistance, Optional.empty());
+	}
+	
+	public boolean isInsideStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Optional<StructureType> optionalStructureType, @NotNull String structurePieceName) {
+		return isNearStructurePiece(center, StructureManagerBeforePurpur::getDefaultCountAsInsideForStructureTypeDistance, optionalStructureType, Optional.of(structurePiece -> structurePiece.hasName(structurePieceName)));
+	}
+	
+	public boolean isInsideStructurePieceWithStructureTemplateName(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Optional<StructureType> optionalStructureType, @NotNull String structureTemplateName) {
+		return isNearStructurePiece(center, StructureManagerBeforePurpur::getDefaultCountAsInsideForStructureTypeDistance, optionalStructureType, Optional.of(structurePiece -> structurePiece.hasStructureTemplateName(structureTemplateName)));
+	}
+	
+	public boolean isInsideStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Optional<StructureType> optionalStructureType) {
+		return isNearStructurePiece(center, StructureManagerBeforePurpur::getDefaultCountAsInsideForStructureTypeDistance, optionalStructureType, Optional.empty());
+	}
+	
+	public boolean isInsideStructurePiece(@NotNull ChunkCoordinatesSearchCenter center) {
+		return isInsideStructurePiece(center, Optional.empty());
+	}
+	
+	/*public boolean isInsideStructurePiece(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Optional<StructureType> optionalStructureType, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPredicate) {
+		return isNearStructurePiece(center, 0, optionalStructureType, optionalPredicate);
+	}*/
+	
+	public @NotNull List<@NotNull MartijnsStructurePiece> getStructurePiecesThatCenterIsNearOf(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Function<@NotNull StructureType, @NotNull Double> maxDistanceForStructureTypeFunction, Optional<StructureType> optionalStructureType, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPredicate) {
+		@NotNull List<@NotNull MartijnsStructurePiece> structurePieces = new ArrayList<>();
+		processStructurePiecesWithinDistance(center, maxDistanceForStructureTypeFunction, optionalStructureType, true, optionalPredicate, (piece, iterator) -> {
+			structurePieces.add(piece);
+			return false;
+		});
+		return structurePieces;
+	}
+	
+	public @NotNull List<@NotNull MartijnsStructurePiece> getStructurePiecesThatCenterIsInsideOf(@NotNull ChunkCoordinatesSearchCenter center) {
+		return getStructurePiecesThatCenterIsNearOf(center, structureType -> 0d, Optional.empty(), Optional.empty());
+	}
+	
+	public @NotNull Set<@NotNull MartijnsStructure> getStructuresThatCenterIsNearOf(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Function<@NotNull StructureType, @NotNull Double> maxDistanceForStructureTypeFunction, Optional<StructureType> optionalStructureType, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPiecePredicate, @NotNull Optional<Predicate<@NotNull MartijnsStructure>> optionalPredicate) {
+		@NotNull Predicate<@NotNull MartijnsStructure> predicate = optionalPredicate.orElse(structure -> true);
+		return getStructurePiecesThatCenterIsNearOf(center, maxDistanceForStructureTypeFunction, optionalStructureType, optionalPiecePredicate).stream().map(MartijnsStructurePiece::getParent).distinct().filter(predicate).collect(Collectors.toSet());
+	}
+	
+	public @NotNull Set<@NotNull MartijnsStructure> getStructuresThatCenterIsInsideOf(@NotNull ChunkCoordinatesSearchCenter center) {
+		return getStructuresThatCenterIsNearOf(center, StructureManagerBeforePurpur::getDefaultCountAsInsideForStructureTypeDistance, Optional.empty(), Optional.empty(), Optional.empty());
+	}
+	
+	public @NotNull Set<@NotNull StructureType> getStructureTypesThatCenterIsNearOf(@NotNull ChunkCoordinatesSearchCenter center, @NotNull Function<@NotNull StructureType, @NotNull Double> maxDistanceForStructureTypeFunction, @NotNull Optional<Predicate<@NotNull MartijnsStructurePiece>> optionalPredicate) {
+		return getAllPotentialStructureTypesForWorld(center.getWorld()).stream().filter(structureType -> isNearStructurePiece(center, maxDistanceForStructureTypeFunction, Optional.of(structureType), optionalPredicate)).collect(Collectors.toSet());
+	}
+	
+	public @NotNull Set<@NotNull StructureType> getStructureTypesThatCenterIsInsideOf(@NotNull ChunkCoordinatesSearchCenter center) {
+		return getStructureTypesThatCenterIsNearOf(center, StructureManagerBeforePurpur::getDefaultCountAsInsideForStructureTypeDistance, Optional.empty());
+	}
+	
+}

@@ -1,0 +1,651 @@
+package nl.martijnmuijsers.util.minecraft.world;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.NoSuchElementException;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.bukkit.Location;
+import org.bukkit.StructureType;
+import org.bukkit.World;
+import org.bukkit.World.Environment;
+import org.bukkit.block.Biome;
+import org.bukkit.craftbukkit.v1_16_R3.CraftChunk;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.Value;
+import net.minecraft.server.v1_16_R3.StructureBoundingBox;
+import net.minecraft.server.v1_16_R3.StructureGenerator;
+import net.minecraft.server.v1_16_R3.StructureStart;
+import nl.martijnmuijsers.util.minecraft.bukkit.SchedulerUtils;
+import nl.martijnmuijsers.util.minecraft.event.AfterPlayerQuitOrPresentAtPluginDisableEvent;
+import nl.martijnmuijsers.util.minecraft.log.Logger;
+import nl.martijnmuijsers.util.minecraft.player.PlayerIdentifier;
+import nl.martijnmuijsers.util.minecraft.plugin.dependent.BasePluginDependent;
+
+public final class StructureManagerBeforeJustAlwaysFind extends BasePluginDependent implements Listener {
+	
+	private static StructureManagerBeforeJustAlwaysFind instance;
+	public static StructureManagerBeforeJustAlwaysFind instance() {
+		if (instance == null) {
+			instance = new StructureManagerBeforeJustAlwaysFind();
+		}
+		return instance;
+	}
+	
+	public static final long locateStructureIntervalInTicks = 20*60*10;// 10 minutes
+	public static final long movementDistanceToUpdate = 10;
+	public static final long minimumMovementDistanceToInvalidateLocatedStructure = 50;
+//	Map<PlayerIdentifier, Map<StructureType, Pair<@Nullable Optional<@NotNull Structure>, @NotNull Boolean>>> lastLocatedStructuresAndSearchStatus = new HashMap<>();
+	Map<PlayerIdentifier, Map<String, Map<StructureType, LocatedStructureForPlayer>>> lastLocatedStructures = new HashMap<>();
+	Map<PlayerIdentifier, Location> lastLocationWhenUpdatingBasedOnMovement = new HashMap<>();
+	
+//	public Map<StructureType, Pair<@Nullable Optional<@NotNull Structure>, @NotNull Boolean>> getLastLocatedStructuresAndSearchStatusForPlayer(Player player) {
+//		synchronized (lastLocatedStructuresAndSearchStatus) {
+//			PlayerIdentifier playerIdentifier = PlayerIdentifier.getByPlayer(player);
+//			Map<StructureType, Pair<@Nullable Optional<@NotNull Structure>, @NotNull Boolean>> lastLocatedStructuresAndSearchStatusForPlayer = lastLocatedStructuresAndSearchStatus.get(playerIdentifier);
+//			if (lastLocatedStructuresAndSearchStatusForPlayer == null) {
+//				lastLocatedStructuresAndSearchStatusForPlayer = new HashMap<>();
+//				lastLocatedStructuresAndSearchStatus.put(playerIdentifier, lastLocatedStructuresAndSearchStatusForPlayer);
+//			}
+//			return lastLocatedStructuresAndSearchStatusForPlayer;
+//		}
+//	}
+	
+	public Map<String, Map<StructureType, LocatedStructureForPlayer>> getLastLocatedStructuresForPlayer(Player player) {
+		PlayerIdentifier playerIdentifier = PlayerIdentifier.getByPlayer(player);
+		Map<String, Map<StructureType, LocatedStructureForPlayer>> lastLocatedStructuresForPlayer = lastLocatedStructures.get(playerIdentifier);
+		if (lastLocatedStructuresForPlayer == null) {
+			lastLocatedStructuresForPlayer = new HashMap<>();
+			lastLocatedStructures.put(playerIdentifier, lastLocatedStructuresForPlayer);
+		}
+		return lastLocatedStructuresForPlayer;
+	}
+	
+	public Map<StructureType, LocatedStructureForPlayer> getLastLocatedStructuresForPlayerAndWorldName(Player player, boolean createIfNotExists) {
+		return getLastLocatedStructuresForPlayerAndWorldName(player, player.getWorld().getName(), createIfNotExists);
+	}
+	
+	public Map<StructureType, LocatedStructureForPlayer> getLastLocatedStructuresForPlayerAndWorldName(Player player, String worldName, boolean createIfNotExists) {
+		Map<String, Map<StructureType, LocatedStructureForPlayer>> lastLocatedStructuresForPlayer = getLastLocatedStructuresForPlayer(player);
+		Map<StructureType, LocatedStructureForPlayer>lastLocatedStructuresForPlayerAndWorldName = lastLocatedStructuresForPlayer.get(worldName);
+		if (lastLocatedStructuresForPlayerAndWorldName == null && createIfNotExists) {
+			lastLocatedStructuresForPlayerAndWorldName = new HashMap<>();
+			lastLocatedStructuresForPlayer.put(worldName, lastLocatedStructuresForPlayerAndWorldName);
+		}
+		return lastLocatedStructuresForPlayerAndWorldName;
+	}
+	
+	final Logger logger;
+	
+	private StructureManagerBeforeJustAlwaysFind() {
+		super();
+		logger = new Logger(getBasePlugin(), "Structures");
+		logger.info(Logger.initializingText);
+		logger.info(Logger.registeringEventsText);
+		this.getBasePlugin().registerEvents(this);
+	}
+	
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void onPlayerQuit(AfterPlayerQuitOrPresentAtPluginDisableEvent event) {
+		if (event.getPlugin().equals(getBasePlugin())) {
+//			synchronized (lastLocatedStructuresAndSearchStatus) {
+//				lastLocatedStructuresAndSearchStatus.remove(PlayerIdentifier.getByPlayer(event.getPlayer()));
+//			}
+			PlayerIdentifier playerIdentifier = PlayerIdentifier.getByPlayer(event.getPlayer());
+			lastLocatedStructures.remove(playerIdentifier);
+			lastLocationWhenUpdatingBasedOnMovement.remove(playerIdentifier);
+		}
+	}
+	
+	/*
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
+		Map<StructureType, Optional<Structure>> lastLocatedStructuresForPlayer = getLastLocatedStructuresForPlayer(event.getPlayer());
+		List<StructureType> structuresToRemove = new ArrayList<>();
+		for (Entry<StructureType, Optional<Structure>> structureEntry : lastLocatedStructuresForPlayer.entrySet()) {
+			if (structureEntry.getValue().isEmpty()) {
+				structuresToRemove.add(structureEntry.getKey());
+			}
+		}
+		for (StructureType structure : structuresToRemove) {
+			lastLocatedStructuresForPlayer.remove(structure);
+		}
+	}
+	*/
+	
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void onPlayerMove(PlayerMoveEvent event) {
+		Player player = event.getPlayer();
+		PlayerIdentifier playerIdentifier = PlayerIdentifier.getByPlayer(player);
+		Location lastLocation = lastLocationWhenUpdatingBasedOnMovement.get(playerIdentifier);
+		if (lastLocation == null || !lastLocation.getWorld().equals(player.getWorld()) || lastLocation.distance(event.getTo()) >= movementDistanceToUpdate) {
+			lastLocation = player.getLocation();
+			lastLocationWhenUpdatingBasedOnMovement.put(playerIdentifier, lastLocation);
+			Map<StructureType, LocatedStructureForPlayer> lastLocatedStructuresForPlayerAndWorldName = getLastLocatedStructuresForPlayerAndWorldName(player, false);
+			if (lastLocatedStructuresForPlayerAndWorldName != null) {
+				List<StructureType> structureTypesToRemove = new ArrayList<>();
+				for (Entry<StructureType, LocatedStructureForPlayer> structureEntry : lastLocatedStructuresForPlayerAndWorldName.entrySet()) {
+					if (structureEntry.getValue().isInvalidatedByPlayerMovement(player)) {
+						structureTypesToRemove.add(structureEntry.getKey());
+					}
+				}
+				for (StructureType structureType : structureTypesToRemove) {
+					//System.out.println("Deleting structure '" + structureType.getName() + "' for " + event.getPlayer().getName() + " at " + player.getLocation().clone().toVector() + " to " + event.getTo().clone().toVector());
+					lastLocatedStructuresForPlayerAndWorldName.remove(structureType);
+				}
+			}
+		}
+	}
+	
+	@Value@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+	public static class Structure {
+		
+		@NotNull StructureType type;
+		@NotNull Location locatedLocation;
+		int minX, minY, minZ, maxX, maxY, maxZ;
+		
+		public Structure(StructureType type, Location locatedLocation) throws NoSuchElementException {
+			this(type, locatedLocation, ((CraftChunk) locatedLocation.getWorld().getChunkAt(locatedLocation)).getHandle().h().get(StructureManagerBeforeJustAlwaysFind.instance().getGeneratorForType(type).get()));
+		}
+		
+		private Structure(StructureType type, Location locatedLocation, StructureStart<?> structure) {
+			this(type, locatedLocation, structure.c());
+		}
+		
+		private Structure(StructureType type, Location locatedLocation, StructureBoundingBox boundingBox) {
+			this(type, locatedLocation, boundingBox.a, boundingBox.b, boundingBox.c, boundingBox.d, boundingBox.e, boundingBox.f);
+		}
+		
+		public boolean contains(Location location) {
+			return location.getWorld().equals(getWorld()) && location.getX() >= minX && location.getY() >= minY && location.getZ() >= minZ && location.getX() < maxX + 1 && location.getY() < maxY + 1 && location.getZ() < maxZ + 1;
+		}
+		
+		public boolean contains(Entity entity) {
+			return entity.getWorld().equals(getWorld()) && entity.getBoundingBox().getMaxX() >= minX && entity.getBoundingBox().getMaxY() >= minY && entity.getBoundingBox().getMaxZ() >= minZ && entity.getBoundingBox().getMinX() < maxX + 1 && entity.getBoundingBox().getMinY() < maxY + 1 && entity.getBoundingBox().getMinZ() < maxZ + 1;
+		}
+		
+		public World getWorld() {
+			return locatedLocation.getWorld();
+		}
+		
+		public @NotNull Optional<Double> getBoundingBoxDistance(Location location) {
+			if (!location.getWorld().equals(locatedLocation.getWorld())) {
+				return Optional.empty();
+			}
+			double dx = Math.max(0, Math.max(minX - location.getX(), location.getX() - maxX));
+			double dy = Math.max(0, Math.max(minY - location.getY(), location.getY() - maxY));
+			double dz = Math.max(0, Math.max(minZ - location.getZ(), location.getZ() - maxZ));
+			return Optional.of(Math.sqrt(dx*dx+dy*dy+dz*dz));
+		}
+		
+		public @NotNull Optional<Double> getBoundingBoxDistance(Structure structure) {
+			if (!structure.locatedLocation.getWorld().equals(locatedLocation.getWorld())) {
+				return Optional.empty();
+			}
+			double dx = Math.max(0, Math.max(minX - structure.maxX, structure.minX - maxX));
+			double dy = Math.max(0, Math.max(minY - structure.maxY, structure.minY - maxY));
+			double dz = Math.max(0, Math.max(minZ - structure.maxZ, structure.minZ - maxZ));
+			return Optional.of(Math.sqrt(dx*dx+dy*dy+dz*dz));
+		}
+		
+	}
+	
+	@Value@RequiredArgsConstructor
+	public static class LocatedStructureForPlayer {
+		
+		@NotNull Optional<Structure> structure;
+		@NotNull Location playerLocationAtTheTime;
+		
+		/**
+		 * Do not call when structure is not present!
+		 */
+		public double getMovementDistanceToInvalidate() {
+			return Math.max(structure.get().getLocatedLocation().distance(playerLocationAtTheTime), minimumMovementDistanceToInvalidateLocatedStructure);
+		}
+		
+		public boolean isInvalidatedByPlayerMovement(Player player) {
+			if (structure.isEmpty()) {
+				return false;
+			}
+			if (!player.getWorld().equals(playerLocationAtTheTime.getWorld())) {
+				return false;
+			}
+			double distance = playerLocationAtTheTime.distance(player.getLocation());
+			return distance >= getMovementDistanceToInvalidate();
+		}
+		
+	}
+	
+	@SuppressWarnings("static-method")
+	public @NotNull Optional<StructureGenerator<?>> getGeneratorForType(StructureType type) {
+		if (type.equals(StructureType.BASTION_REMNANT)) {
+			return Optional.of(StructureGenerator.BASTION_REMNANT);
+		} else if (type.equals(StructureType.BURIED_TREASURE)) {
+			return Optional.of(StructureGenerator.BURIED_TREASURE);
+		} else if (type.equals(StructureType.DESERT_PYRAMID)) {
+			return Optional.of(StructureGenerator.DESERT_PYRAMID);
+		} else if (type.equals(StructureType.END_CITY)) {
+			return Optional.of(StructureGenerator.ENDCITY);
+		} else if (type.equals(StructureType.IGLOO)) {
+			return Optional.of(StructureGenerator.IGLOO);
+		} else if (type.equals(StructureType.JUNGLE_PYRAMID)) {
+			return Optional.of(StructureGenerator.JUNGLE_PYRAMID);
+		} else if (type.equals(StructureType.MINESHAFT)) {
+			return Optional.of(StructureGenerator.MINESHAFT);
+		} else if (type.equals(StructureType.NETHER_FORTRESS)) {
+			return Optional.of(StructureGenerator.FORTRESS);
+		} else if (type.equals(StructureType.NETHER_FOSSIL)) {
+			return Optional.of(StructureGenerator.NETHER_FOSSIL);
+		} else if (type.equals(StructureType.OCEAN_MONUMENT)) {
+			return Optional.of(StructureGenerator.MONUMENT);
+		} else if (type.equals(StructureType.OCEAN_RUIN)) {
+			return Optional.of(StructureGenerator.OCEAN_RUIN);
+		} else if (type.equals(StructureType.PILLAGER_OUTPOST)) {
+			return Optional.of(StructureGenerator.PILLAGER_OUTPOST);
+		} else if (type.equals(StructureType.RUINED_PORTAL)) {
+			return Optional.of(StructureGenerator.RUINED_PORTAL);
+		} else if (type.equals(StructureType.SHIPWRECK)) {
+			return Optional.of(StructureGenerator.SHIPWRECK);
+		} else if (type.equals(StructureType.STRONGHOLD)) {
+			return Optional.of(StructureGenerator.STRONGHOLD);
+		} else if (type.equals(StructureType.SWAMP_HUT)) {
+			return Optional.of(StructureGenerator.SWAMP_HUT);
+		} else if (type.equals(StructureType.VILLAGE)) {
+			return Optional.of(StructureGenerator.VILLAGE);
+		} else if (type.equals(StructureType.WOODLAND_MANSION)) {
+			return Optional.of(StructureGenerator.MANSION);
+		}
+		return Optional.empty();
+	}
+	
+//	public void consumeNearestStructure(@NotNull Player player, @NotNull StructureType structureType, @NotNull Consumer<@NotNull Optional<@NotNull Structure>> consumer) {
+//		synchronized (lastLocatedStructuresAndSearchStatus) {
+//			Map<StructureType, Pair<@Nullable Optional<@NotNull Structure>, @NotNull Boolean>> lastLocatedStructuresAndSearchStatusForPlayer = getLastLocatedStructuresAndSearchStatusForPlayer(player);
+//			Pair<@Nullable Optional<@NotNull Structure>, @NotNull Boolean> structureAndSearchStatus = lastLocatedStructuresAndSearchStatusForPlayer.get(structureType);
+//			if (structureAndSearchStatus == null) {
+//				structureAndSearchStatus = new Pair<>(null, false);
+//			}
+//			if (structureAndSearchStatus.first() != null) {
+//				if (structureAndSearchStatus.first().isEmpty() || structureAndSearchStatus.first().get().getWorld().equals(player.getWorld())) {
+//					consumer.accept(structureAndSearchStatus.first());
+//					return;
+//				}
+//				consumer.accept(Optional.empty());
+//				return;
+//			}
+//			if (!structureAndSearchStatus.second()) {
+//				Pair<@Nullable Optional<@NotNull Structure>, @NotNull Boolean> newStructureAndSearchStatus = new Pair<>(structureAndSearchStatus.first(), true);
+//				lastLocatedStructuresAndSearchStatusForPlayer.put(structureType, newStructureAndSearchStatus);
+//				Location playerLocation = player.getLocation();
+//				PlayerIdentifier playerIdentifier = PlayerIdentifier.getByPlayer(player);
+//				new BukkitRunnable() {
+//					
+//					@Override
+//					public void run() {
+//						@NotNull Optional<Location> nearestStructureLocation = Optional.ofNullable(playerLocation.getWorld().locateNearestStructure(playerLocation, structureType, 1000, false));
+//						SchedulerUtils.runOnMainThread(getBasePlugin(), () -> {
+//							try {
+//								Player laterPlayer = playerIdentifier.getPlayer();
+//								@NotNull Optional<Location> nearestStructureLocationToUse = nearestStructureLocation;
+//								if (nearestStructureLocationToUse.isPresent() && !nearestStructureLocationToUse.get().getWorld().equals(laterPlayer.getWorld())) {
+//									nearestStructureLocationToUse = Optional.empty();
+//								}
+//								@NotNull Optional<Structure> nearestStructureToUse = nearestStructureLocationToUse.map(location -> new Structure(structureType, location));
+//								synchronized (lastLocatedStructuresAndSearchStatus) {
+//									Map<StructureType, Pair<@Nullable Optional<@NotNull Structure>, @NotNull Boolean>> laterLastLocatedStructuresAndSearchStatusForPlayer = getLastLocatedStructuresAndSearchStatusForPlayer(laterPlayer);
+//									laterLastLocatedStructuresAndSearchStatusForPlayer.put(structureType, new Pair<>(nearestStructureToUse, false));
+//									consumer.accept(nearestStructureToUse);
+//									SchedulerUtils.runLaterForPlayerIfStillOnline(getBasePlugin(), laterPlayer, laterLaterPlayer -> {
+//										synchronized (lastLocatedStructuresAndSearchStatus) {
+//											Map<StructureType, Pair<@Nullable Optional<@NotNull Structure>, @NotNull Boolean>> laterLaterLastLocatedStructuresAndSearchStatusForPlayer = getLastLocatedStructuresAndSearchStatusForPlayer(laterLaterPlayer);
+//											laterLaterLastLocatedStructuresAndSearchStatusForPlayer.remove(structureType);
+//										}
+//									}, locateStructureIntervalInTicks);
+//								}
+//							} catch (@SuppressWarnings("unused") PlayerOfflineException e) {}
+//						});
+//					}
+//					
+//				}.runTaskAsynchronously(getBasePlugin());
+//			}
+//		}
+//	}
+//	
+//	public void consumeDistanceToLocatedLocationOfNearestStructure(@NotNull Player player, @NotNull StructureType structureType, @NotNull Consumer<@NotNull Optional<@NotNull Double>> consumer) {
+//		PlayerIdentifier playerIdentifier = PlayerIdentifier.getByPlayer(player);
+//		consumeNearestStructure(player, structureType, optionalStructure -> {
+//			try {
+//				Player onlinePlayer = playerIdentifier.getPlayer();
+//				@NotNull Optional<@NotNull Double> distance = optionalStructure.map(Structure::getLocatedLocation).filter(location -> location.getWorld().equals(onlinePlayer.getWorld())).map(location -> location.distance(onlinePlayer.getLocation()));
+//				consumer.accept(distance);
+//			} catch (@SuppressWarnings("unused") PlayerOfflineException e) {}
+//		});
+//	}
+//	
+//	public void consumeWhetherIsAtStructure(@NotNull Player player, @NotNull StructureType structureType, @NotNull Consumer<@NotNull Boolean> consumer) {
+//		/*consumeDistanceToNearestStructure(player, structureType, optionalDistance -> {
+//			boolean isAtStructure = optionalDistance.map(distance -> distance <= getMaxDistanceToBeConsideredAtStructure(structureType)).orElse(false);
+//			consumer.accept(isAtStructure);
+//		});*/
+//		PlayerIdentifier playerIdentifier = PlayerIdentifier.getByPlayer(player);
+//		consumeNearestStructure(player, structureType, optionalStructure -> {
+//			try {
+//				Player onlinePlayer = playerIdentifier.getPlayer();
+//				boolean isAtStructure = optionalStructure.map(structure -> structure.isContained(onlinePlayer)).orElse(false);
+//				consumer.accept(isAtStructure);
+//			} catch (@SuppressWarnings("unused") PlayerOfflineException e) {}
+//		});
+//	}
+	
+	public @NotNull LocatedStructureForPlayer getNearestStructure(@NotNull Player player, @NotNull StructureType structureType) {
+		
+		Map<StructureType, LocatedStructureForPlayer> lastLocatedStructuresForPlayerAndWorldName = getLastLocatedStructuresForPlayerAndWorldName(player, true);
+		@Nullable LocatedStructureForPlayer lastLocatedStructure = lastLocatedStructuresForPlayerAndWorldName.get(structureType);
+		
+		if (lastLocatedStructure != null) {
+			return lastLocatedStructure;
+		}
+		
+		Location playerLocation = player.getLocation().clone();
+		long startTime = System.currentTimeMillis();
+		@NotNull Optional<Location> nearestStructureLocation = Optional.ofNullable(playerLocation.getWorld().locateNearestStructure(playerLocation, structureType, 1000, false)).map(Location::clone);
+		long endTime = System.currentTimeMillis();
+		logger.debug(() -> "A structure location for " + player.getName() + " (" + structureType.getName() + ") took " + (endTime - startTime) + " ms");
+		@NotNull Optional<Location> nearestStructureLocationToUse = nearestStructureLocation;
+		if (nearestStructureLocationToUse.isPresent() && !nearestStructureLocationToUse.get().getWorld().equals(player.getWorld())) {
+			nearestStructureLocationToUse = Optional.empty();
+		}
+		@NotNull LocatedStructureForPlayer nearestStructureToUse = new LocatedStructureForPlayer(nearestStructureLocationToUse.map(location -> new Structure(structureType, location)), player.getLocation());
+		lastLocatedStructuresForPlayerAndWorldName.put(structureType, nearestStructureToUse);
+		
+		String worldName = player.getWorld().getName();
+		SchedulerUtils.runLaterForPlayerIfStillOnline(getBasePlugin(), player, onlinePlayer -> Optional.ofNullable(getLastLocatedStructuresForPlayerAndWorldName(onlinePlayer, worldName, false)).ifPresent(laterLastLocatedStructuresForPlayerAndWorldName -> laterLastLocatedStructuresForPlayerAndWorldName.remove(structureType)), locateStructureIntervalInTicks);
+		
+		return nearestStructureToUse;
+		
+	}
+	
+	public @NotNull Optional<@NotNull Double> getDistanceToNearestStructureLocatedLocation(@NotNull Player player, @NotNull StructureType structureType) {
+		return getNearestStructure(player, structureType).getStructure().filter(structure -> structure.getWorld().equals(player.getWorld())).map(structure -> structure.getLocatedLocation().distance(player.getLocation()));
+	}
+	
+	public boolean isAtStructure(@NotNull Player player, @NotNull StructureType structureType) {
+		return getNearestStructure(player, structureType).getStructure().map(structure -> structure.contains(player)).orElse(false);
+	}
+	
+	public boolean isAtStructureOrWithinDistanceOfLocatedLocation(@NotNull Player player, @NotNull StructureType structureType, double maxDistance) {
+		return isAtStructure(player, structureType) || getDistanceToNearestStructureLocatedLocation(player, structureType).map(distance -> distance <= maxDistance).orElse(false);
+	}
+	
+	@SuppressWarnings("static-method")
+	public List<StructureType> getPotentialStructureTypesForLocation(Location location) {
+		Biome biome = location.getBlock().getBiome();
+		Environment environment = location.getWorld().getEnvironment();
+		List<StructureType> structureTypes = new ArrayList<>();
+		switch (biome) {
+		case BADLANDS:
+			break;
+		case BADLANDS_PLATEAU:
+			break;
+		case BAMBOO_JUNGLE:
+			structureTypes.add(StructureType.JUNGLE_PYRAMID);
+			break;
+		case BAMBOO_JUNGLE_HILLS:
+			structureTypes.add(StructureType.JUNGLE_PYRAMID);
+			break;
+		case BASALT_DELTAS:
+			structureTypes.add(StructureType.NETHER_FORTRESS);
+			break;
+		case BEACH:
+			structureTypes.add(StructureType.BURIED_TREASURE);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case BIRCH_FOREST:
+			break;
+		case BIRCH_FOREST_HILLS:
+			break;
+		case COLD_OCEAN:
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case CRIMSON_FOREST:
+			structureTypes.add(StructureType.BASTION_REMNANT);
+			structureTypes.add(StructureType.NETHER_FORTRESS);
+			break;
+		case DARK_FOREST:
+			structureTypes.add(StructureType.WOODLAND_MANSION);
+			break;
+		case DARK_FOREST_HILLS:
+			structureTypes.add(StructureType.WOODLAND_MANSION);
+			break;
+		case DEEP_COLD_OCEAN:
+			structureTypes.add(StructureType.OCEAN_MONUMENT);
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case DEEP_FROZEN_OCEAN:
+			structureTypes.add(StructureType.OCEAN_MONUMENT);
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case DEEP_LUKEWARM_OCEAN:
+			structureTypes.add(StructureType.OCEAN_MONUMENT);
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case DEEP_OCEAN:
+			structureTypes.add(StructureType.OCEAN_MONUMENT);
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case DEEP_WARM_OCEAN:
+			structureTypes.add(StructureType.OCEAN_MONUMENT);
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case DESERT:
+			structureTypes.add(StructureType.DESERT_PYRAMID);
+			structureTypes.add(StructureType.PILLAGER_OUTPOST);
+			structureTypes.add(StructureType.VILLAGE);
+			break;
+		case DESERT_HILLS:
+			break;
+		case DESERT_LAKES:
+			break;
+		case END_BARRENS:
+			break;
+		case END_HIGHLANDS:
+			structureTypes.add(StructureType.END_CITY);
+			break;
+		case END_MIDLANDS:
+			structureTypes.add(StructureType.END_CITY);
+			break;
+		case ERODED_BADLANDS:
+			break;
+		case FLOWER_FOREST:
+			break;
+		case FOREST:
+			break;
+		case FROZEN_OCEAN:
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case FROZEN_RIVER:
+			break;
+		case GIANT_SPRUCE_TAIGA:
+			break;
+		case GIANT_SPRUCE_TAIGA_HILLS:
+			break;
+		case GIANT_TREE_TAIGA:
+			break;
+		case GIANT_TREE_TAIGA_HILLS:
+			break;
+		case GRAVELLY_MOUNTAINS:
+			break;
+		case ICE_SPIKES:
+			break;
+		case JUNGLE:
+			structureTypes.add(StructureType.JUNGLE_PYRAMID);
+			break;
+		case JUNGLE_EDGE:
+			break;
+		case JUNGLE_HILLS:
+			structureTypes.add(StructureType.JUNGLE_PYRAMID);
+			break;
+		case LUKEWARM_OCEAN:
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case MODIFIED_BADLANDS_PLATEAU:
+			break;
+		case MODIFIED_GRAVELLY_MOUNTAINS:
+			break;
+		case MODIFIED_JUNGLE:
+			break;
+		case MODIFIED_JUNGLE_EDGE:
+			break;
+		case MODIFIED_WOODED_BADLANDS_PLATEAU:
+			break;
+		case MOUNTAINS:
+			break;
+		case MOUNTAIN_EDGE:
+			break;
+		case MUSHROOM_FIELDS:
+			break;
+		case MUSHROOM_FIELD_SHORE:
+			structureTypes.add(StructureType.BURIED_TREASURE);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case NETHER_WASTES:
+			structureTypes.add(StructureType.BASTION_REMNANT);
+			structureTypes.add(StructureType.NETHER_FORTRESS);
+			break;
+		case OCEAN:
+			structureTypes.add(StructureType.OCEAN_MONUMENT);
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case PLAINS:
+			structureTypes.add(StructureType.PILLAGER_OUTPOST);
+			structureTypes.add(StructureType.VILLAGE);
+			break;
+		case RIVER:
+			break;
+		case SAVANNA:
+			structureTypes.add(StructureType.PILLAGER_OUTPOST);
+			structureTypes.add(StructureType.VILLAGE);
+			break;
+		case SAVANNA_PLATEAU:
+			break;
+		case SHATTERED_SAVANNA:
+			break;
+		case SHATTERED_SAVANNA_PLATEAU:
+			break;
+		case SMALL_END_ISLANDS:
+			break;
+		case SNOWY_BEACH:
+			structureTypes.add(StructureType.BURIED_TREASURE);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case SNOWY_MOUNTAINS:
+			break;
+		case SNOWY_TAIGA:
+			structureTypes.add(StructureType.IGLOO);
+			break;
+		case SNOWY_TAIGA_HILLS:
+			break;
+		case SNOWY_TAIGA_MOUNTAINS:
+			break;
+		case SNOWY_TUNDRA:
+			structureTypes.add(StructureType.IGLOO);
+			structureTypes.add(StructureType.PILLAGER_OUTPOST);
+			structureTypes.add(StructureType.VILLAGE);
+			break;
+		case SOUL_SAND_VALLEY:
+			structureTypes.add(StructureType.BASTION_REMNANT);
+			structureTypes.add(StructureType.NETHER_FORTRESS);
+			structureTypes.add(StructureType.NETHER_FOSSIL);
+			break;
+		case STONE_SHORE:
+			break;
+		case SUNFLOWER_PLAINS:
+			break;
+		case SWAMP:
+			structureTypes.add(StructureType.SWAMP_HUT);
+			break;
+		case SWAMP_HILLS:
+			break;
+		case TAIGA:
+			structureTypes.add(StructureType.PILLAGER_OUTPOST);
+			structureTypes.add(StructureType.VILLAGE);
+			break;
+		case TAIGA_HILLS:
+			break;
+		case TAIGA_MOUNTAINS:
+			break;
+		case TALL_BIRCH_FOREST:
+			break;
+		case TALL_BIRCH_HILLS:
+			break;
+		case THE_END:
+			break;
+		case THE_VOID:
+			break;
+		case WARM_OCEAN:
+			structureTypes.add(StructureType.OCEAN_RUIN);
+			structureTypes.add(StructureType.SHIPWRECK);
+			break;
+		case WARPED_FOREST:
+			structureTypes.add(StructureType.BASTION_REMNANT);
+			structureTypes.add(StructureType.NETHER_FORTRESS);
+			break;
+		case WOODED_BADLANDS_PLATEAU:
+			break;
+		case WOODED_HILLS:
+			break;
+		case WOODED_MOUNTAINS:
+			break;
+		default:
+			break;
+		}
+		if (biome != Biome.THE_VOID) {
+			switch (environment) {
+			case NORMAL:
+				structureTypes.add(StructureType.MINESHAFT);
+				structureTypes.add(StructureType.RUINED_PORTAL);
+				structureTypes.add(StructureType.STRONGHOLD);
+				break;
+			case NETHER:
+				structureTypes.add(StructureType.RUINED_PORTAL);
+				break;
+			case THE_END:
+				break;
+			}
+		}
+		return structureTypes;
+	}
+	
+	public List<StructureType> getPotentialStructureTypesPlayerCouldBeInside(Player player) {
+		return getPotentialStructureTypesForLocation(player.getLocation());
+	}
+	
+	public Set<StructureType> getStructureTypesThatPlayerIsInside(Player player) {
+		return getPotentialStructureTypesPlayerCouldBeInside(player).stream().filter(structureType -> isAtStructure(player, structureType)).collect(Collectors.toSet());
+	}
+	
+}

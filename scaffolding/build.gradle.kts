@@ -235,7 +235,7 @@ val targetFiles = arrayListOf(
     ),
     FileToUpdateByMavenPackage(
         "minecraft-server/plugins/CoreProtect.jar",
-        "bukkit-plugins/forked/CoreProtect/target/CoreProtect-24.1-SuCraft.jar",
+        "bukkit-plugins/forked/CoreProtect/target/CoreProtect-25.0-SuCraft.jar",
         "bukkit-plugins/forked/CoreProtect"
     ),
     FileToUpdateByGradleTask(
@@ -257,6 +257,11 @@ val targetFiles = arrayListOf(
         "minecraft-server/plugins/IdealLogbook.jar",
         "bukkit-plugins/generation-2/IdealLogbook/build/libs/IdealLogbook-x.2.0-SNAPSHOT.jar",
         ":plugins:IdealLogbook:jar"
+    ),
+    FileToUpdateByGradleTask(
+        "minecraft-server/plugins/IdealVanish.jar",
+        "bukkit-plugins/generation-2/IdealVanish/build/libs/IdealVanish-x.2.0-SNAPSHOT.jar",
+        ":plugins:IdealVanish:jar"
     ),
     FileToUpdateByGradleTask(
         "minecraft-server/plugins/Suteki.jar",

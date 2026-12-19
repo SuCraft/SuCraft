@@ -1495,8 +1495,9 @@ Player management commands:
 * `/pardon <name>` - Unban a player
 * `/pardon-ip <ip>` - Unban an IP address
 
-History checking commands:
-* `/co inspect` (or `/in` for short)- Enable/disable inspection mode
+Inpsection commands:
+* `/co inspect` (or `/in` for short)- Enable/disable block inspection mode
+* `/vanish` - Vanish or unvanish
 
 Commands only for emergency reasons:
 * `/fly` - Enable/disable flying

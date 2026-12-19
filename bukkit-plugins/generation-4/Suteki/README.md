@@ -1,6 +1,6 @@
 # Suteki
 
-Suteki is the plugin for SuCraft that adds various features. It is written in kotlin.
+Suteki is a plugin for SuCraft that adds various features. It is written in kotlin.
 
 Its features are slowly being moved to the Sushi plugin.
 

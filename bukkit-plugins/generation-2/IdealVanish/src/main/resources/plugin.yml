@@ -1,0 +1,35 @@
+name: IdealVanish
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.IdealVanish.IdealVanish
+softdepend: [IdealLogbook]
+commands:
+  vanish:
+    description: Vanish or appear
+    aliases: [v]
+    permission: idealvanish.vanish
+  isvanished:
+    description: See if you are vanished
+    aliases: [iv]
+    permission: idealvanish.isvanished
+permissions:
+  idealvanish.vanish:
+    description: Be able to vanish and appear
+    default: op
+  idealvanish.isvanished:
+    description: Be able to see if you are vanished
+    default: op
+  idealvanish.isvanished.other:
+    description: Be able to see if others are vanished
+    default: false
+  idealvanish.override:
+    description: Be able to see vanished players
+    default: false
+  idealvanish.nolog:
+    description: Leave no logs
+    default: false
+  idealvanish.ignorereminder:
+    description: Not get the reminder messages
+    default: op

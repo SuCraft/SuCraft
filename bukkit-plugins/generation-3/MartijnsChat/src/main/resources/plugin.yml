@@ -1,0 +1,136 @@
+name: MartijnsChat
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.chat.main.MartijnsChatPlugin
+depend: [MartijnsUtils, PlaytimeCount, ProtocolLib, PacketWrapper]
+softdepend: [AuthMe]
+commands:
+  togglem:
+    description: Toggle if the Moderator M is shown
+    aliases: [togglemoderator]
+    permission: martijnschat.moderator_icon
+  showm:
+    description: Show the Moderator M
+    aliases: [showmoderator]
+    permission: martijnschat.moderator_icon
+  hidem:
+    description: Hide the Moderator M
+    aliases: [hidemoderator]
+    permission: martijnschat.moderator_icon
+  toggled:
+    description: Toggle if the Donator D is shown
+    aliases: [toggledonator]
+    permission: martijnschat.donator_icon
+  showd:
+    description: Show the Donator D
+    aliases: [showdonator]
+    permission: martijnschat.donator_icon
+  hided:
+    description: Hide the Donator D
+    aliases: [hidedonator]
+    permission: martijnschat.donator_icon
+  togglec:
+    description: Toggle if the Creator title is shown
+    aliases: [togglecreator]
+    permission: martijnschat.creator_icon
+  showc:
+    description: Show the Creator title
+    aliases: [showcreator]
+    permission: martijnschat.creator_icon
+  hidec:
+    description: Hide the Creator title
+    aliases: [hidecreator]
+    permission: martijnschat.creator_icon
+  me:
+    description: Tell other people about your activity
+    permission: martijnschat.me
+  tell:
+    description: Send personal messages
+    aliases: [pm, msg, message, whisper, w, dm]
+    permission: martijnschat.tell
+  reply:
+    description: Reply to personal messages
+    aliases: [r, re]
+    permission: martijnschat.tell
+  broadcast:
+    description: Broadcast Moderator messages
+    aliases: [moderatorbroadcast]
+    permission: martijnschat.broadcast
+  say:
+    description: Use old chat
+  list:
+    description: Show a list of online players
+    aliases: [who, online, players]
+    permission: martijnschat.list
+  join:
+    description: Set your custom join message
+    aliases: [customjoin, joinmessage]
+  leave:
+    description: Set your custom leave message
+    aliases: [quit, customleave, customquit, quitmessage, leavemessage]
+  mute:
+    description: Mute a person
+    permission: martijnschat.mute
+  unmute:
+    description: Unmute a person
+    permission: martijnschat.mute
+  ismuted:
+    description: See if a person is muted
+    permission: martijnschat.ismuted
+permissions:
+  martijnschat.say:
+    description: Use the say command
+    default: op
+  martijnschat.use_color_codes:
+    description: Use color codes in chat
+    default: op
+  martijnschat.me:
+    description: Use the me command
+    default: true
+  martijnschat.list:
+    description: Use the list command
+    default: true
+  martijnschat.join:
+    description: Use the join command
+    default: false
+  martijnschat.leave:
+    description: Use the leave command
+    default: false
+  martijnschat.moderator_icon:
+    description: To get the Moderator M
+    default: false
+  martijnschat.donator_icon:
+    description: To get the Donator D
+    default: false
+  martijnschat.donator_icon_stone:
+    description: To get the Stone Donator D
+    default: false
+  martijnschat.donator_icon_iron:
+    description: To get the Iron Donator D
+    default: false
+  martijnschat.donator_icon_gold:
+    description: To get the Gold Donator D
+    default: false
+  martijnschat.donator_icon_diamond:
+    description: To get the Diamond Donator D
+    default: false
+  martijnschat.creator_icon:
+    description: To get the Creator title
+    default: false
+  martijnschat.tell:
+    description: To send private messages
+    default: true
+  martijnschat.snoop:
+    description: Snoop on private message
+    default: false
+  martijnschat.broadcast:
+    description: To broadcast Moderator messages
+    default: op
+  martijnschat.mute:
+    description: To mute people
+    default: op
+  martijnschat.ismuted:
+    description: Use the ismuted command
+    default: op

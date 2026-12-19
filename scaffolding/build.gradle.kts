@@ -294,6 +294,11 @@ val targetFiles = arrayListOf(
         ":plugins:IdealVanish:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsChat.jar",
+        "bukkit-plugins/generation-3/MartijnsChat/build/libs/MartijnsChat-x.3.0-SNAPSHOT.jar",
+        ":plugins:MartijnsChat:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/MartijnsEconomy.jar",
         "bukkit-plugins/generation-3/MartijnsEconomy/build/libs/MartijnsEconomy-x.3.0-SNAPSHOT.jar",
         ":plugins:MartijnsEconomy:jar"
@@ -389,9 +394,9 @@ val targetFiles = arrayListOf(
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/PacketWrapper.jar",
-        // Check updates at: https://ci.dmulloy2.net/job/PacketWrapper/
-        "https://ci.dmulloy2.net/job/PacketWrapper/71/artifact/PacketWrapper/target/PacketWrapper.jar",
-        "e3250bd7b2701cccefb944177762bac4bfb1dc4520f2eeb6ed096dd15ad0df51"
+        // Check updates at: https://github.com/lukalt/PacketWrapper/releases
+        "https://github.com/lukalt/PacketWrapper/releases/download/2.2.1-1.20/PacketWrapper.jar",
+        "4117b30241c18e5dcf577fccecc45d702c3f790a46225a05286245c50edf18d4"
     ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/PlaceholderAPI.jar",

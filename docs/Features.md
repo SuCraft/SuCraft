@@ -1471,6 +1471,28 @@ but can be manually protected with a command later.
 
 Blocks placed near the ender dragon area cannot be protected.
 
+### Chat
+
+Your health bar is shown next to each chat messages.
+
+You can use the following commands:
+* `/pm <player> <message>` - Send a private message\
+  If you type `@<player> <message>` in chat it will also send a private message (for example `@John hi!`)
+* `/reply <message>` - Reply to the last private message you received
+* `/me <action>` - Shows you doing an action: `/me high-fives` shows in chat "* Martijn high-fives"
+* `/list` - See who is online
+
+Donators are indicated in chat with a "D" prefix.
+Donators can enable/disable this with `/toggled`.
+
+Donators can also set a custom join and leave message:\
+`/join <message>` - Change your join message\
+`/leave <message>` - Change your leave message\
+Join and leave messages must at least contain the text `%p`, which will be replaced with your name.
+
+Moderators are indicated in chat with an "M" prefix.
+Moderators can enable/disable this with `/togglem`.
+
 ### Crafting table command
 
 The `/craft` command opens a crafting table.

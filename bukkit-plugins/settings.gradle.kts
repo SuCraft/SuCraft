@@ -15,6 +15,7 @@ includeBuild("forked/PermissionsBukkit") { name = "permissions-bukkit"}
 includeBuild("generation-1/CreativeFlySuCraft") { name = "CreativeFlySuCraft" }
 includeBuild("generation-2/DonatorManagement") { name = "DonatorManagement" }
 includeBuild("generation-2/IdealLogbook") { name = "IdealLogbook" }
+includeBuild("generation-2/IdealServerInfo") { name = "IdealServerInfo" }
 includeBuild("generation-2/IdealVanish") { name = "IdealVanish" }
 includeBuild("generation-4/Suteki") { name = "Suteki" }
 includeBuild("generation-5/Sushi") { name = "Sushi" }

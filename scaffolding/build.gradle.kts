@@ -259,6 +259,11 @@ val targetFiles = arrayListOf(
         ":plugins:IdealLogbook:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/IdealServerInfo.jar",
+        "bukkit-plugins/generation-2/IdealServerInfo/build/libs/IdealServerInfo-x.2.0-SNAPSHOT.jar",
+        ":plugins:IdealServerInfo:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/IdealVanish.jar",
         "bukkit-plugins/generation-2/IdealVanish/build/libs/IdealVanish-x.2.0-SNAPSHOT.jar",
         ":plugins:IdealVanish:jar"

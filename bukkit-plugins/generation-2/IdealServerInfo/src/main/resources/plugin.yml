@@ -1,0 +1,6 @@
+name: IdealServerInfo
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.IdealServerInfo.IdealServerInfo

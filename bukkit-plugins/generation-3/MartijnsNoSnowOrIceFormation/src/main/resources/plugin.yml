@@ -1,0 +1,6 @@
+name: MartijnsNoSnowOrIceFormation
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.nosnoworiceformation.main.MartijnsNoSnowOrIceFormationPlugin
+depend: [MartijnsUtils]

@@ -1406,8 +1406,194 @@ public class LWC {
         return Boolean.parseBoolean(resolveProtectionConfiguration(state, "enabled"));
     }
 
+    // SuCraft start - Define some protections by code
+    private @org.jspecify.annotations.Nullable String sucraft$getDefinedByCodeEnabled(org.bukkit.block.BlockType type) {
+        // Check if it is true due to being auto registering
+        var autoRegister = this.sucraft$getDefinedByCodeAutoRegister(type);
+        if (autoRegister != null) {
+            return "true";
+        }
+        // Check for true by class type
+        var typeNMS = org.bukkit.craftbukkit.block.CraftBlockType.bukkitToMinecraftNew(type);
+        var isTrueByClassType = switch (typeNMS) {
+            case net.minecraft.world.level.block.AbstractCrystalClusterBlock _,
+                 net.minecraft.world.level.block.BasePressurePlateBlock _,
+                 net.minecraft.world.level.block.BaseRailBlock _,
+                 net.minecraft.world.level.block.BaseTorchBlock _,
+                 net.minecraft.world.level.block.BigDripleafBlock _,
+                 net.minecraft.world.level.block.BigDripleafStemBlock _,
+                 net.minecraft.world.level.block.ButtonBlock _,
+                 net.minecraft.world.level.block.CarvedPumpkinBlock _,
+                 net.minecraft.world.level.block.ChainBlock _,
+                 net.minecraft.world.level.block.EndGatewayBlock _,
+                 net.minecraft.world.level.block.EndPortalBlock _,
+                 net.minecraft.world.level.block.EndPortalFrameBlock _,
+                 net.minecraft.world.level.block.EndRodBlock _,
+                 net.minecraft.world.level.block.HoneyBlock _,
+                 net.minecraft.world.level.block.LadderBlock _,
+                 net.minecraft.world.level.block.LeverBlock _,
+                 net.minecraft.world.level.block.LilyPadBlock _,
+                 net.minecraft.world.level.block.StainedGlassBlock _,
+                 net.minecraft.world.level.block.StainedGlassPaneBlock _,
+                 net.minecraft.world.level.block.NetherPortalBlock _,
+                 net.minecraft.world.level.block.ObserverBlock _,
+                 net.minecraft.world.level.block.PoweredBlock _,
+                 net.minecraft.world.level.block.RedstoneWireBlock _,
+                 net.minecraft.world.level.block.ScaffoldingBlock _,
+                 net.minecraft.world.level.block.SlimeBlock _,
+                 net.minecraft.world.level.block.SmallDripleafBlock _,
+                 net.minecraft.world.level.block.SporeBlossomBlock _,
+                 net.minecraft.world.level.block.TargetBlock _,
+                 net.minecraft.world.level.block.TintedGlassBlock _,
+                 net.minecraft.world.level.block.TntBlock _,
+                 net.minecraft.world.level.block.TripWireBlock _,
+                 net.minecraft.world.level.block.WeatheringCopperBarsBlock _,
+                 net.minecraft.world.level.block.WeatheringCopperFullBlock _,
+                 net.minecraft.world.level.block.WeatheringCopperGrateBlock _,
+                 net.minecraft.world.level.block.WeatheringCopperSlabBlock _,
+                 net.minecraft.world.level.block.WeatheringCopperStairBlock _,
+                 net.minecraft.world.level.block.piston.MovingPistonBlock _,
+                 net.minecraft.world.level.block.piston.PistonBaseBlock _,
+                 net.minecraft.world.level.block.piston.PistonHeadBlock _ -> true;
+            default -> false;
+        };
+        if (isTrueByClassType) {
+            return "true";
+        }
+        // Check for true by tags
+        if (
+            type.is(io.papermc.paper.registry.keys.tags.BlockTypeTagKeys.WOOL)
+                || type.is(io.papermc.paper.registry.keys.tags.BlockTypeTagKeys.WOOL_SLABS)
+                || type.is(io.papermc.paper.registry.keys.tags.BlockTypeTagKeys.WOOL_STAIRS)
+        ) {
+            return "private";
+        }
+        // Check for true by identity
+        if (
+            type == org.bukkit.block.BlockType.BEDROCK
+                || type == org.bukkit.block.BlockType.GLASS
+                || type == org.bukkit.block.BlockType.GLASS_PANE
+                || type == org.bukkit.block.BlockType.GLOWSTONE
+                || type == org.bukkit.block.BlockType.HONEYCOMB_BLOCK
+                || type == org.bukkit.block.BlockType.PETRIFIED_OAK_SLAB
+                || type == org.bukkit.block.BlockType.SEA_LANTERN
+                || type == org.bukkit.block.BlockType.SHROOMLIGHT
+        ) {
+            return "true";
+        }
+        // Not defined by code
+        return null;
+    }
+
+    private @org.jspecify.annotations.Nullable String sucraft$getDefinedByCodeAutoRegister(org.bukkit.block.BlockType type) {
+        // Check for private by class type
+        var typeNMS = org.bukkit.craftbukkit.block.CraftBlockType.bukkitToMinecraftNew(type);
+        var isPrivateByClassType = switch (typeNMS) {
+            case net.minecraft.world.level.block.AbstractBedBlock _,
+                 net.minecraft.world.level.block.AbstractCandleBlock _,
+                 net.minecraft.world.level.block.AbstractCauldronBlock _,
+                 net.minecraft.world.level.block.AbstractFurnaceBlock _,
+                 net.minecraft.world.level.block.AbstractSkullBlock _,
+                 net.minecraft.world.level.block.AnvilBlock _,
+                 net.minecraft.world.level.block.BannerBlock _,
+                 net.minecraft.world.level.block.BarrelBlock _,
+                 net.minecraft.world.level.block.BarrierBlock _,
+                 net.minecraft.world.level.block.BeaconBlock _,
+                 net.minecraft.world.level.block.BeehiveBlock _,
+                 net.minecraft.world.level.block.BrewingStandBlock _,
+                 net.minecraft.world.level.block.CakeBlock _,
+                 net.minecraft.world.level.block.CampfireBlock _,
+                 net.minecraft.world.level.block.ComparatorBlock _,
+                 net.minecraft.world.level.block.ComposterBlock _,
+                 net.minecraft.world.level.block.CrafterBlock _,
+                 net.minecraft.world.level.block.DaylightDetectorBlock _,
+                 net.minecraft.world.level.block.DecoratedPotBlock _,
+                 net.minecraft.world.level.block.DispenserBlock _,
+                 net.minecraft.world.level.block.DoorBlock _,
+                 net.minecraft.world.level.block.DragonEggBlock _,
+                 net.minecraft.world.level.block.FenceGateBlock _,
+                 net.minecraft.world.level.block.HopperBlock _,
+                 net.minecraft.world.level.block.LanternBlock _,
+                 net.minecraft.world.level.block.LecternBlock _,
+                 net.minecraft.world.level.block.LightBlock _,
+                 net.minecraft.world.level.block.JukeboxBlock _,
+                 net.minecraft.world.level.block.NoteBlock _,
+                 net.minecraft.world.level.block.RedstoneLampBlock _,
+                 net.minecraft.world.level.block.RepeaterBlock _,
+                 net.minecraft.world.level.block.RespawnAnchorBlock _,
+                 net.minecraft.world.level.block.SculkCatalystBlock _,
+                 net.minecraft.world.level.block.SculkSensorBlock _,
+                 net.minecraft.world.level.block.SculkShriekerBlock _,
+                 net.minecraft.world.level.block.ShelfBlock _,
+                 net.minecraft.world.level.block.SignBlock _,
+                 net.minecraft.world.level.block.ShulkerBoxBlock _,
+                 net.minecraft.world.level.block.SpawnerBlock _,
+                 net.minecraft.world.level.block.TrapDoorBlock _,
+                 net.minecraft.world.level.block.TripWireHookBlock _,
+                 net.minecraft.world.level.block.WeatheringCopperBulbBlock _,
+                 net.minecraft.world.level.block.WeatheringCopperGolemStatueBlock _ -> true;
+            case net.minecraft.world.level.block.AbstractChestBlock<?> _ -> !(typeNMS instanceof net.minecraft.world.level.block.EnderChestBlock);
+            default -> false;
+        };
+        if (isPrivateByClassType) {
+            return "private";
+        }
+        // Check for private by tags
+        if (
+            type.is(io.papermc.paper.registry.keys.tags.BlockTypeTagKeys.ENCHANTMENT_POWER_PROVIDER)
+        ) {
+            return "private";
+        }
+        // Check for public by class type
+        var isPublicByClassType = switch (typeNMS) {
+            case net.minecraft.world.level.block.BellBlock _,
+                 net.minecraft.world.level.block.CartographyTableBlock _,
+                 net.minecraft.world.level.block.CraftingTableBlock _,
+                 net.minecraft.world.level.block.EnchantingTableBlock _,
+                 net.minecraft.world.level.block.EnderChestBlock _,
+                 net.minecraft.world.level.block.LoomBlock _,
+                 net.minecraft.world.level.block.GrindstoneBlock _,
+                 net.minecraft.world.level.block.StonecutterBlock _ -> true;
+            default -> false;
+        };
+        if (isPublicByClassType) {
+            return "public";
+        }
+        // Check for public by identity
+        if (
+            type == org.bukkit.block.BlockType.FLETCHING_TABLE
+                || type == org.bukkit.block.BlockType.LODESTONE
+        ) {
+            return "true";
+        }
+        // Not defined by code
+        return null;
+    }
+    // SuCraft end - Define some protections by code
+
+    private final IdentityHashMap<BlockState, Map<String, String>> sucraft$blockStateProtectionConfigurationCache = new IdentityHashMap<>(); // SuCraft - Speed up protection configuration lookup
+
     @SuppressWarnings("deprecation")
     public String resolveProtectionConfiguration(BlockState state, String node) {
+        // SuCraft start - Define some protections by code
+        if (node.equals("enabled")) {
+            var definedByCode = sucraft$getDefinedByCodeEnabled(state.getType().asBlockType());
+            if (definedByCode != null) {
+                return definedByCode;
+            }
+        } else if (node.equals("autoRegister")) {
+            var definedByCode = sucraft$getDefinedByCodeAutoRegister(state.getType().asBlockType());
+            if (definedByCode != null) {
+                return definedByCode;
+            }
+        }
+        // SuCraft end - Define some protections by code
+        // SuCraft start - Speed up protection configuration lookup
+        return sucraft$blockStateProtectionConfigurationCache.computeIfAbsent(state, _ -> new it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap<>(1)).computeIfAbsent(node, nodeKey -> this.sucraft$resolveProtectionConfiguration_orig(state, nodeKey));
+    }
+
+    private String sucraft$resolveProtectionConfiguration_orig(BlockState state, String node) {
+        // SuCraft end - Speed up protection configuration lookup
         Material material = state.getType();
         String cacheKey = material.toString() + "-" + node;
         if (protectionConfigurationCache.containsKey(cacheKey)) {
@@ -1574,50 +1760,23 @@ public class LWC {
      * @return
      */
     public String resolveProtectionConfiguration(Block block, String node) {
-        Material material = block.getType();
-        if (material == null) {
-            return null;
-        }
-        String cacheKey = material.toString() + "-" + node;
-        if (protectionConfigurationCache.containsKey(cacheKey)) {
-            return protectionConfigurationCache.get(cacheKey);
-        }
-
-        List<String> names = new ArrayList<>();
-
-        String materialName = normalizeMaterialName(material);
-
-        // add the names without the block data
-        names.add(materialName);
-        names.add(material.toString());
-        names.add(material.toString().toLowerCase());
-
-        if (materialName.contains("_")) { // Prefix wildcarding for shulker boxes & gates
-            int i = materialName.indexOf("_") + 1;
-            while (i > 0) {
-                names.add("*_" + materialName.substring(i));
-                names.add("*_" + materialName.substring(i).toLowerCase());
-                i = materialName.indexOf("_", i) + 1;
+        // SuCraft start - Define some protections by code
+        if (node.equals("enabled")) {
+            var definedByCode = sucraft$getDefinedByCodeEnabled(block.getType().asBlockType());
+            if (definedByCode != null) {
+                return definedByCode;
+            }
+        } else if (node.equals("autoRegister")) {
+            var definedByCode = sucraft$getDefinedByCodeAutoRegister(block.getType().asBlockType());
+            if (definedByCode != null) {
+                return definedByCode;
             }
         }
-
-        // Add the wildcards last so it can be overriden
-        names.add("*");
-
-        String value = configuration.getString("protections." + node);
-
-        for (String name : names) {
-            String temp = configuration.getString("protections.blocks." + name + "." + node);
-
-            if (temp != null && !temp.isEmpty()) {
-                value = temp;
-                break;
-            }
-        }
-
-        protectionConfigurationCache.put(cacheKey, value);
-        return value;
+        // SuCraft end - Define some protections by code
+        return this.resolveProtectionConfiguration(block.getType(), node); // SuCraft start - Speed up protection configuration
     }
+
+    private final IdentityHashMap<Material, Map<String, String>> sucraft$materialProtectionConfigurationCache = new IdentityHashMap<>(); // SuCraft - Speed up protection configuration lookup
 
     /**
      * Get the appropriate config value for the block (protections.block.node)
@@ -1630,6 +1789,25 @@ public class LWC {
         if (material == null) {
             return null;
         }
+        // SuCraft start - Define some protections by code
+        if (node.equals("enabled")) {
+            var definedByCode = sucraft$getDefinedByCodeEnabled(material.asBlockType());
+            if (definedByCode != null) {
+                return definedByCode;
+            }
+        } else if (node.equals("autoRegister")) {
+            var definedByCode = sucraft$getDefinedByCodeAutoRegister(material.asBlockType());
+            if (definedByCode != null) {
+                return definedByCode;
+            }
+        }
+        // SuCraft end - Define some protections by code
+        // SuCraft start - Speed up protection configuration lookup
+        return sucraft$materialProtectionConfigurationCache.computeIfAbsent(material, _ -> new it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap<>(1)).computeIfAbsent(node, nodeKey -> this.sucraft$resolveProtectionConfiguration_orig(material, nodeKey));
+    }
+
+    private String sucraft$resolveProtectionConfiguration_orig(Material material, String node) {
+        // SuCraft end - Speed up protection configuration lookup
         String cacheKey = "00-" + material.toString() + "-" + node;
         if (protectionConfigurationCache.containsKey(cacheKey)) {
             return protectionConfigurationCache.get(cacheKey);
@@ -2072,6 +2250,10 @@ public class LWC {
         plugin.loadLocales();
         plugin.loadEvents();
         protectionConfigurationCache.clear();
+        // SuCraft start - Speed up protection configuration lookup
+        sucraft$blockStateProtectionConfigurationCache.clear();
+        sucraft$materialProtectionConfigurationCache.clear();
+        // SuCraft end - Speed up protection configuration lookup
         Configuration.reload();
         alternativeHoppers = configuration.getBoolean("optional.alternativeHopperProtection", false);
         moduleLoader.dispatchEvent(new LWCReloadEvent());

@@ -239,6 +239,11 @@ val targetFiles = arrayListOf(
         "bukkit-plugins/forked/CoreProtect"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/LWCX.jar",
+        "bukkit-plugins/forked/LWCX/build/libs/LWC-Paper-2.5.0-SuCraft.jar",
+        ":plugins:LWCX:shadowJar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/PermissionsBukkit.jar",
         "bukkit-plugins/forked/PermissionsBukkit/build/libs/bukkit-permissions-2.5-SuCraft.jar",
         ":plugins:permissions-bukkit:jar"

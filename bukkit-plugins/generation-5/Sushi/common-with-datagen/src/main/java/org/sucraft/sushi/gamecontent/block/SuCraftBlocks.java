@@ -577,6 +577,7 @@ public final class SuCraftBlocks {
             ))
             .slab()
             .stairs()
+            .stoneWall()
             .propertiesFinalizer(SuCraftBlocks::finalizeFlintBlockProperties)
             .build();
 
@@ -585,6 +586,7 @@ public final class SuCraftBlocks {
             .fullBlock().vanilla(Blocks.DEEPSLATE_TILES)
             .slab()
             .stairs()
+            .stoneWall()
             .propertiesFinalizer(SuCraftBlocks::finalizeFlintBlockProperties)
             .build();
 
@@ -622,7 +624,7 @@ public final class SuCraftBlocks {
             .stairs().stairsFallback(Blocks.POLISHED_SULFUR_STAIRS).stairsTag(BlockTags.BEACON_BASE_BLOCKS)
             .stoneWall().wallFallback(Blocks.POLISHED_SULFUR_WALL).wallTag(BlockTags.BEACON_BASE_BLOCKS)
             .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.BAMBOO_BUTTON)
-            .stonePressurePlate().pressurePlateFallback(Blocks.BAMBOO_PRESSURE_PLATE)
+            // No pressure plate: light weighted pressure plate already exists
             .build();
 
     public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate RAW_GOLD_BLOCK =
@@ -656,7 +658,7 @@ public final class SuCraftBlocks {
             .stairs().stairsFallback(Blocks.POLISHED_DIORITE_STAIRS).stairsTag(BlockTags.BEACON_BASE_BLOCKS)
             .stoneWall().wallFallback(Blocks.DIORITE_WALL).wallTag(BlockTags.BEACON_BASE_BLOCKS)
             .stoneButton(BlockSetType.STONE).buttonFallback(Blocks.PALE_OAK_BUTTON)
-            .stonePressurePlate().pressurePlateFallback(Blocks.PALE_OAK_PRESSURE_PLATE)
+            // No pressure plate: heavy weighted pressure plate already exists
             .build();
 
     public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate RAW_IRON_BLOCK =

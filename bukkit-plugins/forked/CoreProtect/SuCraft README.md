@@ -2,8 +2,13 @@ This submodule was originally created using:
 ```bash
 git remote add coreprotect-upstream https://github.com/PlayPro/CoreProtect.git
 git fetch --no-tags coreprotect-upstream
+```
+followed by
+```bash
 git subtree add --squash --prefix=bukkit-plugins/forked/CoreProtect coreprotect-upstream master
 ```
+If you newly cloned the SuCraft repository, you can add the remote with the same `git remote add` + `git fetch` commands as above.
+
 Updates can be merged with:
 ```bash
 git fetch --no-tags coreprotect-upstream

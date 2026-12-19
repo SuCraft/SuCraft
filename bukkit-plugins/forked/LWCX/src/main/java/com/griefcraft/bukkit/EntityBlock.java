@@ -1,6 +1,6 @@
 package com.griefcraft.bukkit;
 
-import com.destroystokyo.paper.block.BlockSoundGroup;
+// import com.destroystokyo.paper.block.BlockSoundGroup; // SuCraft - Fix for Paper 26.4
 import org.bukkit.Chunk;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
@@ -226,10 +226,12 @@ public class EntityBlock implements Block {
         return false;
     }
 
-    @Override
-    public @NotNull BlockSoundGroup getSoundGroup() {
-        return null;
-    }
+    // SuCraft start - Fix for Paper 26.4
+    // @Override
+    // public @NotNull SoundGroup getBlockSoundGroup() {
+    //     return null;
+    // }
+    // SuCraft end - Fix for Paper 26.4
 
     @Override
     public @NotNull SoundGroup getBlockSoundGroup() {

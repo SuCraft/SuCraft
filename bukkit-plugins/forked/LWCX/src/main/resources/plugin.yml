@@ -1,7 +1,9 @@
 name: LWC
 main: com.griefcraft.lwc.LWCPlugin
 version: ${version}
-api-version: "26.1"
+# SuCraft start - Update API version
+api-version: 26.4
+# SuCraft end - Update API version
 author: Hidendra
 authors: [pop4959, Me_Goes_RAWR]
 website: https://www.spigotmc.org/resources/lwc-extended.69551/
@@ -26,12 +28,18 @@ commands:
     usage: /<command>
     permission: lwc.admin
   cpublic:
+    # SuCraft start - Add more command aliases
+    aliases: [public]
+    # SuCraft end - Add more command aliases
     description: Create a protection that is accessible by anyone but protectable by no one.
     usage: /<command>
   cpassword:
     description: Create a protection that required a password to access it.
     usage: /<command> <password>
   cprivate:
+    # SuCraft start - Add more command aliases
+    aliases: [private]
+    # SuCraft end - Add more command aliases
     description: Create a protection that only you and specific groups or people can access.
     usage: /<command> <Users/Groups>
   cdonation:
@@ -44,6 +52,9 @@ commands:
     description: Creates a chest that can be taken from, but only removed by player with access.
     usage: /<command>
   cmodify:
+    # SuCraft start - Add more command aliases
+    aliases: [modify]
+    # SuCraft end - Add more command aliases
     description: Modify an existing private protection.
     usage: /<command> <Modifications>
   cunlock:
@@ -53,11 +64,17 @@ commands:
     description: View info on an existing protection.
     usage: /<command>
   cremove:
+    # SuCraft start - Add more command aliases
+    aliases: [remove]
+    # SuCraft end - Add more command aliases
     description: Remove an existing protection.
     usage: /<command>
   cremoveall:
     description: Removes all protections owned by the player
     usage: /<command>
+    # SuCraft start - Add more command permissions
+    permission: lwc.removeall
+    # SuCraft end - Add more command permissions
   climits:
     description: View your current protection limits.
     usage: /<command>

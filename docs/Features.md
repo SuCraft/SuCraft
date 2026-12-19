@@ -335,6 +335,11 @@ Tridents can be enchanted with looting.
 
 ## Changes to entities
 
+### Copper golem
+
+Copper golems are disabled.
+They will be enabled again when suitable anti-grief measures are in place.
+
 ### Ender dragon
 
 The ender dragon sometimes drops an elytra when killed.
@@ -1428,6 +1433,27 @@ It contains a barrel and chest with some loot.
 ### Anti-grief
 
 CoreProtect logs all changes, and can be used to roll back.
+
+### Block protections
+
+Many blocks can be protected from being broken or used (like chests) by other players.
+
+You can use the following commands to create/modify protections:
+* `/cremove` + right-click a protected block:\
+  Remove the protection from a block
+* `/cprivate` + right-click an unprotected block (so you have to do `/cremove` first if it is already protected):\
+  Make a block private (only you can access)
+* `/cpublic` + right-click an unprotected block (so you have to do `/cremove` first if it is already protected):\
+  Make a block public (anyone can access, only you can remove)
+* `/cmodify <name>` + right-click a protected block:\
+  Give a specific person access to a block that you own
+
+Some blocks, such as chests, are automatically protected as "private" when you place them.
+Some blocks, such as crafting tables, are automatically protected as "public" when you place them.
+Some blocks, such as torches, are not automatically protected when placed,
+but can be manually protected with a command later.
+
+Blocks placed near the ender dragon area cannot be protected.
 
 ### Crafting table command
 

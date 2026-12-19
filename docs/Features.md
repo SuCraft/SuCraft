@@ -1631,6 +1631,10 @@ On request, players can also be marked by Martijn to have PVP on everywhere.
 When someone is defeated in PVP, a message is broadcasted.
 In addition, the head of the killed player is dropped.
 
+### Redeem command
+
+The `/redeem <code>` command allows you to redeem a prize if you have a gift code.
+
 ### Rules command
 
 The `/rules` command shows the rules.

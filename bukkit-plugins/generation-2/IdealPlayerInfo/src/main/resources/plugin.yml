@@ -1,0 +1,10 @@
+name: IdealPlayerInfo
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.IdealPlayerInfo.IdealPlayerInfo
+depend: [MartijnsRewardTokens]
+commands:
+  redeem:
+    description: Redeem gift codes

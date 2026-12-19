@@ -1,0 +1,7 @@
+name: MartijnsPortals
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.portals.main.MartijnsPortalsPlugin
+depend: [MartijnsUtils]

@@ -319,6 +319,11 @@ val targetFiles = arrayListOf(
         ":plugins:MartijnsNoSnowOrIceFormation:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsPortals.jar",
+        "bukkit-plugins/generation-3/MartijnsPortals/build/libs/MartijnsPortals-x.5.0-SNAPSHOT.jar",
+        ":plugins:MartijnsPortals:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/MartijnsRewardTokens.jar",
         "bukkit-plugins/generation-3/MartijnsRewardTokens/build/libs/MartijnsRewardTokens-x.3.0-SNAPSHOT.jar",
         ":plugins:MartijnsRewardTokens:jar"

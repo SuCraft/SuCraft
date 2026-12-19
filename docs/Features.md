@@ -319,6 +319,11 @@ An elytra can be enchanted with thorns and every type of protection.
 You can use the `/10years` command while holding an elytra,
 to create a special celebratory elytra that leaves a trail of fireworks.
 
+### Eye of ender
+
+Throwing an eye of ender gives you a warning about looking for strongholds in
+terrain that was generated in a previous server version.
+
 ### Hoe
 
 Hoes can be enchanted with bane of arthropods, fire aspect, knockback, sharpness and smite.

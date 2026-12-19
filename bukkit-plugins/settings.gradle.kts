@@ -27,5 +27,6 @@ includeBuild("generation-3/MartijnsUtils/MinecraftUtils") { name = "MartijnsMine
 includeBuild("generation-3/MartijnsUtils/RegularBackups") { name = "MartijnsRegularBackups" }
 includeBuild("generation-3/MartijnsUtils/SerializeIntoSQL") { name = "MartijnsSerializeIntoSQL" }
 includeBuild("generation-3/MartijnsUtils/WrapperPlugin") { name = "MartijnsUtilsWrapper" }
+includeBuild("generation-3/PlaytimeCount") { name = "PlaytimeCount" }
 includeBuild("generation-4/Suteki") { name = "Suteki" }
 includeBuild("generation-5/Sushi") { name = "Sushi" }

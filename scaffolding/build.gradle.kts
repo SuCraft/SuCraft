@@ -299,6 +299,11 @@ val targetFiles = arrayListOf(
         ":plugins:MartijnsutilsWrapper:shadowJar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/PlaytimeCount.jar",
+        "bukkit-plugins/generation-3/PlaytimeCount/build/libs/PlaytimeCount-x.2.0-SNAPSHOT.jar",
+        ":plugins:PlaytimeCount:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/Suteki.jar",
         "bukkit-plugins/generation-4/Suteki/build/libs/Suteki-0.3-SNAPSHOT-all.jar",
         ":plugins:Suteki:shadowJar"

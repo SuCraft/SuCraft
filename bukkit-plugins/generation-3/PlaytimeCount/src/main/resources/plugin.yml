@@ -1,0 +1,6 @@
+name: PlaytimeCount
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: sucraft.playtimecount.PlaytimeCount

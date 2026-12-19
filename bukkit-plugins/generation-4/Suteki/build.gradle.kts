@@ -45,11 +45,8 @@ dependencies {
     compileOnly("dev.jorel:commandapi-paper-core:12.1.0")
     compileOnly("com.sk89q.worldedit:worldedit-core:7.4.7-SNAPSHOT")
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.4.7-SNAPSHOT")
-    // compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Core:2.16.3")
-    // compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit:2.16.3") { isTransitive = false }
     // Permissions
     compileOnly("com.platymuus:bukkit-permissions:2.5-SuCraft")
-    // WorldEdit
     // WorldGuard
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.22")
 }

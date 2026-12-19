@@ -1568,6 +1568,14 @@ Iron donators can create a player compass, by holding a compass and using the `/
 The compass will then always point to them (the player that created it).
 It can be given to other players.
 
+### PVP
+
+PVP arenas can be defined by Martijn.
+Inside a PVP arena, players can attack each other.
+Items with durability (such as swords and bows) do not lose any durability in a PVP arena.
+
+On request, players can also be marked by Martijn to have PVP on everywhere.
+
 ### Rules command
 
 The `/rules` command shows the rules.

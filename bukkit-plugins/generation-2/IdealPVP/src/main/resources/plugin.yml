@@ -1,0 +1,14 @@
+name: IdealPVP
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.IdealPVP.IdealPVP
+softdepend: [WorldGuard]
+permissions:
+  idealpvp.alwayson:
+    description: Have PvP always on
+    default: false
+  idealpvp.alwaysoff:
+    description: Have PvP always off
+    default: false

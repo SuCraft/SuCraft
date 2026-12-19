@@ -1,0 +1,11 @@
+name: IdealMobSpawners
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.IdealMobSpawners.IdealMobSpawners
+softdepend: [IdealLogbook, WorldGuard, DonatorManagement, MartijnsUtils]
+permissions:
+  idealmobspawners.nolog:
+    description: Leave no logs
+    default: false

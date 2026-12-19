@@ -199,6 +199,22 @@ You can write on signs with [hex color codes](https://www.spigotmc.org/attachmen
 
 Snow blocks can be crafted into 4 snowballs.
 
+### Spawner
+
+Mob spawners, when broken, can drop additional rewards:
+* Bedrock
+* Elytra
+* Enchanted golden apple
+* Mob head
+* Music disc
+* Name tag
+* Nether star
+* Spawner\
+  (You can place the spawner, but you won't be able to pick it up again.\
+  You can use a spawn egg on a spawner to change the type of the spawner.)
+* Spawner egg\
+  (You can use the spawn egg on a spawner to change the type of the spawner.)
+
 ### Stairs
 
 Crafting stairs using the crafting table yields an amount of 6.

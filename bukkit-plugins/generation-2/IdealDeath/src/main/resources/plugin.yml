@@ -1,0 +1,11 @@
+name: IdealDeath
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.IdealDeath.IdealDeath
+depend: [MartijnsUtils]
+commands:
+  deathtp:
+    description: Teleport to death location
+    aliases: [grave]

@@ -20,8 +20,11 @@ if (!project.layout.projectDirectory.file("../../forked/CoreProtect/target/CoreP
 }
 
 dependencies {
+    // Suki
     compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
+    // Own plugins
     compileOnly("org.sucraft.ideallogbook:IdealLogbook:x.2.0-SNAPSHOT")
+    // External plugins
     compileOnly("net.coreprotect:CoreProtect:25.0-SuCraft")
 }
 

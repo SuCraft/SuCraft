@@ -9,7 +9,9 @@ plugins {
 }
 
 dependencies {
+    // Suki
     compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
+    // External plugins
     compileOnly("com.sk89q.worldedit:worldedit-core:7.4.7-SNAPSHOT")
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.4.7-SNAPSHOT")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.22")

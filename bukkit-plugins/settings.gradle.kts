@@ -15,6 +15,7 @@ includeBuild("forked/LWCX") { name = "LWCX"}
 includeBuild("forked/PermissionsBukkit") { name = "permissions-bukkit"}
 includeBuild("generation-1/CreativeFlySuCraft") { name = "CreativeFlySuCraft" }
 includeBuild("generation-2/DonatorManagement") { name = "DonatorManagement" }
+includeBuild("generation-2/IdealDeath") { name = "IdealDeath" }
 includeBuild("generation-2/IdealLogbook") { name = "IdealLogbook" }
 includeBuild("generation-2/IdealPVP") { name = "IdealPVP" }
 includeBuild("generation-2/IdealServerInfo") { name = "IdealServerInfo" }

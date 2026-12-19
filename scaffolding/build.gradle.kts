@@ -259,6 +259,11 @@ val targetFiles = arrayListOf(
         ":plugins:DonatorManagement:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/IdealDeath.jar",
+        "bukkit-plugins/generation-2/IdealDeath/build/libs/IdealDeath-x.3.0-SNAPSHOT.jar",
+        ":plugins:IdealDeath:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/IdealLogbook.jar",
         "bukkit-plugins/generation-2/IdealLogbook/build/libs/IdealLogbook-x.2.0-SNAPSHOT.jar",
         ":plugins:IdealLogbook:jar"

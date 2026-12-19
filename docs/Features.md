@@ -1457,7 +1457,7 @@ Blocks placed near the ender dragon area cannot be protected.
 
 ### Crafting table command
 
-The `/craft` commands opens a crafting table.
+The `/craft` command opens a crafting table.
 
 This command still exists, but players can no longer use it (it was not deemed suitable for survival gameplay).
 
@@ -1490,9 +1490,14 @@ There are 4 tiers of donators: Stone, Iron, Gold and Diamond.
 
 ### Ender chest command
 
-The `/enderchest` commands opens the ender chest.
+The `/enderchest` command opens the ender chest.
 
 This command still exists, but players can no longer use it (it was not deemed suitable for survival gameplay).
+
+### Grave teleport
+
+The `/grave` command teleports you to your last death location.
+This is only available for 20 minutes after your death.
 
 ### Homes
 
@@ -1601,6 +1606,9 @@ Inside a PVP arena, players can attack each other.
 Items with durability (such as swords and bows) do not lose any durability in a PVP arena.
 
 On request, players can also be marked by Martijn to have PVP on everywhere.
+
+When someone is defeated in PVP, a message is broadcasted.
+In addition, the head of the killed player is dropped.
 
 ### Rules command
 

@@ -1,0 +1,31 @@
+name: MartijnsRewardTokens
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.rewardtokens.main.MartijnsRewardTokensPlugin
+depend: [MartijnsUtils, MartijnsHomes]
+commands:
+  rewards:
+    description: Take a look at available rewards
+    aliases: [tokens, rewardtokens, tok, st, sucrafttokens, reward, token]
+    permission: martijnsrewardtokens.rewards
+  addtokens:
+    description: Add tokens to a player
+    permission: martijnsrewardtokens.granttokens
+  subtracttokens:
+    description: Subtract tokens from a player
+    permission: martijnsrewardtokens.granttokens
+  seetokens:
+    description: See a player's tokens
+    permission: martijnsrewardtokens.seeothertokens
+permissions:
+  martijnsrewardtokens.rewards:
+    description: Use the rewards command
+    default: true
+  martijnsrewardtokens.granttokens:
+    description: Use the addtokens and subtracttokens commands
+    default: op
+  martijnsrewardtokens.seeothertokens:
+    description: See other players' tokens
+    default: op

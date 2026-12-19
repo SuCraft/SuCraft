@@ -1507,7 +1507,7 @@ continue an exploration adventure or check on your farms.
 `/home` - Teleport home\
 `/sethome` - Set your home
 
-You can buy new homes with [Reward Tokens](#reward-tokens) (`/rewards 1`).\
+You can buy new homes with [SuCraft Tokens](#tokens-and-rewards) (`/rewards 1`).\
 You can then use `/home <num>` and `/home <num>`.
 
 If you have more than one home, use `/homes` to see a list of your homes.
@@ -1634,3 +1634,13 @@ In addition, the head of the killed player is dropped.
 ### Rules command
 
 The `/rules` command shows the rules.
+
+### Tokens and rewards
+
+You automatically get 5 SuCraft Tokens every hour!
+Save them up and use `/rewards` to buy cool extras,
+including rare/unobtainable items and new [homes](#homes).
+
+You can also get some extra Tokens for [voting](#voting) for the server with `/vote`.
+
+Thanks for reading this :) Use `/redeem monorepo` to get 5 Tokens for free!

@@ -1,0 +1,60 @@
+name: MartijnsHomes
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.homes.main.MartijnsHomesPlugin
+depend: [MartijnsUtils, Suteki]
+commands:
+  home:
+    description: Teleport home
+    permission: martijnshomes.home
+  sethome:
+    description: Set home
+    permission: martijnshomes.sethome
+  granthomes:
+    description: Give a player homes
+    permission: martijnshomes.granthomes
+  homes:
+    description: List your homes
+    permission: martijnshomes.homes
+  namehome:
+    description: Name a home
+    permission: martijnshomes.namehome
+permissions:
+  martijnshomes.home:
+    description: Teleport home
+    default: true
+  martijnshomes.home.other:
+    description: Teleport to homes of other players
+    default: op
+  martijnshomes.home.martijn:
+    description: Teleport to homes of Martijn
+    default: false
+  martijnshomes.sethome:
+    description: Set home
+    default: true
+  martijnshomes.sethome.other:
+    description: Set the homes of other players
+    default: op
+  martijnshomes.sethome.martijn:
+    description: Set the home of Martijn
+    default: false
+  martijnshomes.namehome:
+    description: Give your homes names
+    default: true
+  martijnshomes.homes:
+    description: See a list of your homes
+    default: true
+  martijnshomes.homes.other:
+    description: See a list of the homes of someone
+    default: op
+  martijnshomes.homes.martijn:
+    description: See a list of the homes of Martijn
+    default: op
+  martijnshomes.nohomesetdelay:
+    description: Do not get a timeout for changing homes
+    default: op
+  martijnshomes.granthomes:
+    description: Grant extra homes
+    default: op

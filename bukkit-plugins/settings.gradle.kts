@@ -22,6 +22,7 @@ includeBuild("generation-2/IdealServerInfo") { name = "IdealServerInfo" }
 includeBuild("generation-2/IdealVanish") { name = "IdealVanish" }
 includeBuild("generation-3/MartijnsEconomy") { name = "MartijnsEconomy" }
 includeBuild("generation-3/MartijnsHealing") { name = "MartijnsHealing" }
+includeBuild("generation-3/MartijnsHomes") { name = "MartijnsHomes" }
 includeBuild("generation-3/MartijnsUtils/GeneralUtils") { name = "MartijnsGeneralUtils" }
 includeBuild("generation-3/MartijnsUtils/MinecraftUtils") { name = "MartijnsMinecraftUtils" }
 includeBuild("generation-3/MartijnsUtils/RegularBackups") { name = "MartijnsRegularBackups" }

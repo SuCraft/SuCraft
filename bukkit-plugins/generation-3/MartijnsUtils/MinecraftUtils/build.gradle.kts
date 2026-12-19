@@ -35,7 +35,6 @@ dependencies {
     compileOnly("nl.martijnmuijsers.utils:MartijnsSerializeIntoSQL:0.0.2-SNAPSHOT")
     // Own plugins
     compileOnly("org.sucraft.suteki:Suteki:0.3-SNAPSHOT")
-    // compileOnly("org.sucraft.suteki:Sushi:0.1-SNAPSHOT")
     compileOnly("net.coreprotect:CoreProtect:25.0-SuCraft")
     compileOnly("com.griefcraft:lwc:2.5.0-SuCraft")
     // Suki

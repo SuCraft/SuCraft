@@ -1501,7 +1501,21 @@ This is only available for 20 minutes after your death.
 
 ### Homes
 
-When you teleport to a home, you receive a message with a relevant quote.
+Homes are private teleports: use them to teleport back to your house,
+continue an exploration adventure or check on your farms.
+
+`/home` - Teleport home\
+`/sethome` - Set your home
+
+You can buy new homes with [Reward Tokens](#reward-tokens) (`/rewards 1`).\
+You can then use `/home <num>` and `/home <num>`.
+
+If you have more than one home, use `/homes` to see a list of your homes.
+For convenience, you can use `/namehome <num> <name>` to name a home,
+then you can use that name instead of the number (`/home <name>`).
+
+When you teleport home, you receive a message with a relevant quote.
+You only receive one such message every 10 minutes.
 
 ### Images in item frames
 

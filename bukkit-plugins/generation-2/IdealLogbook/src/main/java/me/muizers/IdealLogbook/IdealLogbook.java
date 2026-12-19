@@ -12,51 +12,51 @@ import java.util.logging.Logger;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class IdealLogbook extends JavaPlugin {
-	
+
 	public IdealLogbook plugin = this;
 	public final Logger logger = Logger.getLogger("Minecraft");
-	
+
 	ArrayList<String> logbook = new ArrayList<String>();
-	
+
 	@Override
 	public void onEnable() {
 		addStarToLogbook();
 		log("IdealLogbook " + getDescription().getVersion() + " enabled!");
 		log("Made by Muizers :)");
 	}
-	
+
 	@Override
 	public void onDisable() {
 		saveLogbook();
 		log("IdealLogbook " + getDescription().getVersion() + " disabled.");
 		log("Made by Muizers :)");
 	}
-	
+
 	public void log(String msg) {
 		this.logger.info("IdealLogbook | " + msg);
 	}
-	
+
 	public void logWarning(String msg) {
 		this.logger.warning("IdealLogbook | " + msg);
 	}
-	
+
 	// add string to the logbook
 	public void addToLogbook(String msg) {
 		String date_string = getCurrentDateString();
 		logbook.add(date_string + " " + msg);
 	}
-	
+
 	public void addStarToLogbook() {
 		logbook.add("*");
 	}
-	
+
 	// get a string of the date and time
 	public String getCurrentDateString() {
 		DateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
 		Calendar cal = Calendar.getInstance();
 		return dateFormat.format(cal.getTime());
 	}
-	
+
 	// save the logbook
 	public void saveLogbook() {
 		try {
@@ -70,5 +70,5 @@ public class IdealLogbook extends JavaPlugin {
 			logWarning("IOException while saving logbook");
 		}
 	}
-	
+
 }

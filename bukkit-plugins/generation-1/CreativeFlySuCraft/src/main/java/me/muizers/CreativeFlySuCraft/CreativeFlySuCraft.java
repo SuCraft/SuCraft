@@ -33,20 +33,20 @@ import org.bukkit.plugin.java.JavaPlugin;
 import me.muizers.IdealLogbook.IdealLogbook;
 
 public class CreativeFlySuCraft extends JavaPlugin implements Listener {
-	
+
 	public CreativeFlySuCraft plugin = this;
 	public final Logger logger = Logger.getLogger("Minecraft");
-	
+
 	IdealLogbook logbook = null;
 	int tid;
 	int sid;
-	
+
 	// hashmap that will keep the players and if they have creative flying enabled
 	HashMap<Player, Boolean> creativefly_enabled = new HashMap<>();
-	
+
 	// hashset that will store the players that have flown
 	HashSet<String> fly_cache = new HashSet<>();
-	
+
 	@Override
 	public void onEnable() {
 		log("Searching for logbook...");
@@ -89,7 +89,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 		log("CreativeFly " + getDescription().getVersion() + " enabled!");
 		log("Made by Muizers :)");
 	}
-	
+
 	@Override
 	public void onDisable() {
 		log("Saving players...");
@@ -100,7 +100,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 		log("CreativeFly " + getDescription().getVersion() + " disabled.");
 		log("Made by Muizers :)");
 	}
-	
+
 	public void fixPoorCreatives() {
 		for (Player p : getServer().getOnlinePlayers()) {
 			if (p.getGameMode() == GameMode.CREATIVE) {
@@ -112,60 +112,60 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			}
 		}
 	}
-	
+
 	@EventHandler
 	public void onJoin(PlayerJoinEvent event) {
 		Player p = event.getPlayer();
 		load(p);
 	}
-	
+
 	@EventHandler
 	public void onQuit(PlayerQuitEvent event) {
 		Player p = event.getPlayer();
 		save(p);
 		flush(p);
 	}
-	
+
 	@EventHandler
 	public void onKick(PlayerKickEvent event) {
 		Player p = event.getPlayer();
 		save(p);
 		flush(p);
 	}
-	
+
 	@EventHandler
 	public void onWorldChange(PlayerChangedWorldEvent event) {
 		updateFlightAccess(event.getPlayer());
 	}
-	
+
 	@EventHandler
 	public void onTeleport(PlayerTeleportEvent event) {
 		updateFlightAccess(event.getPlayer());
 	}
-	
+
 	@EventHandler
 	public void onDeath(PlayerDeathEvent event) {
 		updateFlightAccess(event.getEntity());
 	}
-	
+
 	@EventHandler
 	public void onRespawn(PlayerRespawnEvent event) {
 		updateFlightAccess(event.getPlayer());
 	}
-	
+
 	@EventHandler
 	public void onFly(PlayerToggleFlightEvent event) {
 		addFlyCache(event.getPlayer());
 	}
-	
+
 	public void log(String msg) {
 		this.logger.info("CreativeFly | " + msg);
 	}
-	
+
 	public void logWarning(String msg) {
 		this.logger.warning("CreativeFly | " + msg);
 	}
-	
+
 	// save data for a player
 	public void save(Player p) {
 		String fname = "plugins/CreativeFly/players/"+p.getName().toLowerCase()+".cf";
@@ -181,12 +181,12 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			stream.println("creativefly_enabled:"+creativefly_enabled.get(p));
 		}
 	}
-	
+
 	// flush data for a player
 	public void flush(Player p) {
 		creativefly_enabled.remove(p);
 	}
-	
+
 	// load data for a player
 	public void load(Player p) {
 		String fname = "plugins/CreativeFly/players/"+p.getName().toLowerCase()+".cf";
@@ -206,7 +206,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 									if (option.equalsIgnoreCase("creativefly_enabled")) {
 										boolean result;
 										try {
-											result = Boolean.parseBoolean(value); 
+											result = Boolean.parseBoolean(value);
 										} catch (@SuppressWarnings("unused") Exception e) {
 											result = false;
 											logWarning("Exception while parsing creativefly_enabled of " + p.getName() + "!");
@@ -227,7 +227,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 		}
 		p.setAllowFlight(creativefly_enabled.get(p));
 	}
-	
+
 	// returns a read stream that can be used, but it must be closed later
 	public BufferedReader createReadStream(String filename) {
 		FileInputStream fin;
@@ -236,13 +236,13 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			fin = new FileInputStream(filename);
 			//din = new DataInputStream(fin);
 			din = new BufferedReader(new InputStreamReader(fin));
-	 
+
 		} catch (@SuppressWarnings("unused") IOException e) {
 			logWarning("Error while creating read stream for " + filename);
 		}
 		return din;
 	}
-	
+
 	// returns a write stream that can be used, but it must be closed later
 	public PrintStream createWriteStream(String filename) {
 		FileOutputStream fout;
@@ -255,7 +255,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 		}
 		return ps;
 	}
-	
+
 	// create a directory
 	public void createDirectory(String fname) {
 	File main_dirs;
@@ -264,7 +264,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			main_dirs.mkdirs();
 		}
 	}
-	
+
 	// when a command is executed
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String commandLabel, String[] args) {
@@ -275,7 +275,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 		}
 		return false;
 	}
-		
+
 	// player commands
 	public void readCommand(Player player, String command, @SuppressWarnings("unused") String[] arguments) {
 		ChatColor GRAY = ChatColor.GRAY;
@@ -302,12 +302,12 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			}
 		}
 	}
-	
+
 	// console commands
 	public void readConsoleCommand(@SuppressWarnings("unused") String command, @SuppressWarnings("unused") String[] arguments) {
 		log("Maybe I'll implement a flying console sometime, but for now I'll have to dissapoint you, sorry. ~ Muizers :)");
 	}
-	
+
 	// switch fly mode
 	public void switchFlight(Player p) {
 		p.setAllowFlight(!p.getAllowFlight());
@@ -316,24 +316,24 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 		}
 		updateInternalFlightEnabled(p);
 	}
-	
+
 	// put fly mode to off
 	public void disableFlight(Player p) {
 		p.setAllowFlight(false);
 		updateInternalFlightEnabled(p);
 	}
-	
+
 	// put fly mode to on
 	public void enableFlight(Player p) {
 		p.setAllowFlight(true);
 		updateInternalFlightEnabled(p);
 	}
-	
+
 	// update the internal hasmap
 	public void updateInternalFlightEnabled(Player p) {
 		creativefly_enabled.put(p, p.getAllowFlight());
 	}
-	
+
 	// send fly status message after manual switch
 	public void sendFlightUpdateManual(Player p) {
 		ChatColor WHITE = ChatColor.WHITE;
@@ -343,7 +343,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			p.sendMessage(WHITE + "You have " + ChatColor.RED + "stopped" + WHITE + " flying.");
 		}
 	}
-	
+
 	// send fly status message after automatic switch
 	public void sendFlightUpdateAuto(Player p) {
 		ChatColor WHITE = ChatColor.WHITE;
@@ -353,7 +353,7 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			p.sendMessage(WHITE + "Your flight has been " + ChatColor.RED + " disabled.");
 		}
 	}
-	
+
 	// update the flight access by checking permissions
 	public void updateFlightAccess(Player p) {
 		if (p.getGameMode() == GameMode.SURVIVAL) {
@@ -374,12 +374,12 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			p.setAllowFlight(true);
 		}
 	}
-	
+
 	// clears the fly cache
 	public void clearFlyCache() {
 		fly_cache.clear();
 	}
-	
+
 	// add a player to the fly cache
 	public void addFlyCache(Player p) {
 		if ((!p.hasPermission("creativefly.nolog")) && (!(p.getGameMode() == GameMode.CREATIVE))) {
@@ -389,14 +389,14 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			}
 		}
 	}
-	
+
 	// adds to the logbook if available
 	public void addToLogbook(String msg) {
 		if (logbook != null) {
 			logbook.addToLogbook(msg);
 		}
 	}
-	
+
 	public void remind() {
 		for (Player p : getServer().getOnlinePlayers()) {
 			if (creativefly_enabled.containsKey(p) && creativefly_enabled.get(p)) {
@@ -407,5 +407,5 @@ public class CreativeFlySuCraft extends JavaPlugin implements Listener {
 			}
 		}
 	}
-	
+
 }

@@ -13,6 +13,7 @@ includeBuild("forked/Colored-Signs") { name = "Colored-Signs"}
 includeBuild("forked/CoreProtect") { name = "CoreProtect"}
 includeBuild("forked/PermissionsBukkit") { name = "permissions-bukkit"}
 includeBuild("generation-1/CreativeFlySuCraft") { name = "CreativeFlySuCraft" }
+includeBuild("generation-2/DonatorManagement") { name = "DonatorManagement" }
 includeBuild("generation-2/IdealLogbook") { name = "IdealLogbook" }
 includeBuild("generation-4/Suteki") { name = "Suteki" }
 includeBuild("generation-5/Sushi") { name = "Sushi" }

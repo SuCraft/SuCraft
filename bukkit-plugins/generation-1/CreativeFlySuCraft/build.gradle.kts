@@ -9,7 +9,7 @@ plugins {
 
 dependencies {
     compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
-    compileOnly("org.sucraft.ideallogbook:IdealLogbook:x.2.0")
+    compileOnly("org.sucraft.ideallogbook:IdealLogbook:x.2.0-SNAPSHOT")
 }
 
 tasks {

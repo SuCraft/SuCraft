@@ -1,0 +1,34 @@
+name: DonatorManagement
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.DonatorManagement.DonatorManagement
+softdepend: [IdealLogbook]
+commands:
+  donator:
+    description: Command for and about Donators
+    aliases: [donate, don, d, donation, donations]
+    permission: donatormanagement.command.donator
+  adddonatedamount:
+    description: Add an amount of donated money
+    permission: donatormanagement.command.adddonatedamount
+  getdonatedamount:
+    description: See an amount of donated money
+    permission: donatormanagement.command.getdonatedamount
+  setdonatedamount:
+    description: Set an amount of donated money
+    permission: donatormanagement.command.setdonatedamount
+permissions:
+  donatormanagement.command.donator:
+    description: Use the donator command
+    default: true
+  donatormanagement.command.adddonatedamount:
+    description: Use the adddonatedamount command
+    default: op
+  donatormanagement.command.getdonatedamount:
+    description: Use the getdonatedamount command
+    default: op
+  donatormanagement.command.setdonatedamount:
+    description: Use the setdonatedamount command
+    default: op

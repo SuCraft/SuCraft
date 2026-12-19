@@ -1443,6 +1443,10 @@ When you die, you receive a message with a relevant quote.
 
 The `/discord` command points people to the Discord server.
 
+### Donate command
+
+The `/donate` command shows information about donating.
+
 ### Donator perks
 
 There are 4 tiers of donators: Stone, Iron, Gold and Diamond.

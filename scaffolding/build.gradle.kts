@@ -245,12 +245,17 @@ val targetFiles = arrayListOf(
     ),
     FileToUpdateByGradleTask(
         "minecraft-server/plugins/CreativeFlySuCraft.jar",
-        "bukkit-plugins/generation-1/CreativeFlySuCraft/build/libs/CreativeFlySuCraft-2.0.jar",
+        "bukkit-plugins/generation-1/CreativeFlySuCraft/build/libs/CreativeFlySuCraft-2.0-SNAPSHOT.jar",
         ":plugins:CreativeFlySuCraft:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/DonatorManagement.jar",
+        "bukkit-plugins/generation-2/DonatorManagement/build/libs/DonatorManagement-x.3.0-SNAPSHOT.jar",
+        ":plugins:DonatorManagement:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/IdealLogbook.jar",
-        "bukkit-plugins/generation-2/IdealLogbook/build/libs/IdealLogbook-x.2.0.jar",
+        "bukkit-plugins/generation-2/IdealLogbook/build/libs/IdealLogbook-x.2.0-SNAPSHOT.jar",
         ":plugins:IdealLogbook:jar"
     ),
     FileToUpdateByGradleTask(

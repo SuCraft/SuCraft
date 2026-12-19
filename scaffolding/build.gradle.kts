@@ -284,6 +284,11 @@ val targetFiles = arrayListOf(
         ":plugins:IdealVanish:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsEconomy.jar",
+        "bukkit-plugins/generation-3/MartijnsEconomy/build/libs/MartijnsEconomy-x.3.0-SNAPSHOT.jar",
+        ":plugins:MartijnsEconomy:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/MartijnsUtils.jar",
         "bukkit-plugins/generation-3/MartijnsUtils/WrapperPlugin/build/libs/MartijnsUtilsWrapper-x.3.0-SNAPSHOT-all.jar",
         ":plugins:MartijnsutilsWrapper:shadowJar"

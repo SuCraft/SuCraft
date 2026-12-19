@@ -1533,6 +1533,13 @@ Inpsection commands:
 Commands only for emergency reasons:
 * `/fly` - Enable/disable flying
 
+### Money
+
+The currency used in shops is called GC (Gold Credits).
+
+The `/money` command allows you to see how much money you have.\
+The `/pay <name> <amount>` command lets you pay someone Gold Credits for something.
+
 ### Monster-free areas
 
 Some areas do not spawn hostile mobs. An example is Gotha.

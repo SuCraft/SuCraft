@@ -1,0 +1,33 @@
+name: MartijnsEconomy
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.economy.main.MartijnsEconomyPlugin
+depend: [MartijnsUtils]
+commands:
+  money:
+    description: Use MartijnsEconomy
+    aliases: [cash,ec,eco,wallet,balance,bal,goldcredits,gc,bank]
+  pay:
+    description: Pay money
+    aliases: [moneypay]
+permissions:
+  martijnseconomy.money:
+    description: See your money
+    default: true
+  martijnseconomy.money.other:
+    description: See the money of other players
+    default: op
+  martijnseconomy.money.set:
+    description: Set your money
+    default: op
+  martijnseconomy.money.set.other:
+    description: Set the money of other players
+    default: op
+  martijnseconomy.money.pay:
+    description: Pay other people money
+    default: true
+  martijnseconomy.transaction.see.live:
+    description: See live transactions
+    default: op

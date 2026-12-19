@@ -289,6 +289,11 @@ val targetFiles = arrayListOf(
         ":plugins:MartijnsEconomy:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsHealing.jar",
+        "bukkit-plugins/generation-3/MartijnsHealing/build/libs/MartijnsHealing-x.3.0-SNAPSHOT.jar",
+        ":plugins:MartijnsHealing:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/MartijnsUtils.jar",
         "bukkit-plugins/generation-3/MartijnsUtils/WrapperPlugin/build/libs/MartijnsUtilsWrapper-x.3.0-SNAPSHOT-all.jar",
         ":plugins:MartijnsutilsWrapper:shadowJar"

@@ -1,0 +1,14 @@
+name: MartijnsHealing
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.healing.main.MartijnsHealingPlugin
+depend: [MartijnsUtils]
+permissions:
+  martijnshealing.person1:
+    description: Be person 1
+    default: false
+  martijnshealing.person2:
+    description: Be person 2
+    default: false

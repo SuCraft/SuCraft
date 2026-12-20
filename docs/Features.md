@@ -80,6 +80,7 @@ to drop any items or experience.
 To prevent accidents, these requirements are relaxed for some blocks.
 
 The type requirement has been removed from the following blocks:
+
 * Ancient debris
 * Anvil
 * Blast furnace
@@ -127,6 +128,7 @@ The type requirement has been removed from the following blocks:
 * Spawner
 
 The tier requirement has been removed from the following blocks:
+
 * Block of netherite
 * Anything made from copper, except ore
 * Crafter
@@ -202,6 +204,7 @@ Snow blocks can be crafted into 4 snowballs.
 ### Spawner
 
 Mob spawners, when broken, can drop additional rewards:
+
 * Bedrock
 * Elytra
 * Enchanted golden apple
@@ -228,8 +231,8 @@ Stained terracotta can be un-dyed in a crafting table with ice or a water bucket
 ### Uncrafting shapes
 
 Stairs and walls can be re-cut using a [blockcutter](#blockcutter).
-Slabs can be combined into their full block in a crafting table
-(unless a special recipe, like for chiseled bricks, already exists).
+Slabs can be combined into their full block in a crafting table (unless a special recipe, like for chiseled bricks,
+already exists).
 Modified versions of a block, like bricks or a chiseled variant,
 can be re-cut into other versions using the blockcutter.
 
@@ -370,6 +373,7 @@ The ender dragon sometimes drops an elytra when killed.
 Fall damage for some entities is reduced or completely disabled.
 
 For the following farm animals, fall damage is reduced by 60%:
+
 * Chicken
 * Cow
 * Mooshroom
@@ -377,20 +381,24 @@ For the following farm animals, fall damage is reduced by 60%:
 * Sheep
 
 For the following mobs that can be ridden, fall damage is reduced by 75%:
+
 * Horse (including donkey, mule, skeleton and zombie)
 * Llama (including trader llama)
 * Strider
 
 For the following villager-like mobs, fall damage is reduced by 75%:
+
 * Villager
 * Wandering trader
 * Zombie villager
 
 For the following pet-like mobs, fall damage is reduced by 80%:
+
 * Dolphin
 * Wolf
 
 For the following mobs that regularly jump or fly, fall damage is disabled (reduced by 100%):
+
 * Axolotl
 * Bee
 * Cat
@@ -428,6 +436,7 @@ Most mobs drop a head when killed by a charged creeper.
 These are implemented as player heads with a texture that resembles the mob.
 
 The following mobs have custom mob heads:
+
 * Allay
 * Axolotl (for each color)
 * Bat
@@ -519,6 +528,7 @@ The wandering trader has additional trades.
 They will have 2 buy offers, 7 common offers and 3 uncommon offers.
 
 They will commonly sell:
+
 * [Astilbe](#flowers)
 * [Banksia](#flowers)
 * [Bluebell](#flowers)
@@ -538,6 +548,7 @@ They will commonly sell:
 * [Wisteria](#wisteria)
 
 They will uncommonly sell:
+
 * [Azalea log](#azalea-wood)
 * [Frost log](#frost-wood)
 * [Maple log](#maple-wood)
@@ -548,6 +559,7 @@ They will uncommonly sell:
 * Potion of weaving
 
 They will buy:
+
 * [Draconic end stone](#chiseled-end-stone-bricks)
 * [Sculpted stone bricks](#stone-bricks)
 
@@ -664,8 +676,8 @@ Below the water, you will find the substrate is mostly [peat](#peat).
 
 ### Terrain height
 
-The absolute maximum height of generated terrain is increased from y = 256 to y = 296
-(this does not affect what the terrain looks like, only what the maximum theoretical cutoff is).
+The absolute maximum height of generated terrain is increased from y = 256 to y = 296 (this does not affect what the
+terrain looks like, only what the maximum theoretical cutoff is).
 
 ### Woodland mansion
 
@@ -823,6 +835,7 @@ You can use `/time` and `/weather` to vote for your preferred time and weather.
 A vote for "Cycle" means a vote for vanilla behavior (cycling the time and weather normally).
 
 The effect works as follows:
+
 * If the time vote is 3x "Day" and 1x "Night", days wil be 3 times longer than normal.
 * If the time vote is 1x "Day" and 2x "Night", nights will be 2 times longer than normal.
 * If the time vote is 2x "Day" and no "Night", it will always stay daytime.
@@ -853,22 +866,20 @@ These are the regular worlds:
 
 In addition, there are several legacy worlds:
 
-* FuglyVille World (`nworld`), the world used when SkyDawn was the server spawn
-  (this world can be accessed via several warps, such as FuglyVille and SkyDawn)
-* CapeTown World (`neb`), the world used when CapeTown was the server spawn
-  (this world can be accessed via the CapeTown warp)
+* FuglyVille World (`nworld`), the world used when SkyDawn was the server spawn (this world can be accessed via several
+  warps, such as FuglyVille and SkyDawn)
+* CapeTown World (`neb`), the world used when CapeTown was the server spawn (this world can be accessed via the CapeTown
+  warp)
 * 2011 Rewind World (`repaulfilmworld`),
   a version of the default overworld using the Minecraft beta 1.7 generation and same seed,
-  released during the 10-year anniversary celebration
-  (this world can be accessed by using one of the Rewind warps)
+  released during the 10-year anniversary celebration (this world can be accessed by using one of the Rewind warps)
 * Old Nether (`the_nether`), the old nether world,
-  which was replaced (but not deleted) after new generation was added in Minecraft 1.16
-  (this world can only be accessed by some specific portals that still lead there)
-* Beta 1.6 World (`paulworld2`), a world used in Minecraft beta 1.6
-  (this world cannot be accessed)
+  which was replaced (but not deleted) after new generation was added in Minecraft 1.16 (this world can only be accessed
+  by some specific portals that still lead there)
+* Beta 1.6 World (`paulworld2`), a world used in Minecraft beta 1.6 (this world cannot be accessed)
 * Sky Dimension (`skydimension`),
-  a world that uses the Minecraft beta 1.7 [sky dimension](https://minecraft.wiki/w/Sky_dimension) generation
-  (this world cannot be accessed)
+  a world that uses the Minecraft beta 1.7 [sky dimension](https://minecraft.wiki/w/Sky_dimension) generation (this
+  world cannot be accessed)
 
 Nether portals always lead to the default nether (or default overworld from the nether),
 and end portals always lead to the default end (or default overworld from the end).
@@ -1041,8 +1052,8 @@ They can be crafted into dye.
 Unique bookshelves are added for most wood types.
 The vanilla bookshelf becomes the oak bookshelf.
 
-Bookshelves also have slabs and stairs variants, which also provide power to enchanting tables
-(with a slab providing half a blocks' worth).
+Bookshelves also have slabs and stairs variants, which also provide power to enchanting tables (with a slab providing
+half a blocks' worth).
 
 ### Cattail
 
@@ -1340,6 +1351,7 @@ Other languages (currently Chinese, Dutch, French, German, Japanese and Turkish)
 ### Alcoholic drinks
 
 You can craft 3 types of alcoholic drink:
+
 * Beer: crated from 1 bottle of water and 1 wheat
 * Kvass: crated from 1 bottle of water and 1 bread
 * Vodka: crated from 1 bottle of water and 1 potato
@@ -1464,32 +1476,12 @@ It contains a barrel and chest with some loot.
 
 CoreProtect logs all changes, and can be used to roll back.
 
-### Block protections
-
-Many blocks can be protected from being broken or used (like chests) by other players.
-
-You can use the following commands to create/modify protections:
-* `/cremove` + right-click a protected block:\
-  Remove the protection from a block
-* `/cprivate` + right-click an unprotected block (so you have to do `/cremove` first if it is already protected):\
-  Make a block private (only you can access)
-* `/cpublic` + right-click an unprotected block (so you have to do `/cremove` first if it is already protected):\
-  Make a block public (anyone can access, only you can remove)
-* `/cmodify <name>` + right-click a protected block:\
-  Give a specific person access to a block that you own
-
-Some blocks, such as chests, are automatically protected as "private" when you place them.
-Some blocks, such as crafting tables, are automatically protected as "public" when you place them.
-Some blocks, such as torches, are not automatically protected when placed,
-but can be manually protected with a command later.
-
-Blocks placed near the ender dragon area cannot be protected.
-
 ### Chat
 
 Your health bar is shown next to each chat messages.
 
 You can use the following commands:
+
 * `/pm <player> <message>` - Send a private message\
   If you type `@<player> <message>` in chat it will also send a private message (for example `@John hi!`)
 * `/reply <message>` - Reply to the last private message you received
@@ -1586,6 +1578,7 @@ It is not allowed to use these abilities to cheat.
 Use of moderator commands is logged.
 
 Player management commands:
+
 * `/kick <name>` - Kick a player
 * `/ban <name>` - Ban a player
 * `/ban-ip <ip>` - Ban an IP address
@@ -1593,10 +1586,12 @@ Player management commands:
 * `/pardon-ip <ip>` - Unban an IP address
 
 Inpsection commands:
+
 * `/co inspect` (or `/in` for short)- Enable/disable block inspection mode
 * `/vanish` - Vanish or unvanish
 
 Commands only for emergency reasons:
+
 * `/fly` - Enable/disable flying
 
 ### Money
@@ -1629,6 +1624,7 @@ You can tell players who ask for op to use this command.
 Performance is automatically adapted based on live MSPT.
 
 The following values are changed dynamically:
+
 * Arrow despawn time
 * Container update rate
 * Entity activation range
@@ -1671,6 +1667,89 @@ Iron donators can create a player compass, by holding a compass and using the `/
 
 The compass will then always point to them (the player that created it).
 It can be given to other players.
+
+### Protections
+
+#### Blocks
+
+Many blocks can be protected from being broken or used (like chests) by other players.
+
+You can use the following commands to create/modify protections:
+
+* `/cremove` + right-click a protected block:\
+  Remove the protection from a block
+* `/cprivate` + right-click an unprotected block (so you have to do `/cremove` first if it is already protected):\
+  Make a block private (only you can access)
+* `/cpublic` + right-click an unprotected block (so you have to do `/cremove` first if it is already protected):\
+  Make a block public (anyone can access, only you can remove)
+* `/cmodify <name>` + right-click a protected block:\
+  Give a specific person access to a block that you own
+
+Some blocks, such as chests, are automatically protected as "private" when you place them.
+Some blocks, such as crafting tables, are automatically protected as "public" when you place them.
+Some blocks, such as torches, are not automatically protected when placed,
+but can be manually protected with a command later.
+
+Blocks placed near the ender dragon area cannot be protected.
+
+#### Entities
+
+Item frames, paintings, armor stands, pets, villagers, farm animals and more are automatically protected when you take
+an action that links them to you, such as placing, leashing, feeding or breeding.
+
+#### Trusting other players
+
+With `/trust`, you can give other players to use all of your blocks/entities of a particular type.\
+You can do `/trust <name>` to open a trust menu for that player directly.
+
+The following per-player settings are available:
+
+* General
+    * Ignore grief warnings if the player breaks your blocks
+    * The player can [teleport](#teleporting-to-players) to you with `/tp` without you having to do `/bring`
+* Using blocks
+    * Anvils
+    * Blocks with information\
+      (signs, banners, player heads, etc.)
+    * Doors
+    * Redstone circuits\
+      (repeaters, comparators, etc.)
+    * Redstone switches\
+      (levers, buttons, etc.)
+    * Storage\
+      (chests, shulker boxes, etc.)
+    * Tool blocks\
+      (enchanting tables, crafting tables, etc.)
+    * Tool blocks with inventory\
+      (furnaces, brewing stands, etc.)
+    * Use bone meal on plants
+    * Other protected blocks\
+      (diamond blocks, mob heads, etc.)
+* Using entities
+    * Allays
+    * Armor stands
+    * Axolotls
+    * Bees
+    * Carriers\
+      (donkeys, mules, llamas)
+    * Farm animals\
+      (sheep, pigs, etc.)
+    * Fish
+    * Frogs
+    * Horses
+    * Item frames
+    * Leash hitches
+    * Merchants\
+      (villagers, wandering traders, piglins)
+    * Paintings
+    * Pet-like animals\
+      (pandas, foxes, etc.)
+    * Regular pets\
+      (wolves, cats, parrots)
+    * Snow golems
+    * Turtles
+    * Vehicles with an inventory\
+      (chest minecarts, chest boats, etc.)
 
 ### PVP
 

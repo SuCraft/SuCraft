@@ -5,11 +5,13 @@ import net.skinsrestorer.api.PropertyUtils;
 import net.skinsrestorer.api.SkinsRestorer;
 import net.skinsrestorer.api.SkinsRestorerProvider;
 import net.skinsrestorer.api.property.SkinProperty;
+import nl.martijnmuijsers.util.minecraft.player.PlayerIdentifier;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Optional;
@@ -201,6 +203,78 @@ public class PlayerCustomSkinManager {
 //
 // 		}.runTaskTimerAsynchronously(plugin, 5, playerHeadPreprocessingInterval);
 // 	}
+
+    public static ItemStack getTexturedHeadItemStackSync(JavaPlugin plugin, PlayerIdentifier playerIdentifier) {
+        try {
+            return getTexturedHeadItemStack(plugin, playerIdentifier, false).get();
+        } catch (Exception _) {
+            return new ItemStack(Material.PLAYER_HEAD);
+        }
+    }
+
+    public static CompletableFuture<ItemStack> getTexturedHeadItemStack(JavaPlugin plugin, PlayerIdentifier playerIdentifier, boolean async) {
+        CompletableFuture<ItemStack> future = new CompletableFuture<>();
+
+        UUID playerId = playerIdentifier.getUUID();
+        String playerName = playerIdentifier.getName(false).orElse(null);
+        if (playerName == null) {
+            future.complete(new ItemStack(Material.PLAYER_HEAD));
+        }
+
+        SkinsRestorer skinsRestorer = SkinsRestorerProvider.get();
+
+        Runnable lookupSkinTask = () -> {
+            ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+            try {
+                Optional<SkinProperty> skin = skinsRestorer.getPlayerStorage().getSkinForPlayer(playerId, playerName);
+
+                if (skin.isEmpty()) {
+                    future.complete(head);
+                    return;
+                }
+
+                String textureUrl = PropertyUtils.getSkinTextureUrl(skin.get());
+
+                // Convert the texture URL into a profile texture.
+                var url = java.net.URI.create(textureUrl).toURL();
+
+                Runnable applySkinTask = () -> {
+                    try {
+                        SkullMeta meta = (SkullMeta) head.getItemMeta();
+
+                        PlayerProfile profile = Bukkit.createProfile(
+                            UUID.randomUUID(),
+                            playerName
+                        );
+
+                        profile.getTextures().setSkin(url);
+                        meta.setPlayerProfile(profile);
+
+                        head.setItemMeta(meta);
+
+                        future.complete(head);
+                    } catch (Exception e) {
+                        future.completeExceptionally(e);
+                    }
+                };
+                if (async) {
+                    Bukkit.getScheduler().runTask(plugin, applySkinTask);
+                } else {
+                    applySkinTask.run();
+                }
+
+            } catch (Exception e) {
+                future.completeExceptionally(e);
+            }
+        };
+        if (async) {
+            Bukkit.getScheduler().runTaskAsynchronously(plugin, lookupSkinTask);
+        } else {
+            lookupSkinTask.run();
+        }
+
+        return future;
+    }
 
     public static CompletableFuture<Boolean> dropPlayerHead(JavaPlugin plugin, Player player) {
         CompletableFuture<Boolean> future = new CompletableFuture<>();

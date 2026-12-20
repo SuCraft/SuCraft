@@ -1,0 +1,10 @@
+name: MartijnsTrust
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.trust.main.MartijnsTrustPlugin
+depend: [MartijnsUtils, LWC]
+commands:
+  trust:
+    description: Manage players you trust

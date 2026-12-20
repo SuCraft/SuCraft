@@ -29,7 +29,7 @@ import nl.martijnmuijsers.util.string.StringUtils;
 
 @UtilityClass
 public class PlayerUtils {
-	
+
 	private @Nullable Logger logger = null;
 	public @NotNull Logger getLogger() {
 		if (logger == null) {
@@ -37,15 +37,15 @@ public class PlayerUtils {
 		}
 		return logger;
 	}
-	
+
 	private final List<Predicate<Player>> vanishedProviders = new ArrayList<>();
-	
+
 	//TODO make MartijnsVanish use this
 	// Actually, maybe not necessary due to added canSee check
 	public void registerVanishedProvider(Predicate<Player> vanishedProvider) {
 		vanishedProviders.add(vanishedProvider);
 	}
-	
+
 	public boolean isVanished(Player player) {
 		for (Predicate<Player> vanishedProvider : vanishedProviders) {
 			if (vanishedProvider.test(player)) {
@@ -62,21 +62,22 @@ public class PlayerUtils {
 		}
 		return false;
 	}
-	
+
 	private Map<String, Map<String, Pair<String, UUID>>> lowerCaseToOriginalCasePlayerNameAndUUIDMaps = new HashMap<>();
-	
+
 	/**
-	 * This uses the default world name, to get the playerdata folder worldname/playerdata, where worldname is the name of the first world (Bukkit.getWorlds().get(0))
+	 * This uses the default world name, to get the playerdata folder.
 	 */
 	public Map<String, Pair<String, UUID>> loadLowerCaseToOriginalCasePlayerNameAndUUIDMap() {
-		return loadLowerCaseToOriginalCasePlayerNameAndUUIDMap(WorldUtils.getMainWorld().getName()+"/playerdata");
+		return loadLowerCaseToOriginalCasePlayerNameAndUUIDMap(WorldUtils.getMainWorld().getName()+"/players/data");
 	}
-	
+
 	public Map<String, Pair<String, UUID>> loadLowerCaseToOriginalCasePlayerNameAndUUIDMap(String worldPlayerDataFolder) {
 		Map<String, Pair<String, UUID>> lowerCaseToOriginalCaseNames = lowerCaseToOriginalCasePlayerNameAndUUIDMaps.get(worldPlayerDataFolder);
 		if (lowerCaseToOriginalCaseNames == null) {
 			lowerCaseToOriginalCaseNames = new HashMap<>();
-			for (File worldPlayerDataFile : new File(worldPlayerDataFolder).listFiles()) {
+            var worldPlayerDataFolderFile = new File(worldPlayerDataFolder);
+			for (File worldPlayerDataFile : worldPlayerDataFolderFile.listFiles()) {
 				if (worldPlayerDataFile.getName().endsWith(".dat")) {
 					String playerUUIDString = worldPlayerDataFile.getName().substring(0, worldPlayerDataFile.getName().length()-".dat".length());
 					try {
@@ -111,7 +112,7 @@ public class PlayerUtils {
 		}
 		return lowerCaseToOriginalCaseNames;
 	}
-	
+
 	/*
 	public static boolean doesMojangAccountExistForName(String playerName) {
 		PlayerProfile profile = Bukkit.createProfile(playerName);
@@ -127,7 +128,7 @@ public class PlayerUtils {
 		return false;
 	}
 	*/
-	
+
 	/**
 	 * @return an empty optional if it cannot be determined (maybe rate-limited or connection issue, or format error of result)
 	 */
@@ -150,19 +151,19 @@ public class PlayerUtils {
 		}
 		return Optional.of(exists);
 	}
-	
+
 	public final long millisIn24Hours = 1000L * 3600 * 24;
-	
+
 	private final long numberOfUniquePlayersThatJoinedInTheLast24HoursLastLookupTimeValidityInMillis = 1000L * 60 * 10; // 10 minutes
-	
+
 	private @Nullable Integer numberOfUniquePlayrsThatJoinedInTheLast24HoursAtLastLookup = null;
 	private long numberOfUniquePlayersThatJoinedInTheLast24HoursLastLookupTimestamp = 0;
-	
+
 	public int getNumberOfUniquePlayersThatJoinedInTheLast24Hours() {
 		if (numberOfUniquePlayrsThatJoinedInTheLast24HoursAtLastLookup == null || numberOfUniquePlayersThatJoinedInTheLast24HoursLastLookupTimestamp + numberOfUniquePlayersThatJoinedInTheLast24HoursLastLookupTimeValidityInMillis < System.currentTimeMillis()) {
 			numberOfUniquePlayrsThatJoinedInTheLast24HoursAtLastLookup = 0;
 			numberOfUniquePlayersThatJoinedInTheLast24HoursLastLookupTimestamp = System.currentTimeMillis();
-			for (File file : new File(Bukkit.getWorlds().get(0).getName() + "/playerdata/").listFiles()) {
+			for (File file : new File(WorldUtils.getMainWorld().getName()+"/players/data").listFiles()) {
 				if (!file.isDirectory()) {
 					if (file.getName().endsWith(".dat")) {
 						long lastModified = file.lastModified();
@@ -176,7 +177,7 @@ public class PlayerUtils {
 		}
 		return numberOfUniquePlayrsThatJoinedInTheLast24HoursAtLastLookup;
 	}
-	
+
 	public boolean isPlayerNameLegal(String name) {
 		if (name.length() < 2 || name.length() > 16) {
 			return false;
@@ -189,5 +190,5 @@ public class PlayerUtils {
 		}
 		return true;
 	}
-	
+
 }

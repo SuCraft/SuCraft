@@ -1,0 +1,83 @@
+name: MartijnsProtectNonBlockThings
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.protectnonblockthings.main.MartijnsProtectNonBlockThingsPlugin
+depend: [MartijnsUtils, MartijnsTrust, LWC]
+permissions:
+  martijnsprotectnonblockthings.painting.break_other:
+    description: Break paintings of other players
+    default: op
+  martijnsprotectnonblockthings.painting.break_ownerless_warning:
+    description: Get a warning when breaking paintings without an owner
+    default: op
+  martijnsprotectnonblockthings.painting.break_other_warning:
+    description: Get a warning when breaking paintings of other players
+    default: op
+  martijnsprotectnonblockthings.painting.change_other:
+    description: Interact with paintings of other players (by default, interacting with paintings has no effect anyway)
+    default: op
+  martijnsprotectnonblockthings.painting.change_ownerless_warning:
+    description: Get a warning when changing paintings without an owner
+    default: op
+  martijnsprotectnonblockthings.painting.change_other_warning:
+    description: Get a warning when changing paintings of other players
+    default: op
+  martijnsprotectnonblockthings.item_frame.break_other:
+    description: Break item frames of other players
+    default: op
+  martijnsprotectnonblockthings.item_frame.break_ownerless_warning:
+    description: Get a warning when breaking item frames without an owner
+    default: op
+  martijnsprotectnonblockthings.item_frame.break_other_warning:
+    description: Get a warning when breaking item frames of other players
+    default: op
+  martijnsprotectnonblockthings.item_frame.change_other:
+    description: Add items to, remove items from, or rotate the item in item frames of other players
+    default: op
+  martijnsprotectnonblockthings.item_frame.change_ownerless_warning:
+    description: Get a warning when changing item frames without an owner
+    default: op
+  martijnsprotectnonblockthings.item_frame.change_other_warning:
+    description: Get a warning when changing item frames of other players
+    default: op
+  martijnsprotectnonblockthings.leash_hitch.break_other:
+    description: Break leash hitches of other players
+    default: op
+  martijnsprotectnonblockthings.leash_hitch.break_ownerless_warning:
+    description: Get a warning when breaking leash hitches without an owner
+    default: op
+  martijnsprotectnonblockthings.leash_hitch.break_other_warning:
+    description: Get a warning when breaking leash hitches of other players
+    default: op
+  martijnsprotectnonblockthings.leash_hitch.change_other:
+    description: Interact with leash hitches of other players (means removing the leash hitch)
+    default: op
+  martijnsprotectnonblockthings.leash_hitch.change_ownerless_warning:
+    description: Get a warning when changing leash hitches without an owner
+    default: op
+  martijnsprotectnonblockthings.leash_hitch.change_other_warning:
+    description: Get a warning when changing leash hitches of other players
+    default: op
+  martijnsprotectnonblockthings.armor_stand.break_other:
+    description: Break armor stands of other players
+    default: op
+  martijnsprotectnonblockthings.armor_stand.break_ownerless_warning:
+    description: Get a warning when breaking armor stands without an owner
+    default: op
+  martijnsprotectnonblockthings.armor_stand.break_other_warning:
+    description: Get a warning when breaking armor stands of other players
+    default: op
+  martijnsprotectnonblockthings.armor_stand.change_other:
+    description: Manipulate the armor stands of other players
+    default: op
+  martijnsprotectnonblockthings.armor_stand.change_ownerless_warning:
+    description: Get a warning when changing armor stands without an owner
+    default: op
+  martijnsprotectnonblockthings.armor_stand.change_other_warning:
+    description: Get a warning when changing armor stands of other players
+    default: op
+  martijnsprotectnonblockthings.item.get_teleported_back:
+    description: Valuable items will be teleported back to you
+    default: true

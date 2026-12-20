@@ -654,7 +654,6 @@ entities:
         sucraft:gilded_blackstone_stairs: 18000
         sucraft:gilded_blackstone_wall: 18000
         sucraft:gold_button: 2147483647
-        sucraft:gold_pressure_plate: 2147483647
         sucraft:gold_slab: 2147483647
         sucraft:gold_stairs: 2147483647
         sucraft:gold_wall: 2147483647
@@ -665,7 +664,6 @@ entities:
         sucraft:gunpowder_stairs: 72000
         sucraft:gunpowder_wall: 72000
         sucraft:iron_button: 18000
-        sucraft:iron_pressure_plate: 18000
         sucraft:iron_slab: 18000
         sucraft:iron_stairs: 18000
         sucraft:iron_wall: 18000

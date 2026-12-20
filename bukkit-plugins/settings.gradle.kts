@@ -31,6 +31,7 @@ includeBuild("generation-3/MartijnsHealing") { name = "MartijnsHealing" }
 includeBuild("generation-3/MartijnsHomes") { name = "MartijnsHomes" }
 includeBuild("generation-3/MartijnsNoSnowOrIceFormation") { name = "MartijnsNoSnowOrIceFormation" }
 includeBuild("generation-3/MartijnsPortals") { name = "MartijnsPortals" }
+includeBuild("generation-3/MartijnsProtectNonBlockThings") { name = "MartijnsProtectNonBlockThings" }
 includeBuild("generation-3/MartijnsRewardTokens") { name = "MartijnsRewardTokens" }
 includeBuild("generation-3/MartijnsShops") { name = "MartijnsShops" }
 includeBuild("generation-3/MartijnsTeleport") { name = "MartijnsTeleport" }

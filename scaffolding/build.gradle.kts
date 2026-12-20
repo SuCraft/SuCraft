@@ -339,6 +339,11 @@ val targetFiles = arrayListOf(
         ":plugins:MartijnsPortals:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsProtectNonBlockThings.jar",
+        "bukkit-plugins/generation-3/MartijnsProtectNonBlockThings/build/libs/MartijnsProtectNonBlockThings-x.2.0-SNAPSHOT.jar",
+        ":plugins:MartijnsProtectNonBlockThings:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/MartijnsRewardTokens.jar",
         "bukkit-plugins/generation-3/MartijnsRewardTokens/build/libs/MartijnsRewardTokens-x.3.0-SNAPSHOT.jar",
         ":plugins:MartijnsRewardTokens:jar"

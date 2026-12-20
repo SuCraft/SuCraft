@@ -1,0 +1,44 @@
+package nl.martijnmuijsers.minecraft.protectnonblockthings.player.permission;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import nl.martijnmuijsers.util.minecraft.player.permission.TypicalPermission;
+
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+public enum MartijnsProtectNonBlockThingsPermission implements TypicalPermission {
+	
+	BREAK_OTHER_PLAYER_PAINTINGS("martijnsprotectnonblockthings.painting.break_other"),
+	CHANGE_OTHER_PLAYER_PAINTINGS("martijnsprotectnonblockthings.painting.change_other"),
+	WARN_WHEN_BREAK_OWNERLESS_PAINTINGS("martijnsprotectnonblockthings.painting.break_ownerless_warning"),
+	WARN_WHEN_BREAK_OTHER_PLAYER_PAINTINGS("martijnsprotectnonblockthings.painting.break_other_warning"),
+	WARN_WHEN_CHANGE_OWNERLESS_PAINTINGS("martijnsprotectnonblockthings.painting.change_ownerless_warning"),
+	WARN_WHEN_CHANGE_OTHER_PLAYER_PAINTINGS("martijnsprotectnonblockthings.painting.change_other_warning"),
+	
+	BREAK_OTHER_PLAYER_ITEM_FRAMES("martijnsprotectnonblockthings.item_frame.break_other"),
+	CHANGE_OTHER_PLAYER_ITEM_FRAMES("martijnsprotectnonblockthings.item_frame.change_other"),
+	WARN_WHEN_BREAK_OWNERLESS_ITEM_FRAMES("martijnsprotectnonblockthings.item_frame.break_ownerless_warning"),
+	WARN_WHEN_BREAK_OTHER_PLAYER_ITEM_FRAMES("martijnsprotectnonblockthings.item_frame.break_other_warning"),
+	WARN_WHEN_CHANGE_OWNERLESS_ITEM_FRAMES("martijnsprotectnonblockthings.item_frame.change_ownerless_warning"),
+	WARN_WHEN_CHANGE_OTHER_PLAYER_ITEM_FRAMES("martijnsprotectnonblockthings.item_frame.change_other_warning"),
+	
+	BREAK_OTHER_PLAYER_ARMOR_STANDS("martijnsprotectnonblockthings.armor_stand.break_other"),
+	CHANGE_OTHER_PLAYER_ARMOR_STANDS("martijnsprotectnonblockthings.armor_stand.change_other"),
+	WARN_WHEN_BREAK_OWNERLESS_ARMOR_STANDS("martijnsprotectnonblockthings.armor_stand.break_ownerless_warning"),
+	WARN_WHEN_BREAK_OTHER_PLAYER_ARMOR_STANDS("martijnsprotectnonblockthings.armor_stand.break_other_warning"),
+	WARN_WHEN_CHANGE_OWNERLESS_ARMOR_STANDS("martijnsprotectnonblockthings.armor_stand.change_ownerless_warning"),
+	WARN_WHEN_CHANGE_OTHER_PLAYER_ARMOR_STANDS("martijnsprotectnonblockthings.armor_stand.change_other_warning"),
+	
+	BREAK_OTHER_PLAYER_LEASH_HITCHES("martijnsprotectnonblockthings.leash_hitch.break_other"),
+	CHANGE_OTHER_PLAYER_LEASH_HITCHES("martijnsprotectnonblockthings.leash_hitch.change_other"),
+	WARN_WHEN_BREAK_OWNERLESS_LEASH_HITCHES("martijnsprotectnonblockthings.leash_hitch.break_ownerless_warning"),
+	WARN_WHEN_BREAK_OTHER_PLAYER_LEASH_HITCHES("martijnsprotectnonblockthings.leash_hitch.break_other_warning"),
+	WARN_WHEN_CHANGE_OWNERLESS_LEASH_HITCHES("martijnsprotectnonblockthings.leash_hitch.change_ownerless_warning"),
+	WARN_WHEN_CHANGE_OTHER_PLAYER_LEASH_HITCHES("martijnsprotectnonblockthings.leash_hitch.change_other_warning"),
+	
+	ITEM_GET_TELEPORTED_BACK("martijnsprotectnonblockthings.item.get_teleported_back");
+	
+	@Getter
+	private final String name;
+	
+}

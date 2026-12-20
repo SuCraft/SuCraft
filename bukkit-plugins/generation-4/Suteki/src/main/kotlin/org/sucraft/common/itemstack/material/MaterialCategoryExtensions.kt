@@ -4,11 +4,16 @@
 
 package org.sucraft.common.itemstack.material
 
+import io.papermc.paper.datacomponent.DataComponentTypes
+import io.papermc.paper.registry.keys.tags.BlockTypeTagKeys
+import net.minecraft.world.level.block.Blocks
 import org.bukkit.DyeColor
 import org.bukkit.Material
 import org.bukkit.Material.*
 import org.bukkit.NamespacedKey
+import org.bukkit.Registry
 import org.bukkit.Tag
+import org.sucraft.sushi.gamecontent.block.SuCraftBlocks
 
 fun getMaterialSetForDyeColor(materialKeyKeySuffix: String, namespace: String = NamespacedKey.MINECRAFT_NAMESPACE) =
 	DyeColor.values().map { NamespacedKey(namespace, "${it.name.lowercase()}_$materialKeyKeySuffix").getMaterial()!! }.toSet()
@@ -62,40 +67,40 @@ val unglazedUncoloredOrColoredTerracottaFullBlocks: Set<Material> by lazy {
 val Material.isUnglazedUncoloredOrColoredTerracottaFullBlock
 	get() = Tag.TERRACOTTA.isTagged(this)
 
-// val unglazedUncoloredOrColoredTerracottaSlabs: Set<Material> by lazy {
-// 	Tag.TERRACOTTA_SLABS.values
-// }
-//
-// val Material.isUnglazedUncoloredOrColoredTerracottaSlab
-// 	get() = Tag.TERRACOTTA_SLABS.isTagged(this)
-//
-// val unglazedUncoloredOrColoredTerracottaStairs: Set<Material> by lazy {
-// 	Tag.TERRACOTTA_STAIRS.values
-// }
-//
-// val Material.isUnglazedUncoloredOrColoredTerracottaStairs
-// 	get() = Tag.TERRACOTTA_STAIRS.isTagged(this)
-//
-// val unglazedColoredTerracottaFullBlocks by lazy {
-// 	Tag.TERRACOTTA_FULL_BLOCKS.values - setOf(Material.TERRACOTTA)
-// }
-//
-// val Material.isUnglazedColoredTerracottaFullBlock
-// 	get() = this in unglazedColoredTerracottaFullBlocks
-//
-// val unglazedColoredTerracottaSlabs by lazy {
-// 	Tag.TERRACOTTA_SLABS.values
-// }
-//
-// val Material.isUnglazedColoredTerracottaSlab
-// 	get() = this in unglazedColoredTerracottaSlabs
-//
-// val unglazedColoredTerracottaStairs by lazy {
-// 	Tag.TERRACOTTA_STAIRS.values
-// }
-//
-// val Material.isUnglazedColoredTerracottaStairs
-// 	get() = this in unglazedColoredTerracottaStairs
+val unglazedColoredTerracottaFullBlocks by lazy {
+    Tag.TERRACOTTA.values - Blocks.TERRACOTTA
+}
+
+val Material.isUnglazedColoredTerracottaFullBlock
+	get() = this in unglazedColoredTerracottaFullBlocks
+
+val unglazedColoredTerracottaSlabs by lazy {
+	SuCraftBlocks.DYED_TERRACOTTA.all().map { it.slab().asMaterial()!! }.toSet()
+}
+
+val Material.isUnglazedColoredTerracottaSlab
+	get() = this in unglazedColoredTerracottaSlabs
+
+val unglazedColoredTerracottaStairs by lazy {
+    SuCraftBlocks.DYED_TERRACOTTA.all().map { it.stairs().asMaterial()!! }.toSet()
+}
+
+val Material.isUnglazedColoredTerracottaStairs
+	get() = this in unglazedColoredTerracottaStairs
+
+val unglazedUncoloredOrColoredTerracottaSlabs: Set<Material> by lazy {
+    unglazedColoredTerracottaSlabs + SuCraftBlocks.TERRACOTTA.slab().asMaterial()!!
+}
+
+val Material.isUnglazedUncoloredOrColoredTerracottaSlab
+    get() = this in unglazedUncoloredOrColoredTerracottaSlabs
+
+val unglazedUncoloredOrColoredTerracottaStairs: Set<Material> by lazy {
+    unglazedColoredTerracottaStairs + SuCraftBlocks.TERRACOTTA.stairs().asMaterial()!!
+}
+
+val Material.isUnglazedUncoloredOrColoredTerracottaStairs
+    get() = this in unglazedUncoloredOrColoredTerracottaStairs
 
 val glazedTerracottaFullBlocks by lazy {
 	getMaterialSetForDyeColor("glazed_terracotta")
@@ -244,12 +249,8 @@ val bannerPatterns by lazy {
 val Material.isBannerPattern
 	get() = this in bannerPatterns
 
-// val musicDiscs by lazy {
-// 	Tag.ITEMS_MUSIC_DISCS.values
-// }
-//
-// val Material.isMusicDisc
-// 	get() = this in musicDiscs
+val Material.isMusicDisc
+	get() = this.isItem && this.asItemType()?.hasDefaultData(DataComponentTypes.JUKEBOX_PLAYABLE) == true
 
 val groundHeads by lazy {
 	setOf(CREEPER_HEAD, DRAGON_HEAD, PLAYER_HEAD, SKELETON_SKULL, WITHER_SKELETON_SKULL, ZOMBIE_HEAD)
@@ -330,32 +331,38 @@ val nonRawMetalFullBlocks by lazy {
 val Material.isNonRawMetalFullBlock
 	get() = this in nonRawMetalFullBlocks
 
-// val nonRawMetalStairs by lazy {
-// 	setOf(
-// 		SUCRAFT_DIAMOND_STAIRS,
-// 		SUCRAFT_IRON_STAIRS,
-// 		SUCRAFT_GOLD_STAIRS,
-// 		SUCRAFT_EMERALD_STAIRS,
-// 		SUCRAFT_NETHERITE_STAIRS
-// 	)
-// }
-//
-// val Material.isNonRawMetalStairs
-// 	get() = this in nonRawMetalStairs
-//
-// val nonRawMetalSlabs by lazy {
-// 	setOf(SUCRAFT_DIAMOND_SLAB, SUCRAFT_IRON_SLAB, SUCRAFT_GOLD_SLAB, SUCRAFT_EMERALD_SLAB, SUCRAFT_NETHERITE_SLAB)
-// }
-//
-// val Material.isNonRawMetalSlab
-// 	get() = this in nonRawMetalSlabs
-//
-// val nonRawMetalBlocks by lazy {
-// 	nonRawMetalFullBlocks + nonRawMetalStairs + nonRawMetalSlabs
-// }
-//
-// val Material.isNonRawMetalBlock
-// 	get() = this in nonRawMetalBlocks
+val nonRawMetalStairs by lazy {
+	setOf(
+        SuCraftBlocks.DIAMOND_BLOCK.stairs().asMaterial()!!,
+        SuCraftBlocks.IRON_BLOCK.stairs().asMaterial()!!,
+        SuCraftBlocks.GOLD_BLOCK.stairs().asMaterial()!!,
+        SuCraftBlocks.EMERALD_BLOCK.stairs().asMaterial()!!,
+        SuCraftBlocks.NETHERITE_BLOCK.stairs().asMaterial()!!
+	)
+}
+
+val Material.isNonRawMetalStairs
+	get() = this in nonRawMetalStairs
+
+val nonRawMetalSlabs by lazy {
+    setOf(
+        SuCraftBlocks.DIAMOND_BLOCK.slab().asMaterial()!!,
+        SuCraftBlocks.IRON_BLOCK.slab().asMaterial()!!,
+        SuCraftBlocks.GOLD_BLOCK.slab().asMaterial()!!,
+        SuCraftBlocks.EMERALD_BLOCK.slab().asMaterial()!!,
+        SuCraftBlocks.NETHERITE_BLOCK.slab().asMaterial()!!
+    )
+}
+
+val Material.isNonRawMetalSlab
+	get() = this in nonRawMetalSlabs
+
+val nonRawMetalBlocks by lazy {
+	nonRawMetalFullBlocks + nonRawMetalStairs + nonRawMetalSlabs
+}
+
+val Material.isNonRawMetalBlock
+	get() = this in nonRawMetalBlocks
 
 val bookshelves by lazy {
 	Material.values().filter { it.key.key.contains("bookshelf", ignoreCase = true) }.toSet()
@@ -378,23 +385,23 @@ val rawMetalFullBlocks: Set<Material> by lazy {
 val Material.isRawMetalFullBlock
 	get() = this in rawMetalFullBlocks
 
-// val rawMetalStairs: Set<Material> by lazy {
-// 	setOf(SUCRAFT_RAW_COPPER_STAIRS, SUCRAFT_RAW_GOLD_STAIRS, SUCRAFT_RAW_IRON_STAIRS)
-// }
-//
-// val Material.isRawMetalStairs
-// 	get() = this in rawMetalStairs
-//
-// val rawMetalSlabs: Set<Material> by lazy {
-// 	setOf(SUCRAFT_RAW_COPPER_SLAB, SUCRAFT_RAW_GOLD_SLAB, SUCRAFT_RAW_IRON_SLAB)
-// }
-//
-// val Material.isRawMetalSlab
-// 	get() = this in rawMetalSlabs
-//
-// val rawMetalBlocks: Set<Material> by lazy {
-// 	rawMetalFullBlocks + rawMetalStairs + rawMetalSlabs
-// }
-//
-// val Material.isRawMetalBlock
-// 	get() = this in rawMetalBlocks
+val rawMetalStairs: Set<Material> by lazy {
+	setOf(SuCraftBlocks.RAW_COPPER_BLOCK.stairs().asMaterial()!!, SuCraftBlocks.RAW_GOLD_BLOCK.stairs().asMaterial()!!, SuCraftBlocks.RAW_IRON_BLOCK.stairs().asMaterial()!!)
+}
+
+val Material.isRawMetalStairs
+	get() = this in rawMetalStairs
+
+val rawMetalSlabs: Set<Material> by lazy {
+    setOf(SuCraftBlocks.RAW_COPPER_BLOCK.slab().asMaterial()!!, SuCraftBlocks.RAW_GOLD_BLOCK.slab().asMaterial()!!, SuCraftBlocks.RAW_IRON_BLOCK.slab().asMaterial()!!)
+}
+
+val Material.isRawMetalSlab
+	get() = this in rawMetalSlabs
+
+val rawMetalBlocks: Set<Material> by lazy {
+	rawMetalFullBlocks + rawMetalStairs + rawMetalSlabs
+}
+
+val Material.isRawMetalBlock
+	get() = this in rawMetalBlocks

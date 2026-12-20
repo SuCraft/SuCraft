@@ -580,7 +580,7 @@ public final class SuCraftBlocks {
             .propertiesFinalizer(SuCraftBlocks::finalizeFlintBlockProperties)
             .build();
 
-    public static final BlockSet.WithFullBlockAndSlabAndStairs FLINT_TILES =
+    public static final BlockSet.WithFullBlockAndSlabAndStairsAndWall FLINT_TILES =
         BlockSet.builder("flint_tiles").mineableWithPickaxe()
             .fullBlock().vanilla(Blocks.DEEPSLATE_TILES)
             .slab()
@@ -616,7 +616,7 @@ public final class SuCraftBlocks {
 
     // Mineral - Gold
 
-    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate GOLD_BLOCK =
+    public static final BlockSet.WithSlabAndStairsAndWallAndButton GOLD_BLOCK =
         BlockSet.builder("gold_block").mineableWithPickaxe().tag(BlockTags.GUARDED_BY_PIGLINS).itemTag(ItemTags.PIGLIN_LOVED)
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.GOLD_BLOCK)
             .slab().slabFallback(Blocks.POLISHED_SULFUR_SLAB)
@@ -650,7 +650,7 @@ public final class SuCraftBlocks {
 
     // Mineral - Iron
 
-    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate IRON_BLOCK =
+    public static final BlockSet.WithSlabAndStairsAndWallAndButton IRON_BLOCK =
         BlockSet.builder("iron_block").mineableWithPickaxe()
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.IRON_BLOCK)
             .slab().slabFallback(Blocks.POLISHED_DIORITE_SLAB)

@@ -1475,6 +1475,14 @@ It contains a barrel and chest with some loot.
 
 ## New mechanics
 
+### Achievements
+
+If you want an extra challenge, you can try getting achievements! They go from easy to very tricky.
+Achievements offer nice extra goals outside of normal vanilla.
+
+`/ach` - See your list of achievement completions\
+`/ach highscores` - View the highscores
+
 ### Anti-grief
 
 CoreProtect logs all changes, and can be used to roll back.
@@ -1705,8 +1713,37 @@ Blocks placed near the ender dragon area cannot be protected.
 
 #### Entities
 
-Item frames, paintings, armor stands, pets, villagers, farm animals and more are automatically protected when you take
+Many entities are automatically protected when you take
 an action that links them to you, such as placing, leashing, feeding or breeding.
+
+The following table lists the entities that are automatically protected, and when:
+| Type                                              | Naming | Breeding | Triggering love mode | Leashing | Placing (with item, bucket or blocks) | Riding | Taming | Being trusted when spawned | Leveling up |
+|---------------------------------------------------|--------|----------|----------------------|----------|---------------------------------------|--------|--------|----------------------------|-------------|
+| Allay                                             | ✓      |          |                      | ✓        |                                       |        |        |                            |             |
+| Axolotl                                           | ✓      | ✓        | ✓                    |          | ✓                                     |        |        |                            |             |
+| Bat                                               | ✓      |          |                      |          |                                       |        |        |                            |             |
+| Bee                                               | ✓      | ✓        | ✓                    |          |                                       |        |        |                            |             |
+| Cat, parrot, wolf                                 |        | ✓        | ✓                    |          |                                       |        | ✓      |                            |             |
+| Chest boat                                        |        |          |                      |          | ✓                                     | ✓      |        |                            |             |
+| Chest minecart, furnace minecart, hopper minecart |        |          |                      |          | ✓                                     |        |        |                            |             |
+| Cod, salmon, tropical fish                        | ✓      |          |                      |          | ✓                                     |        |        |                            |             |
+| Chicken, cow, goat, pig, mooshroom, sheep         | ✓      | ✓        | ✓                    |          |                                       |        |        |                            |             |
+| Dolphin                                           | ✓      |          |                      | ✓        |                                       |        |        |                            |             |
+| Donkey, horse, llama, mule, trader llama          |        |          |                      |          |                                       |        |        |                            |             |
+| Ocelot                                            | ✓      | ✓        | ✓                    |          |                                       |        |        |                            |             |
+| Fox                                               | ✓      | ✓        | ✓                    |          |                                       |        |        | ✓                          |             |
+| Frog                                              | ✓      |          | ✓                    | ✓        |                                       |        |        |                            |             |
+| Glow squid, squid                                 | ✓      |          |                      |          |                                       |        |        |                            |             |
+| Panda, rabbit                                     | ✓      | ✓        | ✓                    |          |                                       |        |        |                            |             |
+| Piglin                                            | ✓      |          |                      |          |                                       |        |        |                            |             |
+| Polar bear                                        | ✓      | ✓        | ✓                    | ✓        |                                       |        |        |                            |             |
+| Skeleton horse, zombie horse                      | ✓      | ✓        | ✓                    | ✓        |                                       | ✓      | ✓      |                            |             |
+| Snow golem                                        | ✓      |          |                      |          | ✓                                     |        |        |                            |             |
+| Strider                                           | ✓      | ✓        | ✓                    |          |                                       |        |        |                            |             |
+| Tadpole                                           | ✓      |          |                      |          |                                       |        |        |                            |             |
+| Turtle                                            | ✓      | ✓        | ✓                    |          |                                       |        |        |                            |             |
+| Villager                                          | ✓      | ✓        | ✓                    |          |                                       |        |        |                            | ✓           |
+| Wandering trader                                  | ✓      | ✓        | ✓                    |          |                                       |        |        |                            |             |
 
 #### Trusting other players
 

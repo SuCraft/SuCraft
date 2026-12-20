@@ -30,6 +30,8 @@ dependencies {
     compileOnly("org.sucraft.suki:suki-server:26.4-R0.1-SNAPSHOT")
     testRuntimeOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
     testRuntimeOnly("org.sucraft.suki:suki-server:26.4-R0.1-SNAPSHOT")
+    // Own plugins
+    compileOnly("org.sucraft.sushi:Sushi:0.1-SNAPSHOT")
     // Utility libraries
     implementation("org.json:json:20261213")
     compileOnly("com.mojang:datafixerupper:10.0.21")

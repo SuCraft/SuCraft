@@ -1686,8 +1686,13 @@ The `/rules` command shows the rules.
 
 You automatically get 5 SuCraft Tokens every hour!
 Save them up and use `/rewards` to buy cool extras,
-including rare/unobtainable items and new [homes](#homes).
+including bedrock blocks, end portal frame blocks and new [homes](#homes).
 
 You can also get some extra Tokens for [voting](#voting) for the server with `/vote`.
 
 Thanks for reading this :) Use `/redeem monorepo` to get 5 Tokens for free!
+
+### Voting
+
+You can vote for the server on server lists with `/vote`.
+For each vote, you received some [SuCraft Tokens](#tokens-and-rewards)!

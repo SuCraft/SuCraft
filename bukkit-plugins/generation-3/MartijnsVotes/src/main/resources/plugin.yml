@@ -1,0 +1,16 @@
+name: MartijnsVotes
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.votes.main.MartijnsVotesPlugin
+depend: [MartijnsRewardTokens, MartijnsUtils, Votifier]
+commands:
+  vote:
+    description: Vote
+    aliases: [votes, voting, voteserver]
+    permission: martijnsvotes.vote
+permissions:
+  martijnsvotes.vote:
+    description: Use the vote command
+    default: true

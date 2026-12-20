@@ -254,6 +254,11 @@ val targetFiles = arrayListOf(
         ":plugins:CreativeFlySuCraft:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/PetProtect.jar",
+        "bukkit-plugins/generation-1/PetProtect/build/libs/PetProtect-x.4.0-SNAPSHOT.jar",
+        ":plugins:PetProtect:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/DonatorManagement.jar",
         "bukkit-plugins/generation-2/DonatorManagement/build/libs/DonatorManagement-x.3.0-SNAPSHOT.jar",
         ":plugins:DonatorManagement:jar"

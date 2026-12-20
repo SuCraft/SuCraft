@@ -1,0 +1,43 @@
+name: PetProtect
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.PetProtect.PetProtect
+commands:
+  reassign:
+    description: Reassign pets to a different owner
+    permission: petprotect.command.reassign
+  teleportmob:
+    description: Teleport a mob
+    aliases: [tpmob, mobtp, mobteleport, tppet, pettp, teleportpet, petteleport]
+    permission: petprotect.command.teleportmob
+  petprotectcancel:
+    description: Cancel a command
+    permission: petprotect.command.petprotectcancel
+  seeowner:
+    description: See a pet's owner
+    aliases: [petinfo, checkowner, petowner]
+    permission: petprotect.command.seeowner
+permissions:
+  petprotect.command.reassign:
+    description: Use the reassign command
+    default: op
+  petprotect.command.teleportmob:
+    description: Use the teleportmob command
+    default: op
+  petprotect.command.petprotectcancel:
+    description: Use the petprotectcancel command
+    default: op
+  petprotect.command.seeowner:
+    description: Use the seeowner command
+    default: op
+  petprotect.reassign.other:
+    description: Reassign pets to a different owner
+    default: op
+  petprotect.teleport:
+    description: Teleport mobs
+    default: op
+  petprotect.seeowner:
+    description: See who owns a pet
+    default: op

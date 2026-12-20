@@ -422,6 +422,8 @@ This is to avoid the mob getting lost when you next log in and start moving befo
 They will also be teleported to you when they fall into the void.
 However, due to the way the void works, if they fall too fast, this may not work.
 
+Wolves and cats will automatically receive a randomized name when they are tamed.
+
 ### Giant
 
 [Giants](https://minecraft.wiki/w/Giant) spawn rarely.

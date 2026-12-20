@@ -29,6 +29,7 @@ includeBuild("generation-3/MartijnsHomes") { name = "MartijnsHomes" }
 includeBuild("generation-3/MartijnsNoSnowOrIceFormation") { name = "MartijnsNoSnowOrIceFormation" }
 includeBuild("generation-3/MartijnsPortals") { name = "MartijnsPortals" }
 includeBuild("generation-3/MartijnsRewardTokens") { name = "MartijnsRewardTokens" }
+includeBuild("generation-3/MartijnsTeleport") { name = "MartijnsTeleport" }
 includeBuild("generation-3/MartijnsTimeAndWeather") { name = "MartijnsTimeAndWeather" }
 includeBuild("generation-3/MartijnsTrust") { name = "MartijnsTrust" }
 includeBuild("generation-3/MartijnsUtils/GeneralUtils") { name = "MartijnsGeneralUtils" }

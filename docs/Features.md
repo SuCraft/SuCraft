@@ -1585,6 +1585,11 @@ Player management commands:
 * `/pardon <name>` - Unban a player
 * `/pardon-ip <ip>` - Unban an IP address
 
+Teleporting commands:
+* `/tp <name>` - Teleport to a player\
+  Note: if you want to [request a teleport](#teleporting-to-players) (so they have to do `/bring`), do `/call <name>`
+* `/tpblock` - Enable/disable other moderators being able to teleport to you
+
 Inpsection commands:
 
 * `/co inspect` (or `/in` for short)- Enable/disable block inspection mode
@@ -1769,6 +1774,15 @@ The `/redeem <code>` command allows you to redeem a prize if you have a gift cod
 ### Rules command
 
 The `/rules` command shows the rules.
+
+### Teleporting to players
+
+`/tp <name>` - Request to teleport to a player\
+`/bring <name>` - Accept someone's teleport request
+
+The following advanced features are also available:
+* `/allowallcalls` - Enable/disable allowing anyone to teleport to you without you doing `/bring`
+* You can [trust](#trusting-other-players) players to teleport to you without you doing `/bring`
 
 ### Tokens and rewards
 

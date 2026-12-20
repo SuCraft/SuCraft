@@ -1,0 +1,70 @@
+name: MartijnsTeleport
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.teleport.main.MartijnsTeleportPlugin
+depend: [MartijnsUtils, MartijnsTrust]
+commands:
+  call:
+    description: Call to teleport to a player
+    aliases: [tpa, tpr, rtp, requesttp, tprequest]
+    permission: martijnsteleport.call
+  bring:
+    description: Accept a teleport call
+    aliases: [tpaccept, accepttp, accept]
+    permission: martijnsteleport.bring
+  tp:
+    description: Teleport to a player
+    aliases: [teleport]
+    permission: martijnsteleport.call
+  tphere:
+    description: Teleport a player to you
+    aliases: [teleporthere]
+    permission: martijnsteleport.tp.other
+  blocktp:
+    description: Block all incoming teleports
+    aliases: [tpblock, blockteleport, teleportblock, blockteleports]
+    permission: martijnsteleport.blocktp
+  allowallcalls:
+    description: Allow all incoming calls
+    aliases: [allowcalls, acceptall, acceptcalls, acceptallcalls]
+    permission: martijnsteleport.allowallcalls
+  tplast:
+    description: Teleport to the last logout location of a player
+    aliases: [teleportlast, lasttp, lastteleport]
+    permission: martijnsteleport.tplast
+  put:
+    description: Put yourself or someone else at a location
+    permission: martijnsteleport.put
+permissions:
+  martijnsteleport.call:
+    description: Use the call command
+    default: true
+  martijnsteleport.bring:
+    description: Use the bring command
+    default: true
+  martijnsteleport.tp:
+    description: Use the tp command
+    default: op
+  martijnsteleport.tp.other:
+    description: Be able to teleport other players at will
+    default: op
+  martijnsteleport.blocktp:
+    description: Use the blocktp command
+    default: op
+  martijnsteleport.blocktp.override:
+    description: Be able to override a teleport block
+    default: op
+  martijnsteleport.allowallcalls:
+    description: Use the allowallcalls command
+    default: true
+  martijnsteleport.tplast:
+    description: Use the tplast command
+    default: op
+  martijnsteleport.put:
+    description: Use the put command
+    default: op
+  martijnsteleport.tp.coords:
+    description: Be able to teleport to exact coordinates
+    default: op

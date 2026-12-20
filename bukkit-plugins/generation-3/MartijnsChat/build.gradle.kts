@@ -19,7 +19,6 @@ dependencies {
     // Own libraries
     compileOnly("nl.martijnmuijsers.utils:MartijnsGeneralUtils:0.0.2-SNAPSHOT")
     compileOnly("nl.martijnmuijsers.utils:MartijnsMinecraftUtils:0.0.2-SNAPSHOT")
-    // compileOnly("nl.martijnmuijsers.utils:MartijnsSerializeIntoSQL:0.0.2-SNAPSHOT")
     // External plugins
     compileOnly("net.dmulloy2:ProtocolLib:5.4.0")
     compileOnly("com.comphenix.packetwrapper:PacketWrapper:1.20-2.2.1") { isTransitive = false }

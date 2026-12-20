@@ -1,0 +1,27 @@
+wearing_no_armor: &wearing_no_armor
+  and:
+  - getBoots.getTypeOrAir: AIR
+  - getChestplate.getTypeOrAir: AIR
+  - getHelmet.getTypeOrAir: AIR
+  - getLeggings.getTypeOrAir: AIR
+
+wearing_full_leather_armor: &wearing_full_leather_armor
+  and:
+  - getBoots.getType: LEATHER_BOOTS
+  - getChestplate.getType: LEATHER_CHESTPLATE
+  - getHelmet.getType: LEATHER_HELMET
+  - getLeggings.getType: LEATHER_LEGGINGS
+
+wearing_full_chainmail_armor: &wearing_full_chainmail_armor
+  and:
+  - getBoots.getType: CHAINMAIL_BOOTS
+  - getChestplate.getType: CHAINMAIL_CHESTPLATE
+  - getHelmet.getType: CHAINMAIL_HELMET
+  - getLeggings.getType: CHAINMAIL_LEGGINGS
+
+wearing_full_golden_armor: &wearing_full_golden_armor
+  and:
+  - getBoots.getType: GOLDEN_BOOTS
+  - getChestplate.getType: GOLDEN_CHESTPLATE
+  - getHelmet.getType: GOLDEN_HELMET
+  - getLeggings.getType: GOLDEN_LEGGINGS

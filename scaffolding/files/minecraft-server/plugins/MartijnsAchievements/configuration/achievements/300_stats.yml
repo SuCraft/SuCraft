@@ -1,0 +1,2370 @@
+# Stats
+
+minecraft_statistic_counter__craft_item__implies__craft_item: &minecraft_statistic_counter__craft_item__implies__craft_item [ACACIA_BOAT,
+BIRCH_BOAT, DARK_OAK_BOAT, JUNGLE_BOAT, OAK_BOAT, SPRUCE_BOAT,
+ACACIA_BUTTON, BIRCH_BUTTON, CRIMSON_BUTTON, DARK_OAK_BUTTON, JUNGLE_BUTTON, OAK_BUTTON, POLISHED_BLACKSTONE_BUTTON, SPRUCE_BUTTON, STONE_BUTTON, WARPED_BUTTON,
+ACACIA_DOOR, BIRCH_DOOR, CRIMSON_DOOR, DARK_OAK_DOOR, IRON_DOOR, JUNGLE_DOOR, OAK_DOOR, SPRUCE_DOOR, WARPED_DOOR,
+ACACIA_FENCE, BIRCH_FENCE, CRIMSON_FENCE, DARK_OAK_FENCE, JUNGLE_FENCE, NETHER_BRICK_FENCE, OAK_FENCE, SPRUCE_FENCE, WARPED_FENCE,
+ACACIA_FENCE_GATE, BIRCH_FENCE_GATE, CRIMSON_FENCE_GATE, DARK_OAK_FENCE_GATE, JUNGLE_FENCE_GATE, OAK_FENCE_GATE, SPRUCE_FENCE_GATE, WARPED_FENCE_GATE,
+ACACIA_PLANKS, BIRCH_PLANKS, CRIMSON_PLANKS, DARK_OAK_PLANKS, JUNGLE_PLANKS, OAK_PLANKS, SPRUCE_PLANKS, WARPED_PLANKS,
+ACACIA_PRESSURE_PLATE, BIRCH_PRESSURE_PLATE, CRIMSON_PRESSURE_PLATE, DARK_OAK_PRESSURE_PLATE, HEAVY_WEIGHTED_PRESSURE_PLATE, JUNGLE_PRESSURE_PLATE, LIGHT_WEIGHTED_PRESSURE_PLATE, OAK_PRESSURE_PLATE, POLISHED_BLACKSTONE_PRESSURE_PLATE, SPRUCE_PRESSURE_PLATE, STONE_PRESSURE_PLATE, WARPED_PRESSURE_PLATE,
+ACACIA_SIGN, BIRCH_SIGN, CRIMSON_SIGN, DARK_OAK_SIGN, JUNGLE_SIGN, OAK_SIGN, SPRUCE_SIGN, WARPED_SIGN,
+ACACIA_SLAB, BIRCH_SLAB, CRIMSON_SLAB, DARK_OAK_SLAB, JUNGLE_SLAB, OAK_SLAB, PETRIFIED_OAK_SLAB, SPRUCE_SLAB, WARPED_SLAB,
+ACACIA_STAIRS, BIRCH_STAIRS, CRIMSON_STAIRS, DARK_OAK_STAIRS, JUNGLE_STAIRS, OAK_STAIRS, SPRUCE_STAIRS, WARPED_STAIRS,
+ACACIA_TRAPDOOR, BIRCH_TRAPDOOR, CRIMSON_TRAPDOOR, DARK_OAK_TRAPDOOR, IRON_TRAPDOOR, JUNGLE_TRAPDOOR, OAK_TRAPDOOR, SPRUCE_TRAPDOOR, WARPED_TRAPDOOR,
+ACACIA_WOOD, BIRCH_WOOD, CRIMSON_HYPHAE, DARK_OAK_WOOD, JUNGLE_WOOD, OAK_WOOD, SPRUCE_WOOD, WARPED_HYPHAE,
+ACTIVATOR_RAIL,
+ANDESITE,
+ANVIL,
+ARMOR_STAND,
+BARREL,
+BEACON,
+BEEHIVE,
+BEETROOT_SOUP,
+BLACK_CONCRETE_POWDER, BLUE_CONCRETE_POWDER, BROWN_CONCRETE_POWDER, CYAN_CONCRETE_POWDER, GRAY_CONCRETE_POWDER, GREEN_CONCRETE_POWDER, LIGHT_BLUE_CONCRETE_POWDER, LIGHT_GRAY_CONCRETE_POWDER, LIME_CONCRETE_POWDER, MAGENTA_CONCRETE_POWDER, ORANGE_CONCRETE_POWDER, PINK_CONCRETE_POWDER, PURPLE_CONCRETE_POWDER, RED_CONCRETE_POWDER, WHITE_CONCRETE_POWDER, YELLOW_CONCRETE_POWDER,
+BLACK_SHULKER_BOX, BLUE_SHULKER_BOX, BROWN_SHULKER_BOX, CYAN_SHULKER_BOX, GRAY_SHULKER_BOX, GREEN_SHULKER_BOX, LIGHT_BLUE_SHULKER_BOX, LIGHT_GRAY_SHULKER_BOX, LIME_SHULKER_BOX, MAGENTA_SHULKER_BOX, ORANGE_SHULKER_BOX, PINK_SHULKER_BOX, PURPLE_SHULKER_BOX, RED_SHULKER_BOX, WHITE_SHULKER_BOX, YELLOW_SHULKER_BOX,
+BLACK_STAINED_GLASS, BLUE_STAINED_GLASS, BROWN_STAINED_GLASS, CYAN_STAINED_GLASS, GRAY_STAINED_GLASS, GREEN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, LIGHT_GRAY_STAINED_GLASS, LIME_STAINED_GLASS, MAGENTA_STAINED_GLASS, ORANGE_STAINED_GLASS, PINK_STAINED_GLASS, PURPLE_STAINED_GLASS, RED_STAINED_GLASS, WHITE_STAINED_GLASS, YELLOW_STAINED_GLASS,
+BLACK_STAINED_GLASS_PANE, BLUE_STAINED_GLASS_PANE, BROWN_STAINED_GLASS_PANE, CYAN_STAINED_GLASS_PANE, GRAY_STAINED_GLASS_PANE, GREEN_STAINED_GLASS_PANE, LIGHT_BLUE_STAINED_GLASS_PANE, LIGHT_GRAY_STAINED_GLASS_PANE, LIME_STAINED_GLASS_PANE, MAGENTA_STAINED_GLASS_PANE, ORANGE_STAINED_GLASS_PANE, PINK_STAINED_GLASS_PANE, PURPLE_STAINED_GLASS_PANE, RED_STAINED_GLASS_PANE, WHITE_STAINED_GLASS_PANE, YELLOW_STAINED_GLASS_PANE,
+BLAST_FURNACE,
+BLAZE_POWDER,
+BONE_BLOCK,
+BONE_MEAL,
+BOOK,
+BOWL,
+BREWING_STAND,
+BRICKS,
+BUCKET,
+BUNDLE,
+CANDLE, BLACK_CANDLE, BLUE_CANDLE, BROWN_CANDLE, CYAN_CANDLE, GRAY_CANDLE, GREEN_CANDLE, LIGHT_BLUE_CANDLE, LIGHT_GRAY_CANDLE, LIME_CANDLE, MAGENTA_CANDLE, ORANGE_CANDLE, PINK_CANDLE, PURPLE_CANDLE, RED_CANDLE, WHITE_CANDLE, YELLOW_CANDLE,
+CARTOGRAPHY_TABLE,
+CAULDRON,
+IRON_CHAIN,
+CHEST,
+CHEST_MINECART,
+CHISELED_NETHER_BRICKS,
+CLAY,
+COAL_BLOCK,
+COARSE_DIRT,
+COMPARATOR,
+COMPOSTER,
+CONDUIT,
+COOKIE,
+CRAFTING_TABLE,
+CREEPER_BANNER_PATTERN, FLOWER_BANNER_PATTERN, MOJANG_BANNER_PATTERN, SKULL_BANNER_PATTERN,
+DARK_PRISMARINE,
+DAYLIGHT_DETECTOR,
+DETECTOR_RAIL,
+DIAMOND_BLOCK, EMERALD_BLOCK, GOLD_BLOCK, IRON_BLOCK, LAPIS_BLOCK, NETHERITE_BLOCK, REDSTONE_BLOCK, AMETHYST_BLOCK, RAW_IRON_BLOCK, RAW_GOLD_BLOCK, RAW_COPPER_BLOCK,
+WAXED_COPPER_BLOCK, WAXED_EXPOSED_COPPER, WAXED_WEATHERED_COPPER, WAXED_OXIDIZED_COPPER,
+DIORITE,
+DISPENSER,
+DRIED_KELP_BLOCK,
+DROPPER,
+ENCHANTED_GOLDEN_APPLE,
+ENCHANTING_TABLE,
+END_CRYSTAL,
+END_ROD,
+ENDER_CHEST,
+ENDER_EYE,
+FERMENTED_SPIDER_EYE,
+FIRE_CHARGE,
+FIREWORK_ROCKET,
+FIREWORK_STAR,
+FLETCHING_TABLE,
+FLOWER_POT,
+FURNACE,
+FURNACE_MINECART,
+GLASS_BOTTLE,
+GLASS_PANE,
+GLOW_ITEM_FRAME,
+GOLDEN_APPLE,
+GRANITE,
+GRINDSTONE,
+HAY_BLOCK,
+HONEY_BLOCK,
+HONEY_BOTTLE,
+HONEYCOMB_BLOCK,
+HOPPER,
+HOPPER_MINECART,
+IRON_BARS,
+JACK_O_LANTERN,
+JUKEBOX,
+LADDER,
+LEAD,
+LEATHER,
+LECTERN,
+LEVER,
+LIGHTNING_ROD,
+LODESTONE,
+LOOM,
+MAGMA_BLOCK,
+MAGMA_CREAM,
+MELON,
+MINECART,
+MOSS_CARPET,
+MOSSY_COBBLESTONE,
+MOSSY_STONE_BRICKS,
+MUSHROOM_STEW,
+NETHER_BRICKS,
+NETHER_WART_BLOCK,
+NOTE_BLOCK,
+OBSERVER,
+PAPER,
+PISTON,
+POLISHED_BLACKSTONE,
+POWERED_RAIL,
+PRISMARINE,
+PRISMARINE_BRICKS,
+PURPUR_BLOCK,
+RAIL,
+RED_NETHER_BRICKS,
+RED_SANDSTONE,
+REDSTONE_LAMP,
+REDSTONE_TORCH,
+REPEATER,
+RESPAWN_ANCHOR,
+SANDSTONE,
+SCAFFOLDING,
+SEA_LANTERN,
+SHULKER_BOX,
+SLIME_BLOCK,
+SMITHING_TABLE,
+SMOKER,
+SNOW,
+SNOW_BLOCK,
+SOUL_CAMPFIRE,
+SOUL_LANTERN,
+SOUL_TORCH,
+SPECTRAL_ARROW,
+SPYGLASS,
+STICK,
+STICKY_PISTON,
+STONECUTTER,
+SUGAR,
+TARGET,
+TINTED_GLASS,
+TNT,
+TNT_MINECART,
+TORCH,
+TRAPPED_CHEST,
+TRIPWIRE_HOOK,
+WHEAT,
+WRITABLE_BOOK,
+WRITTEN_BOOK
+]
+
+minecraft_statistic_counter__craft_item__implies__trade_receive: &minecraft_statistic_counter__craft_item__implies__trade_receive [ACACIA_SAPLING,
+BIRCH_SAPLING, DARK_OAK_SAPLING, JUNGLE_SAPLING, OAK_SAPLING, SPRUCE_SAPLING,
+ALLIUM, AZURE_BLUET, BLUE_ORCHID, CORNFLOWER, DANDELION, LILY_OF_THE_VALLEY, OXEYE_DAISY, ORANGE_TULIP, PINK_TULIP, POPPY, RED_TULIP, WHITE_TULIP,
+APPLE,
+BEETROOT_SEEDS,
+BELL,
+BRAIN_CORAL_BLOCK, BUBBLE_CORAL_BLOCK, DEAD_BRAIN_CORAL_BLOCK, DEAD_BUBBLE_CORAL_BLOCK, DEAD_FIRE_CORAL_BLOCK, DEAD_HORN_CORAL_BLOCK, DEAD_TUBE_CORAL_BLOCK, FIRE_CORAL_BLOCK, HORN_CORAL_BLOCK, TUBE_CORAL_BLOCK,
+BROWN_MUSHROOM, RED_MUSHROOM,
+CACTUS,
+COD_BUCKET, PUFFERFISH_BUCKET, TROPICAL_FISH_BUCKET,
+ENDER_PEARL,
+EXPERIENCE_BOTTLE,
+FERN,
+FLINT,
+GLOBE_BANNER_PATTERN,
+GUNPOWDER,
+KELP,
+LILY_PAD,
+MOSS_BLOCK,
+NAME_TAG,
+NAUTILUS_SHELL,
+PODZOL,
+POINTED_DRIPSTONE,
+PUMPKIN,
+RED_SAND,
+ROOTED_DIRT,
+SAND,
+SEA_PICKLE,
+SMALL_DRIPLEAF,
+SUGAR_CANE,
+VINE,
+WHEAT_SEEDS
+]
+
+minecraft_statistic_counter__craft_item__implies__furnace_extract: &minecraft_statistic_counter__craft_item__implies__furnace_extract [BAKED_POTATO,
+CHARCOAL,
+COOKED_BEEF, COOKED_MUTTON, COOKED_RABBIT,
+CRACKED_NETHER_BRICKS, CRACKED_POLISHED_BLACKSTONE_BRICKS, CRACKED_STONE_BRICKS, CRACKED_DEEPSLATE_BRICKS, CRACKED_DEEPSLATE_TILES,
+DEEPSLATE,
+NETHER_BRICK,
+NETHERITE_SCRAP,
+POPPED_CHORUS_FRUIT,
+QUARTZ,
+SMOOTH_QUARTZ, SMOOTH_RED_SANDSTONE, SMOOTH_SANDSTONE, SMOOTH_STONE, STONE, SMOOTH_BASALT,
+SPONGE,
+TERRACOTTA
+]
+
+minecraft_statistic_counter__use_item__implies__consume_item: &minecraft_statistic_counter__use_item__implies__consume_item [ENCHANTED_GOLDEN_APPLE,
+GOLDEN_APPLE, GOLDEN_CARROT, COOKED_MUTTON, COOKED_PORKCHOP, COOKED_SALMON, COOKED_BEEF, BAKED_POTATO, BEETROOT_SOUP, BREAD, COOKED_CHICKEN, COOKED_COD, COOKED_RABBIT, MUSHROOM_STEW, RABBIT_STEW, SUSPICIOUS_STEW, APPLE, CHORUS_FRUIT, DRIED_KELP, MELON_SLICE, POISONOUS_POTATO, PUMPKIN_PIE, BEEF, CHICKEN, MUTTON, PORKCHOP, RABBIT, COOKIE, HONEY_BOTTLE, PUFFERFISH, COD, SALMON, ROTTEN_FLESH, SPIDER_EYE, SWEET_BERRIES, GLOW_BERRIES, TROPICAL_FISH
+]
+
+stats:
+
+- id: BlockBreakEvent__stat
+  count_event.class: BlockBreakEvent
+  minecraft_statistic_counters:
+  - type: MINE_BLOCK
+    statistic_condition:
+      getSubtype.cast(org\.bukkit\.Material).isBlock: true
+
+- id: BlockBreakEvent__by_block_type__stat
+  count_event.class: BlockBreakEvent
+  parameters:
+  - block_type.getter:
+      getBlock.getType: this
+  minecraft_statistic_counters:
+  - type: MINE_BLOCK
+    statistic_condition:
+      getSubtype.cast(org\.bukkit\.Material).isBlock: true
+    block_type.getter:
+      getSubtype: this
+
+- id: BlockBreakEvent__if_in_end_city__by_block_type__stat
+  count_event:
+    class: BlockBreakEvent
+    event_condition.getPlayer.isInsideStructure(end_city): true
+  parameters:
+  - block_type.getter:
+      getBlock.getType: this
+
+- id: BlockBreakEvent__if_in_village__by_block_type__stat
+  count_event:
+    class: BlockBreakEvent
+    event_condition.getPlayer.or:
+    - isInsideStructure(village_desert): true
+    - isInsideStructure(village_plains): true
+    - isInsideStructure(village_savanna): true
+    - isInsideStructure(village_snowy): true
+    - isInsideStructure(village_taiga): true
+  parameters:
+  - block_type.getter:
+      getBlock.getType: this
+
+- id: BlockPlaceEvent__stat
+  count_event.class: BlockPlaceEvent
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    statistic_condition:
+      getSubtype.cast(org\.bukkit\.Material).isBlock: true
+
+- id: BlockPlaceEvent__by_block_type__stat
+  count_event.class: BlockPlaceEvent
+  parameters:
+  - block_type.getter:
+      getBlockPlaced.getType: this
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    statistic_condition:
+      getSubtype.cast(org\.bukkit\.Material).isBlock: true
+    block_type.getter:
+      getSubtype: this
+
+- id: BlockPlaceEvent__if_stripped_log_or_stem__if_without_armor__by_block_type__stat
+  count_event:
+    class: BlockPlaceEvent
+    event_condition.and:
+    - getBlockPlaced.getType.or: *stripped_log_or_stem
+    - getPlayer.getInventory: *wearing_no_armor
+  parameters:
+  - block_type.getter:
+      getBlockPlaced.getType: this
+
+- id: CustomEntityTargetPlayerEvent__stat
+  count_event.class: CustomEntityTargetPlayerEvent
+
+- id: CustomEntityTargetPlayerEvent__by_entity_type__stat
+  count_event.class: CustomEntityTargetPlayerEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerAddPotionEffectEvent__stat
+  count_event.class: CustomPlayerAddPotionEffectEvent
+
+- id: CustomPlayerAddPotionEffectEvent__by_modified_effect_type__stat
+  count_event.class: CustomPlayerAddPotionEffectEvent
+  parameters:
+  - modified_effect_type.getter:
+      getModifiedType.getName: this
+
+- id: CustomPlayerAddPotionEffectEvent__by_modified_effect_type__by_cause__stat
+  count_event.class: CustomPlayerAddPotionEffectEvent
+  parameters:
+  - modified_effect_type.getter:
+      getModifiedType.getName: this
+  - cause.getter:
+      getCause: this
+
+- id: CustomPlayerBellRingEvent__stat
+  count_event.class: CustomPlayerBellRingEvent
+  minecraft_statistic_counters:
+  - type: custom
+    names: [BELL_RING]
+
+- id: CustomPlayerBrewEvent__stat
+  count_event.class: CustomPlayerBrewEvent
+
+- id: CustomPlayerBrewIndividualResultEvent__stat
+  count_event.class: CustomPlayerBrewIndividualResultEvent
+
+- id: CustomPlayerBrewIndividualAddedEffectTypeEvent__stat
+  count_event.class: CustomPlayerBrewIndividualAddedEffectTypeEvent
+
+- id: CustomPlayerBrewIndividualAddedEffectTypeEvent__by_effect_type__stat
+  count_event.class: CustomPlayerBrewIndividualAddedEffectTypeEvent
+  parameters:
+  - effect_type.getter:
+      getAddedEffectType.getName: this
+
+- id: CustomPlayerCraftItemEvent__stat
+  count_event.class: CustomPlayerCraftItemEvent
+
+- id: CustomPlayerCraftItemEvent__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerCraftItemEvent
+    <<: *CustomPlayerCraftItemEvent__item_amount_multiplier
+  minecraft_statistic_counters:
+  - type: CRAFT_ITEM
+    names: *minecraft_statistic_counter__craft_item__implies__craft_item
+
+- id: CustomPlayerCraftItemEvent__by_item_type__stat
+  count_event.class: CustomPlayerCraftItemEvent
+  parameters:
+  - item_type.getter:
+      getRecipeResult.getType: this
+
+- id: CustomPlayerCraftItemEvent__by_item_type__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerCraftItemEvent
+    <<: *CustomPlayerCraftItemEvent__item_amount_multiplier
+  parameters:
+  - item_type.getter:
+      getRecipeResult.getType: this
+  minecraft_statistic_counters:
+  - type: CRAFT_ITEM
+    names: *minecraft_statistic_counter__craft_item__implies__craft_item
+    item_type.getter:
+      getSubtype: this
+
+- id: CustomPlayerCraftItemEvent__by_recipe_namespaced_id__stat
+  count_event:
+    class: CustomPlayerCraftItemEvent
+    event_condition.getRecipe.instanceof: Keyed
+  parameters:
+  - recipe_namespaced_id.getter:
+      getRecipe.cast(Keyed).getKey: this
+
+- id: CustomPlayerCraftItemEvent__by_recipe_namespaced_id__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerCraftItemEvent
+    event_condition.getRecipe.instanceof: Keyed
+    <<: *CustomPlayerCraftItemEvent__item_amount_multiplier
+  parameters:
+  - recipe_namespaced_id.getter:
+      getRecipe.cast(Keyed).getKey: this
+
+- id: CustomPlayerCreatePortalEvent__stat
+  count_event.class: CustomPlayerCreatePortalEvent
+
+- id: CustomPlayerCreatePortalEvent__by_create_reason__stat
+  count_event.class: CustomPlayerCreatePortalEvent
+  parameters:
+  - create_reason.getter:
+      getReason: this
+
+- id: CustomPlayerDeathEvent__stat
+  count_event.class: CustomPlayerDeathEvent
+  minecraft_statistic_counters:
+  - type: custom
+    names: [DEATHS]
+
+- id: CustomPlayerDeathEvent__by_cause__stat
+  count_event.class: CustomPlayerDeathEvent
+  parameters:
+  - cause.getter:
+      getCause: this
+
+- id: CustomPlayerEnchantItemEvent__stat
+  count_event.class: CustomPlayerEnchantItemEvent
+  minecraft_statistic_counters:
+  - type: custom
+    names: [ITEM_ENCHANTED]
+
+- id: CustomPlayerEnchantItemEvent__by_result_item_type__stat
+  count_event.class: CustomPlayerEnchantItemEvent
+  parameters:
+  - result_item_type.getter:
+      getResultItem.getType: this
+
+- id: CustomPlayerEnchantItemEvent__by_enchant_block_type__stat
+  count_event.class: CustomPlayerEnchantItemEvent
+  parameters:
+  - enchant_block_type.getter:
+      getEnchantBlock.getType: this
+
+- id: CustomPlayerEnchantItemEvent__by_secondary_item_type__stat
+  count_event:
+    class: CustomPlayerEnchantItemEvent
+    event_condition.positive.getSecondaryItemAmountBefore: this
+  parameters:
+  - secondary_item_type.getter:
+      getSecondaryItemBefore.getType: this
+
+- id: CustomPlayerEnchantItemEvent__by_secondary_item_type__used_secondary_item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerEnchantItemEvent
+    event_condition.positive.getSecondaryItemAmountBefore: this
+    <<: *CustomPlayerEnchantItemEvent__used_secondary_item_amount_multiplier
+  parameters:
+  - secondary_item_type.getter:
+      getSecondaryItemBefore.getType: this
+
+- id: CustomPlayerEnchantItemEvent__used_levels_multiplier__stat
+  count_event:
+    class: CustomPlayerEnchantItemEvent
+    <<: *CustomPlayerEnchantItemEvent__used_levels_multiplier
+
+- id: CustomPlayerEnchantItemEvent__by_result_item_type__used_levels_multiplier__stat
+  count_event:
+    class: CustomPlayerEnchantItemEvent
+    <<: *CustomPlayerEnchantItemEvent__used_levels_multiplier
+  parameters:
+  - result_item_type.getter:
+      getResultItem.getType: this
+
+- id: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__stat
+  count_event.class: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent
+
+- id: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__by_result_item_type__stat
+  count_event.class: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent
+  parameters:
+  - result_item_type.getter:
+      getResultItem.getType: this
+
+- id: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__added_enchantment_level_multiplier__stat
+  count_event:
+    class: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent
+    <<: *CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__added_enchantment_level_multiplier
+
+- id: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__by_result_item_type__enchantment_level_multiplier__stat
+  count_event:
+    class: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent
+    <<: *CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__added_enchantment_level_multiplier
+  parameters:
+  - result_item_type.getter:
+      getResultItem.getType: this
+
+- id: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__by_added_enchantment__stat
+  count_event.class: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent
+  parameters:
+  - added_enchantment.getter:
+      getAddedEnchantment.getKey.getKey: this
+
+- id: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__by_added_enchantment__by_result_item_type__stat
+  count_event.class: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent
+  parameters:
+  - added_enchantment.getter:
+      getAddedEnchantment.getKey.getKey: this
+  - result_item_type.getter:
+      getResultItem.getType: this
+
+- id: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__by_added_enchantment__enchantment_level_multiplier__stat
+  count_event:
+    class: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent
+    <<: *CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__added_enchantment_level_multiplier
+  parameters:
+  - added_enchantment.getter:
+      getAddedEnchantment.getKey.getKey: this
+
+- id: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__by_added_enchantment__by_result_item_type__enchantment_level_multiplier__stat
+  count_event:
+    class: CustomPlayerEnchantItemIndividualAddedEnchantmentEvent
+    <<: *CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__added_enchantment_level_multiplier
+  parameters:
+  - added_enchantment.getter:
+      getAddedEnchantment.getKey.getKey: this
+  - result_item_type.getter:
+      getResultItem.getType: this
+
+- id: CustomPlayerEnterBiomeEvent__stat
+  count_event.class: CustomPlayerEnterBiomeEvent
+
+- id: CustomPlayerEnterBiomeEvent__by_new_biome__stat
+  count_event.class: CustomPlayerEnterBiomeEvent
+  parameters:
+  - new_biome.getter:
+      getNewBiome: this
+
+- id: CustomPlayerEnterBiomeEvent__by_old_biome__stat
+  count_event.class: CustomPlayerEnterBiomeEvent
+  parameters:
+  - old_biome.getter:
+      getOldBiome: this
+
+- id: CustomPlayerEnterBiomeEvent__by_old_biome__by_new_biome__stat
+  count_event.class: CustomPlayerEnterBiomeEvent
+  parameters:
+  - old_biome.getter:
+      getOldBiome: this
+  - new_biome.getter:
+      getNewBiome: this
+
+- id: CustomPlayerEnterStructureEvent__stat
+  count_event.class: CustomPlayerEnterStructureEvent
+
+- id: CustomPlayerEnterStructureEvent__by_structure_type__stat
+  count_event.class: CustomPlayerEnterStructureEvent
+  parameters:
+  - structure_type.getter:
+      getStructureType.getKey.getKey: this
+
+- id: CustomPlayerEnterStructureEvent__by_structure_template_name__stat
+  count_event:
+    class: CustomPlayerEnterStructureEvent
+    event_condition.getStructureTemplateName.isNull: false
+  parameters:
+  - structure_template_name.getter:
+      getStructureTemplateName: this
+
+- id: CustomPlayerEnterStructureEvent__by_structure_type__by_biome__stat
+  count_event:
+    class: CustomPlayerEnterStructureEvent
+  parameters:
+  - structure_type.getter:
+      getStructureType.getKey.getKey: this
+  - biome.getter:
+      getStructure.getOriginalBiome: this #getLocatedLocation.getBlock.getBiome: this #getPlayer.getLocation.getBlock.getBiome: this
+
+- id: CustomPlayerEnterStructureEvent__by_structure_type__by_player_biome__stat
+  count_event:
+    class: CustomPlayerEnterStructureEvent
+  parameters:
+  - structure_type.getter:
+      getStructureType.getKey.getKey: this
+  - biome.getter:
+      getPlayer.getLocation.getBlock.getBiome: this
+
+- id: CustomPlayerEnterStructurePieceEvent__stat
+  count_event.class: CustomPlayerEnterStructurePieceEvent
+
+- id: CustomPlayerEnterStructurePieceEvent__by_structure_template_name__stat
+  count_event:
+    class: CustomPlayerEnterStructurePieceEvent
+    event_condition.getStructureTemplateName.isNull: false
+  parameters:
+  - structure_template_name.getter:
+      getStructureTemplateName: this
+
+- id: CustomPlayerEnterStructurePieceEvent__by_structure_piece_name__stat
+  count_event:
+    class: CustomPlayerEnterStructurePieceEvent
+    event_condition.getStructurePieceName.isNull: false
+  parameters:
+  - structure_piece_name.getter:
+      getStructurePieceName: this
+
+- id: CustomPlayerEnterStructurePieceEvent__by_structure_piece_name__by_structure_type__stat
+  count_event:
+    class: CustomPlayerEnterStructurePieceEvent
+    event_condition.getStructurePieceName.isNull: false
+  parameters:
+  - structure_piece_name.getter:
+      getStructurePieceName: this
+  - structure_type.getter:
+      getStructureType.getKey.getKey: this
+
+- id: CustomPlayerEnterStructurePieceEvent__by_structure_piece_name__by_structure_type__by_biome__stat
+  count_event:
+    class: CustomPlayerEnterStructurePieceEvent
+    event_condition.getStructurePieceName.isNull: false
+  parameters:
+  - structure_piece_name.getter:
+      getStructurePieceName: this
+  - structure_type.getter:
+      getStructureType.getKey.getKey: this
+  - biome.getter:
+      getStructure.getOriginalBiome: this
+
+- id: CustomPlayerEnterStructurePieceEvent__by_structure_piece_name__by_structure_type__by_player_biome__stat
+  count_event:
+    class: CustomPlayerEnterStructurePieceEvent
+    event_condition.getStructurePieceName.isNull: false
+  parameters:
+  - structure_piece_name.getter:
+      getStructurePieceName: this
+  - structure_type.getter:
+      getStructureType.getKey.getKey: this
+  - biome.getter:
+      getPlayer.getLocation.getBlock.getBiome: this
+
+- id: CustomPlayerEnterVehicleEvent__stat
+  count_event.class: CustomPlayerEnterVehicleEvent
+
+- id: CustomPlayerEnterVehicleEvent__by_vehicle_entity_type__stat
+  count_event.class: CustomPlayerEnterVehicleEvent
+  parameters:
+  - vehicle_entity_type.getter:
+      getVehicle.getType: this
+
+- id: CustomPlayerEnterVehicleEvent__if_boat__by_boat_type__stat
+  count_event:
+    class: CustomPlayerEnterVehicleEvent
+    event_condition.getVehicle.and:
+    - getType: BOAT
+    - instanceof: Boat
+  parameters:
+  - boat_type.getter:
+      getVehicle.cast(Boat).getBoatType: this
+
+- id: CustomPlayerEnterVillageEvent__stat
+  count_event.class: CustomPlayerEnterVillageEvent
+
+- id: CustomPlayerEnterVillageEvent__by_closest_villager_type__stat
+  count_event.class: CustomPlayerEnterVillageEvent
+  parameters:
+  - closest_villager_type.getter:
+      getClosestVillagerType: this
+
+- id: CustomPlayerExitVehicleEvent__stat
+  count_event.class: CustomPlayerExitVehicleEvent
+
+- id: CustomPlayerExitVehicleEvent__by_vehicle_entity_type__stat
+  count_event.class: CustomPlayerExitVehicleEvent
+  parameters:
+  - vehicle_entity_type.getter:
+      getVehicle.getType: this
+
+- id: CustomPlayerFinishBeaconEvent__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+
+- id: CustomPlayerFinishBeaconEvent__by_layers__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - layers.getter:
+      getBeaconDescription.getLayers: this
+
+- id: CustomPlayerFinishBeaconEvent__by_number_of_iron_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - number_of_iron_blocks.getter:
+      getBeaconDescription.getNumberOfIronBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_number_of_gold_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - number_of_gold_blocks.getter:
+      getBeaconDescription.getNumberOfGoldBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_number_of_emerald_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - number_of_emerald_blocks.getter:
+      getBeaconDescription.getNumberOfEmeraldBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_number_of_diamond_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - number_of_diamond_blocks.getter:
+      getBeaconDescription.getNumberOfDiamondBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_number_of_netherite_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - number_of_netherite_blocks.getter:
+      getBeaconDescription.getNumberOfNetheriteBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_layers__by_number_of_iron_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - layers.getter:
+      getBeaconDescription.getLayers: this
+  - number_of_iron_blocks.getter:
+      getBeaconDescription.getNumberOfIronBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_layers__by_number_of_gold_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - layers.getter:
+      getBeaconDescription.getLayers: this
+  - number_of_gold_blocks.getter:
+      getBeaconDescription.getNumberOfGoldBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_layers__by_number_of_emerald_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - layers.getter:
+      getBeaconDescription.getLayers: this
+  - number_of_emerald_blocks.getter:
+      getBeaconDescription.getNumberOfEmeraldBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_layers__by_number_of_diamond_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - layers.getter:
+      getBeaconDescription.getLayers: this
+  - number_of_diamond_blocks.getter:
+      getBeaconDescription.getNumberOfDiamondBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_layers__by_number_of_netherite_blocks__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - layers.getter:
+      getBeaconDescription.getLayers: this
+  - number_of_netherite_blocks.getter:
+      getBeaconDescription.getNumberOfNetheriteBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_mineral_block_amounts__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - number_of_iron_blocks.getter:
+      getBeaconDescription.getNumberOfIronBlocks: this
+  - number_of_gold_blocks.getter:
+      getBeaconDescription.getNumberOfGoldBlocks: this
+  - number_of_emerald_blocks.getter:
+      getBeaconDescription.getNumberOfEmeraldBlocks: this
+  - number_of_diamond_blocks.getter:
+      getBeaconDescription.getNumberOfDiamondBlocks: this
+  - number_of_netherite_blocks.getter:
+      getBeaconDescription.getNumberOfNetheriteBlocks: this
+
+- id: CustomPlayerFinishBeaconEvent__by_layers__by_mineral_block_amounts__stat
+  count_event.class: CustomPlayerFinishBeaconEvent
+  parameters:
+  - layers.getter:
+      getBeaconDescription.getLayers: this
+  - number_of_iron_blocks.getter:
+      getBeaconDescription.getNumberOfIronBlocks: this
+  - number_of_gold_blocks.getter:
+      getBeaconDescription.getNumberOfGoldBlocks: this
+  - number_of_emerald_blocks.getter:
+      getBeaconDescription.getNumberOfEmeraldBlocks: this
+  - number_of_diamond_blocks.getter:
+      getBeaconDescription.getNumberOfDiamondBlocks: this
+  - number_of_netherite_blocks.getter:
+      getBeaconDescription.getNumberOfNetheriteBlocks: this
+
+- id: CustomPlayerFinishRaidEvent__stat
+  count_event.class: CustomPlayerFinishRaidEvent
+
+- id: CustomPlayerFinishRaidEvent__by_bad_omen_level__stat
+  count_event.class: CustomPlayerFinishRaidEvent
+  parameters:
+  - bad_omen_level.getter:
+      getBadOmenLevel: this
+
+- id: CustomPlayerFinishRaidEvent__by_total_groups__stat
+  count_event.class: CustomPlayerFinishRaidEvent
+  parameters:
+  - total_groups.getter:
+      getTotalGroups: this
+
+- id: CustomPlayerFinishRaidEvent__by_total_waves__stat
+  count_event.class: CustomPlayerFinishRaidEvent
+  parameters:
+  - total_waves.getter:
+      getTotalWaves: this
+
+- id: CustomPlayerFoodLevelChangeEvent__stat
+  count_event.class: CustomPlayerFoodLevelChangeEvent
+
+- id: CustomPlayerFoodLevelChangeEvent__if_positive__stat
+  count_event:
+    class: CustomPlayerFoodLevelChangeEvent
+    event_condition.positive.getLevelChange: this
+
+- id: CustomPlayerFoodLevelChangeEvent__if_positive__level_change_multiplier__stat
+  count_event:
+    class: CustomPlayerFoodLevelChangeEvent
+    event_condition.positive.getLevelChange: this
+    <<: *CustomPlayerFoodLevelChangeEvent__level_change_multiplier__stat
+
+- id: CustomPlayerFoodLevelChangeEvent__by_food_type__stat
+  count_event.class: CustomPlayerFoodLevelChangeEvent
+  parameters:
+  - food_type.getter:
+      getFoodItem.getType: this
+
+- id: CustomPlayerFoodLevelChangeEvent__if_positive____by_food_type__stat
+  count_event:
+    class: CustomPlayerFoodLevelChangeEvent
+    event_condition.positive.getLevelChange: this
+  parameters:
+  - food_type.getter:
+      getFoodItem.getType: this
+
+- id: CustomPlayerFoodLevelChangeEvent__if_positive____by_food_type__level_change_multiplier__stat
+  count_event:
+    class: CustomPlayerFoodLevelChangeEvent
+    event_condition.positive.getLevelChange: this
+    <<: *CustomPlayerFoodLevelChangeEvent__level_change_multiplier__stat
+  parameters:
+  - food_type.getter:
+      getFoodItem.getType: this
+
+- id: CustomPlayerInventoryClickEvent__stat
+  count_event.class: CustomPlayerInventoryClickEvent
+
+- id: CustomPlayerInventoryClickEvent__by_inventory_type__stat
+  count_event.class: CustomPlayerInventoryClickEvent
+  parameters:
+  - inventory_type.getter:
+      getInventory.getType: this
+
+- id: CustomPlayerInventoryCloseEvent__stat
+  count_event.class: CustomPlayerInventoryCloseEvent
+
+- id: CustomPlayerInventoryCloseEvent__by_inventory_type__stat
+  count_event.class: CustomPlayerInventoryCloseEvent
+  parameters:
+  - inventory_type.getter:
+      getInventory.getType: this
+
+- id: CustomPlayerInventoryDragEvent__stat
+  count_event.class: CustomPlayerInventoryDragEvent
+
+- id: CustomPlayerInventoryDragEvent__by_inventory_type__stat
+  count_event.class: CustomPlayerInventoryDragEvent
+  parameters:
+  - inventory_type.getter:
+      getInventory.getType: this
+
+- id: CustomPlayerInventoryInteractEvent__stat
+  count_event.class: CustomPlayerInventoryInteractEvent
+
+- id: CustomPlayerInventoryInteractEvent__by_inventory_type__stat
+  count_event.class: CustomPlayerInventoryInteractEvent
+  parameters:
+  - inventory_type.getter:
+      getInventory.getType: this
+
+- id: CustomPlayerInventoryOpenEvent__stat
+  count_event.class: CustomPlayerInventoryOpenEvent
+  minecraft_statistic_counters:
+  - type: custom
+    names: [CHEST_OPENED]
+  - type: custom
+    names: [OPEN_BARREL]
+  - type: custom
+    names: [TALKED_TO_VILLAGER]
+
+- id: CustomPlayerInventoryOpenEvent__by_inventory_type__stat
+  count_event.class: CustomPlayerInventoryOpenEvent
+  parameters:
+  - inventory_type.getter:
+      getInventory.getType: this
+  minecraft_statistic_counters:
+  - type: custom
+    names: [CHEST_OPENED]
+    inventory_type.getter:
+      literal: CHEST
+  - type: custom
+    names: [OPEN_BARREL]
+    inventory_type.getter:
+      literal: BARREL
+  - type: custom
+    names: [TALKED_TO_VILLAGER]
+    inventory_type.getter:
+      literal: MERCHANT
+
+- id: CustomPlayerInteractEntityEvent__stat
+  count_event.class: CustomPlayerInteractEntityEvent
+
+- id: CustomPlayerInteractEntityEvent__by_entity_type__stat
+  count_event.class: CustomPlayerInteractEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerInteractEntityEvent__by_item_type__stat
+  count_event.class: CustomPlayerInteractEntityEvent
+  parameters:
+  - item_type.getter:
+      getItem.getType: this
+
+- id: CustomPlayerInteractEntityEvent__by_entity_type__by_item_type__stat
+  count_event.class: CustomPlayerInteractEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+  - item_type.getter:
+      getItem.getType: this
+
+- id: CustomPlayerKillEntityEvent__stat
+  count_event.class: CustomPlayerKillEntityEvent
+  minecraft_statistic_counters:
+  - type: KILL_ENTITY
+
+- id: CustomPlayerKillEntityEvent__by_spawn_reason__stat
+  count_event.class: CustomPlayerKillEntityEvent
+  parameters:
+  - spawn_reason.getter:
+      getEntity.getEntitySpawnReason: this
+
+- id: CustomPlayerKillEntityEvent__by_entity_type__by_spawn_reason__stat
+  count_event.class: CustomPlayerKillEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+  - spawn_reason.getter:
+      getEntity.getEntitySpawnReason: this
+
+- id: CustomPlayerKillEntityEvent__by_entity_type__stat
+  count_event.class: CustomPlayerKillEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+  minecraft_statistic_counters:
+  - type: KILL_ENTITY
+    entity_type.getter:
+      getSubtype: this
+
+- id: CustomPlayerKillEntityEvent__if_in_village__by_entity_type__stat
+  count_event:
+    class: CustomPlayerKillEntityEvent
+    event_condition.getPlayer.or:
+    - isInsideStructure(village_desert): true
+    - isInsideStructure(village_plains): true
+    - isInsideStructure(village_savanna): true
+    - isInsideStructure(village_snowy): true
+    - isInsideStructure(village_taiga): true
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerKillEntityEvent__by_entity_type__by_biome__stat
+  count_event.class: CustomPlayerKillEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+  - biome.getter:
+      getPlayer.getLocation.getBlock.getBiome: this
+
+- id: CustomPlayerKillEntityIndividualDropEvent__stat
+  count_event.class: CustomPlayerKillEntityIndividualDropEvent
+
+- id: CustomPlayerKillEntityIndividualDropEvent__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerKillEntityIndividualDropEvent
+    <<: *CustomPlayerKillEntityIndividualDropEvent__item_amount_multiplier
+
+- id: CustomPlayerKillEntityIndividualDropEvent__by_entity_type__stat
+  count_event.class: CustomPlayerKillEntityIndividualDropEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerKillEntityIndividualDropEvent__by_entity_type__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerKillEntityIndividualDropEvent
+    <<: *CustomPlayerKillEntityIndividualDropEvent__item_amount_multiplier
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerKillEntityIndividualDropEvent__by_item_type__stat
+  count_event.class: CustomPlayerKillEntityIndividualDropEvent
+  parameters:
+  - item_type.getter:
+      getDrop.getType: this
+
+- id: CustomPlayerKillEntityIndividualDropEvent__by_item_type__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerKillEntityIndividualDropEvent
+    <<: *CustomPlayerKillEntityIndividualDropEvent__item_amount_multiplier
+  parameters:
+  - item_type.getter:
+      getDrop.getType: this
+
+- id: CustomPlayerKillEntityIndividualDropEvent__by_entity_type__by_item_type__stat
+  count_event.class: CustomPlayerKillEntityIndividualDropEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+  - item_type.getter:
+      getDrop.getType: this
+
+- id: CustomPlayerKillEntityIndividualDropEvent__by_entity_type__by_item_type__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerKillEntityIndividualDropEvent
+    <<: *CustomPlayerKillEntityIndividualDropEvent__item_amount_multiplier
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+  - item_type.getter:
+      getDrop.getType: this
+
+- id: CustomPlayerLeaveStructureEvent__stat
+  count_event.class: CustomPlayerLeaveStructureEvent
+
+- id: CustomPlayerLeaveStructureEvent__by_structure_type__stat
+  count_event.class: CustomPlayerLeaveStructureEvent
+  parameters:
+  - structure_type.getter:
+      getStructureType.getKey.getKey: this
+
+- id: CustomPlayerLeaveStructureEvent__by_structure_template_name__stat
+  count_event:
+    class: CustomPlayerLeaveStructureEvent
+    event_condition.getStructureTemplateName.isNull: false
+  parameters:
+  - structure_template_name.getter:
+      getStructureTemplateName: this
+
+- id: CustomPlayerLeaveStructurePieceEvent__stat
+  count_event.class: CustomPlayerLeaveStructurePieceEvent
+
+- id: CustomPlayerLeaveStructurePieceEvent__by_structure_template_name__stat
+  count_event:
+    class: CustomPlayerLeaveStructurePieceEvent
+    event_condition.getStructureTemplateName.isNull: false
+  parameters:
+  - structure_template_name.getter:
+      getStructureTemplateName: this
+
+- id: CustomPlayerLeaveStructurePieceEvent__by_structure_piece_name__stat
+  count_event:
+    class: CustomPlayerLeaveStructurePieceEvent
+    event_condition.getStructurePieceName.isNull: false
+  parameters:
+  - structure_piece_name.getter:
+      getStructurePieceName: this
+
+- id: CustomPlayerLeaveStructurePieceEvent__by_structure_piece_name__by_structure_type__stat
+  count_event:
+    class: CustomPlayerLeaveStructurePieceEvent
+    event_condition.getStructurePieceName.isNull: false
+  parameters:
+  - structure_piece_name.getter:
+      getStructurePieceName: this
+  - structure_type.getter:
+      getStructureType.getKey.getKey: this
+
+- id: CustomPlayerLetEntitiesBreedEvent__stat
+  count_event.class: CustomPlayerLetEntitiesBreedEvent
+
+- id: CustomPlayerLetEntitiesBreedEvent__experience_multiplier__stat
+  count_event:
+    class: CustomPlayerLetEntitiesBreedEvent
+    <<: *CustomPlayerLetEntitiesBreedEvent__experience_multiplier
+
+- id: CustomPlayerLetEntitiesBreedEvent__by_mother_type__stat
+  count_event.class: CustomPlayerLetEntitiesBreedEvent
+  parameters:
+  - mother_type.getter:
+      getMother.getType: this
+
+- id: CustomPlayerLetEntitiesBreedEvent__by_father_type__stat
+  count_event.class: CustomPlayerLetEntitiesBreedEvent
+  parameters:
+  - father_type.getter:
+      getFather.getType: this
+
+- id: CustomPlayerLetEntitiesBreedEvent__by_child_type__stat
+  count_event.class: CustomPlayerLetEntitiesBreedEvent
+  parameters:
+  - child_type.getter:
+      getChild.getType: this
+
+- id: CustomPlayerLetEntitiesBreedEvent__if_child_axolotl__by_child_axolotl_variant__stat
+  count_event:
+    class: CustomPlayerLetEntitiesBreedEvent
+    event_condition.getChild.getType: AXOLOTL
+  parameters:
+  - axolotl_variant.getter:
+      getChild.cast(Axolotl).getVariant: this
+
+- id: CustomPlayerLetEntitiesBreedEvent__by_child_type__experience_multiplier__stat
+  count_event:
+    class: CustomPlayerLetEntitiesBreedEvent
+    <<: *CustomPlayerLetEntitiesBreedEvent__experience_multiplier
+  parameters:
+  - child_type.getter:
+      getChild.getType: this
+
+- id: CustomPlayerLetEntitiesBreedEvent__by_entity_types__stat
+  count_event.class: CustomPlayerLetEntitiesBreedEvent
+  parameters:
+  - mother_type.getter:
+      getMother.getType: this
+  - father_type.getter:
+      getFather.getType: this
+  - child_type.getter:
+      getChild.getType: this
+
+- id: CustomPlayerLetEntitiesBreedEvent__by_bred_with_item_type__stat
+  count_event:
+    class: CustomPlayerLetEntitiesBreedEvent
+    event_condition.getBredWithItem.getTypeOrAir.isAir: false
+  parameters:
+  - bred_with_item_type.getter:
+      getBredWithItem.getType: this
+
+- id: CustomPlayerLetEntitiesBreedEvent__by_child_type__by_bred_with_item_type__stat
+  count_event:
+    class: CustomPlayerLetEntitiesBreedEvent
+    event_condition.getBredWithItem.getTypeOrAir.isAir: false
+  parameters:
+  - child_type.getter:
+      getChild.getType: this
+  - bred_with_item_type.getter:
+      getBredWithItem.getType: this
+
+- id: CustomPlayerLetTNTExplodeEvent__stat
+  count_event.class: CustomPlayerLetTNTExplodeEvent
+
+- id: CustomPlayerLetTNTExplodeEvent__affected_block_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerLetTNTExplodeEvent
+    <<: *CustomPlayerLetTNTExplodeEvent__affected_block_amount_multiplier
+
+- id: CustomPlayerLetTNTExplodeEvent__affected_non_air_block_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerLetTNTExplodeEvent
+    <<: *CustomPlayerLetTNTExplodeEvent__affected_non_air_block_amount_multiplier
+
+- id: CustomPlayerLootableInventoryOpenEvent__stat
+  count_event.class: CustomPlayerLootableInventoryOpenEvent
+
+- id: CustomPlayerLootableInventoryOpenEvent__by_inventory_type__stat
+  count_event.class: CustomPlayerLootableInventoryOpenEvent
+  parameters:
+  - inventory_type.getter:
+      getInventory.getType: this
+
+- id: CustomPlayerLootableInventoryOpenEvent__by_known_loot_table_id__stat
+  count_event:
+    class: CustomPlayerLootableInventoryOpenEvent
+    event_condition.getKnownLootTable.isNull: false
+  parameters:
+  - known_loot_table_id.getter:
+      getKnownLootTable.getKey.getKey: this
+
+- id: CustomPlayerLootableInventoryOpenEvent__by_inventory_type__by_known_loot_table_id__stat
+  count_event:
+    class: CustomPlayerLootableInventoryOpenEvent
+    event_condition.getKnownLootTable.isNull: false
+  parameters:
+  - inventory_type.getter:
+      getInventory.getType: this
+  - known_loot_table_id.getter:
+      getKnownLootTable.getKey.getKey: this
+
+- id: CustomPlayerMilkEntityEvent__stat
+  count_event.class: CustomPlayerMilkEntityEvent
+
+- id: CustomPlayerMilkEntityEvent__by_entity_type__stat
+  count_event.class: CustomPlayerMilkEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerMilkEntityEvent__by_item_before_type__stat
+  count_event.class: CustomPlayerMilkEntityEvent
+  parameters:
+  - item_before_type.getter:
+      getItemBefore.getType: this
+
+- id: CustomPlayerMilkEntityEvent__by_entity_type__by_item_before_type__stat
+  count_event.class: CustomPlayerMilkEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+  - item_before_type.getter:
+      getItemBefore.getType: this
+
+- id: CustomPlayerOpenBookEvent__stat
+  count_event.class: CustomPlayerOpenBookEvent
+
+- id: CustomPlayerOpenBookEvent__by_book_item_type__stat
+  count_event.class: CustomPlayerOpenBookEvent
+  parameters:
+  - book_item_type.getter:
+      getBookItem.getType: this
+
+- id: CustomPlayerPickupItemEvent__stat
+  count_event.class: CustomPlayerPickupItemEvent
+
+- id: CustomPlayerPickupItemEvent__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerPickupItemEvent
+    <<: *CustomPlayerPickupItemEvent__item_amount_multiplier
+  minecraft_statistic_counters:
+  - type: PICKUP
+
+- id: CustomPlayerPickupItemEvent__by_item_type__stat
+  count_event.class: CustomPlayerPickupItemEvent
+  parameters:
+  - item_type.getter:
+      getItem.getItemStack.getType: this
+
+- id: CustomPlayerPickupItemEvent__by_item_type__item_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerPickupItemEvent
+    <<: *CustomPlayerPickupItemEvent__item_amount_multiplier
+  parameters:
+  - item_type.getter:
+      getItem.getItemStack.getType: this
+  minecraft_statistic_counters:
+  - type: PICKUP
+    item_type.getter:
+      getSubtype: this
+
+- id: CustomPlayerPickupItemEvent__if_from_villager__if_tipped_arrow__by_base_potion_type__stat
+  count_event:
+    class: CustomPlayerPickupItemEvent
+    event_condition.getItem.and:
+    - getThrower.getEntity.getType: VILLAGER
+    - getItemStack.and:
+      - getType: TIPPED_ARROW
+      - hasItemMeta: true
+      - getItemMeta.instanceof: PotionMeta
+  parameters:
+  - base_potion_type.getter:
+      getItem.getItemStack.getItemMeta.cast(PotionMeta).getBasePotionData.getType: this
+
+- id: CustomPlayerPlaceVehicleEvent__stat
+  count_event.class: CustomPlayerPlaceVehicleEvent
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: [MINECART, CHEST_MINECART, COMMAND_BLOCK_MINECART, FURNACE_MINECART, HOPPER_MINECART, TNT_MINECART, ACACIA_BOAT, BIRCH_BOAT, DARK_OAK_BOAT, JUNGLE_BOAT, OAK_BOAT, SPRUCE_BOAT]
+
+- id: CustomPlayerPlaceVehicleEvent__by_vehicle_entity_type__stat
+  count_event.class: CustomPlayerPlaceVehicleEvent
+  parameters:
+  - vehicle_entity_type.getter:
+      getVehicle.getType: this
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: [MINECART]
+    vehicle_entity_type.getter:
+      literal: MINECART
+  - type: USE_ITEM
+    names: [CHEST_MINECART]
+    vehicle_entity_type.getter:
+      literal: MINECART_CHEST
+  - type: USE_ITEM
+    names: [COMMAND_BLOCK_MINECART]
+    vehicle_entity_type.getter:
+      literal: MINECART_COMMAND
+  - type: USE_ITEM
+    names: [FURNACE_MINECART]
+    vehicle_entity_type.getter:
+      literal: MINECART_FURNACE
+  - type: USE_ITEM
+    names: [HOPPER_MINECART]
+    vehicle_entity_type.getter:
+      literal: MINECART_HOPPER
+  - type: USE_ITEM
+    names: [TNT_MINECART]
+    vehicle_entity_type.getter:
+      literal: MINECART_TNT
+  - type: USE_ITEM
+    names: [ACACIA_BOAT, BIRCH_BOAT, DARK_OAK_BOAT, JUNGLE_BOAT, OAK_BOAT, SPRUCE_BOAT]
+    vehicle_entity_type.getter:
+      literal: BOAT
+
+- id: CustomPlayerPlayMusicDiscEvent__stat
+  count_event.class: CustomPlayerPlayMusicDiscEvent
+  minecraft_statistic_counters:
+  - type: custom
+    names: [RECORD_PLAYED]
+
+- id: CustomPlayerPlayMusicDiscEvent__by_music_disc_item_type__stat
+  count_event.class: CustomPlayerPlayMusicDiscEvent
+  parameters:
+  - music_disc_item_type.getter:
+      getMusicDiscItem.getType: this
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: *music_disc
+    music_disc_item_type.getter:
+      getSubtype: this
+
+- id: CustomPlayerPotionEffectEvent__stat
+  count_event.class: CustomPlayerPotionEffectEvent
+
+- id: CustomPlayerPotionEffectEvent__by_action__stat
+  count_event.class: CustomPlayerPotionEffectEvent
+  parameters:
+  - action.getter:
+      getAction: this
+
+- id: CustomPlayerPotionEffectEvent__by_modified_effect_type__stat
+  count_event.class: CustomPlayerPotionEffectEvent
+  parameters:
+  - modified_effect_type.getter:
+      getModifiedType.getName: this
+
+- id: CustomPlayerPotionEffectEvent__by_cause__stat
+  count_event.class: CustomPlayerPotionEffectEvent
+  parameters:
+  - cause.getter:
+      getCause: this
+
+- id: CustomPlayerPotionEffectEvent__by_new_amplifier__stat
+  count_event:
+    class: CustomPlayerPotionEffectEvent
+    event_condition.getNewEffect.isNull: false
+  parameters:
+  - new_amplifier.getter:
+      getNewAmplifier.get: this
+
+- id: CustomPlayerPotionEffectEvent__by_action__by_modified_effect_type__by_new_amplifier__stat
+  count_event:
+    class: CustomPlayerPotionEffectEvent
+    event_condition.getNewEffect.isNull: false
+  parameters:
+  - action.getter:
+      getAction: this
+  - modified_effect_type.getter:
+      getModifiedType.getName: this
+  - new_amplifier.getter:
+      getNewAmplifier.get: this
+
+- id: CustomPlayerPotionEffectEvent__by_action__by_modified_effect_type__by_cause__by_new_amplifier__stat
+  count_event:
+    class: CustomPlayerPotionEffectEvent
+    event_condition.getNewEffect.isNull: false
+  parameters:
+  - action.getter:
+      getAction: this
+  - modified_effect_type.getter:
+      getModifiedType.getName: this
+  - cause.getter:
+      getCause: this
+  - new_amplifier.getter:
+      getNewAmplifier.get: this
+
+- id: CustomPlayerReceiveDamageEvent__stat
+  count_event.class: CustomPlayerReceiveDamageEvent
+
+- id: CustomPlayerReceiveDamageEvent__damage_multiplier__stat
+  count_event:
+    class: CustomPlayerReceiveDamageEvent
+    <<: *CustomEntityDamageEvent__damage_multiplier
+  minecraft_statistic_counters:
+  - type: custom
+    names: [DAMAGE_TAKEN]
+    multiplier: 0.1
+
+- id: CustomPlayerReceiveDamageEvent__by_cause__stat
+  count_event.class: CustomPlayerReceiveDamageEvent
+  parameters:
+  - cause.getter:
+      getCause: this
+
+- id: CustomPlayerReceiveDamageEvent__by_cause__damage_multiplier__stat
+  count_event:
+    class: CustomPlayerReceiveDamageEvent
+    <<: *CustomEntityDamageEvent__damage_multiplier
+  parameters:
+  - cause.getter:
+      getCause: this
+
+- id: CustomPlayerReceiveDamageByBlockEvent__by_block_type__stat
+  count_event.class: CustomPlayerReceiveDamageByBlockEvent
+  parameters:
+  - block_type.getter:
+      getDamager.getType: this
+
+- id: CustomPlayerReceiveDamageByBlockEvent__by_block_type__damage_multiplier__stat
+  count_event:
+    class: CustomPlayerReceiveDamageByBlockEvent
+    <<: *CustomEntityDamageEvent__damage_multiplier
+  parameters:
+  - block_type.getter:
+      getDamager.getType: this
+
+- id: CustomPlayerReceiveDamageByBlockEvent__by_cause__by_block_type__stat
+  count_event.class: CustomPlayerReceiveDamageByBlockEvent
+  parameters:
+  - cause.getter:
+      getCause: this
+  - block_type.getter:
+      getDamager.getType: this
+
+- id: CustomPlayerReceiveDamageByBlockEvent__by_cause__by_block_type__damage_multiplier__stat
+  count_event:
+    class: CustomPlayerReceiveDamageByBlockEvent
+    <<: *CustomEntityDamageEvent__damage_multiplier
+  parameters:
+  - cause.getter:
+      getCause: this
+  - block_type.getter:
+      getDamager.getType: this
+
+- id: CustomPlayerReceiveDamageByEntityEvent__by_entity_type__stat
+  count_event.class: CustomPlayerReceiveDamageByEntityEvent
+  parameters:
+  - entity_type.getter:
+      getDamager.getType: this
+
+- id: CustomPlayerReceiveDamageByEntityEvent__by_entity_type__damage_multiplier__stat
+  count_event:
+    class: CustomPlayerReceiveDamageByEntityEvent
+    <<: *CustomEntityDamageEvent__damage_multiplier
+  parameters:
+  - entity_type.getter:
+      getDamager.getType: this
+
+- id: CustomPlayerReceiveDamageByEntityEvent__by_cause__by_entity_type__stat
+  count_event.class: CustomPlayerReceiveDamageByEntityEvent
+  parameters:
+  - cause.getter:
+      getCause: this
+  - entity_type.getter:
+      getDamager.getType: this
+
+- id: CustomPlayerReceiveDamageByEntityEvent__by_cause__by_entity_type__damage_multiplier__stat
+  count_event:
+    class: CustomPlayerReceiveDamageByEntityEvent
+    <<: *CustomEntityDamageEvent__damage_multiplier
+  parameters:
+  - cause.getter:
+      getCause: this
+  - entity_type.getter:
+      getDamager.getType: this
+
+- id: CustomPlayerResurrectEvent__stat
+  count_event.class: CustomPlayerResurrectEvent
+
+- id: CustomPlayerResurrectEvent__by_cause__stat
+  count_event.class: CustomPlayerResurrectEvent
+  parameters:
+  - cause.getter:
+      getCause: this
+
+- id: CustomPlayerScoopEntityEvent__stat
+  count_event.class: CustomPlayerScoopEntityEvent
+
+- id: CustomPlayerScoopEntityEvent__by_entity_type__stat
+  count_event.class: CustomPlayerScoopEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerScoopEntityEvent__by_resulting_item_type__stat
+  count_event.class: CustomPlayerScoopEntityEvent
+  parameters:
+  - resulting_item_type.getter:
+      getResultingItem.getType: this
+
+- id: CustomPlayerScoopEntityEvent__if_tropical_fish__by_tropical_fish_variety__stat
+  count_event:
+    class: CustomPlayerScoopEntityEvent
+    event_condition.getResultingItem.and:
+    - getType: TROPICAL_FISH_BUCKET
+    - getItemMeta.instanceof: TropicalFishBucketMeta
+  parameters:
+  - body_color.getter:
+      getResultingItem.getItemMeta.cast(TropicalFishBucketMeta).getBodyColor: this
+  - pattern.getter:
+      getResultingItem.getItemMeta.cast(TropicalFishBucketMeta).getPattern: this
+  - pattern_color.getter:
+      getResultingItem.getItemMeta.cast(TropicalFishBucketMeta).getPatternColor: this
+
+- id: CustomPlayerScoopEntityEvent__if_axolotl__by_axolotl_variant__stat
+  count_event:
+    class: CustomPlayerScoopEntityEvent
+    event_condition.getEntity.getType: AXOLOTL
+  parameters:
+  - axolotl_variant.getter:
+      getEntity.cast(Axolotl).getVariant: this
+
+- id: CustomPlayerScoopEntityEvent__if_axolotl__by_axolotl_variant_from_item__stat
+  count_event:
+    class: CustomPlayerScoopEntityEvent
+    event_condition.getResultingItem.and:
+    - getType: AXOLOTL_BUCKET
+    - getItemMeta.and:
+      - instanceof: AxolotlBucketMeta
+      - cast(AxolotlBucketMeta).hasVariant: true
+  parameters:
+  - axolotl_variant.getter:
+      getResultingItem.getItemMeta.cast(AxolotlBucketMeta).getVariant: this
+
+- id: CustomPlayerTameEntityEvent__by_entity_type__stat
+  count_event.class: CustomPlayerTameEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerShootBowEvent__stat
+  count_event.class: CustomPlayerShootBowEvent
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: *bow_or_crossbow
+
+- id: CustomPlayerShootBowEvent__by_bow_type__stat
+  count_event.class: CustomPlayerShootBowEvent
+  parameters:
+  - bow_type.getter:
+      getBowItem.getType: this
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: *bow_or_crossbow
+    bow_type.getter:
+      getSubtype: this
+
+- id: CustomPlayerShootBowEvent__by_arrow_type__stat
+  count_event.class: CustomPlayerShootBowEvent
+  parameters:
+  - arrow_type.getter:
+      getArrowItem.getTypeOrAir: this
+
+- id: CustomPlayerShootBowEvent__by_projectile_type__stat
+  count_event.class: CustomPlayerShootBowEvent
+  parameters:
+  - projectile_type.getter:
+      getProjectile.getType: this
+
+- id: CustomPlayerTameEntityEvent__stat
+  count_event.class: CustomPlayerTameEntityEvent
+
+- id: CustomPlayerTameEntityEvent__by_entity_type__stat
+  count_event.class: CustomPlayerTameEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerToggleSwimEvent__by_is_swimming__stat
+  count_event.class: CustomPlayerToggleSwimEvent
+  parameters:
+  - swimming.getter:
+      isSwimming: this
+
+- id: CustomPlayerTradeEvent__stat
+  count_event.class: CustomPlayerTradeEvent
+  minecraft_statistic_counters:
+  - type: custom
+    names: [TRADED_WITH_VILLAGER]
+
+- id: CustomPlayerTradeEvent__times_traded_multiplier__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    <<: *CustomPlayerTradeEvent__times_traded_multiplier
+
+- id: CustomPlayerTradeEvent__emeralds_received_multiplier__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    <<: *CustomPlayerTradeEvent__emeralds_received_multiplier
+
+- id: CustomPlayerTradeEvent__emeralds_paid_multiplier__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    <<: *CustomPlayerTradeEvent__emeralds_paid_multiplier
+
+- id: CustomPlayerTradeEvent__by_merchant_entity_type__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    event_condition.getMerchant.instanceof: org.bukkit.entity.Entity
+  parameters:
+  - merchant_entity_type.getter:
+      getMerchant.cast(org\.bukkit\.entity\.Entity).getType: this
+
+- id: CustomPlayerTradeEvent__by_merchant_entity_type__emeralds_paid_multiplier__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    event_condition.getMerchant.instanceof: org.bukkit.entity.Entity
+    <<: *CustomPlayerTradeEvent__emeralds_paid_multiplier
+  parameters:
+  - merchant_entity_type.getter:
+      getMerchant.cast(org\.bukkit\.entity\.Entity).getType: this
+
+- id: CustomPlayerTradeEvent__by_villager_type__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    event_condition.getMerchant.instanceof: Villager
+  parameters:
+  - villager_type.getter:
+      getMerchant.cast(Villager).getVillagerType: this
+
+- id: CustomPlayerTradeEvent__by_villager_profession__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    event_condition.getMerchant.instanceof: Villager
+  parameters:
+  - villager_profession.getter:
+      getMerchant.cast(Villager).getProfession: this
+
+- id: CustomPlayerTradeEvent__by_villager_profession__emeralds_paid_multiplier__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    event_condition.getMerchant.instanceof: Villager
+    <<: *CustomPlayerTradeEvent__emeralds_paid_multiplier
+  parameters:
+  - villager_profession.getter:
+      getMerchant.cast(Villager).getProfession: this
+
+- id: CustomPlayerTradeEvent__by_villager_level__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    event_condition.getMerchant.instanceof: Villager
+  parameters:
+  - villager_level.getter:
+      getMerchant.cast(Villager).getVillagerLevel: this
+
+- id: CustomPlayerTradeEvent__by_item_received_type__stat
+  count_event.class: CustomPlayerTradeEvent
+  parameters:
+  - item_received_type.getter:
+      getItemReceived.getType: this
+
+- id: CustomPlayerTradeEvent__by_item_received_type__item_received_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    <<: *CustomPlayerTradeEvent__item_received_amount_multiplier
+  parameters:
+  - item_received_type.getter:
+      getItemReceived.getType: this
+  minecraft_statistic_counters:
+  - type: CRAFT_ITEM
+    names: *minecraft_statistic_counter__craft_item__implies__trade_receive
+    item_received_type.getter:
+      getSubtype: this
+
+- id: CustomPlayerTradeEvent__by_first_item_paid_type__stat
+  count_event.class: CustomPlayerTradeEvent
+  parameters:
+  - first_item_paid_type.getter:
+      getFirstItemPaid.getType: this
+
+- id: CustomPlayerTradeEvent__by_first_item_paid_type__first_item_paid_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    <<: *CustomPlayerTradeEvent__first_item_paid_amount_multiplier
+  parameters:
+  - first_item_paid_type.getter:
+      getFirstItemPaid.getType: this
+
+- id: CustomPlayerTradeEvent__by_second_item_paid_type__stat
+  count_event.class: CustomPlayerTradeEvent
+  parameters:
+  - second_item_paid_type.getter:
+      getSecondItemPaid.getType: this
+
+- id: CustomPlayerTradeEvent__by_second_item_paid_type__second_item_paid_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerTradeEvent
+    <<: *CustomPlayerTradeEvent__second_item_paid_amount_multiplier
+  parameters:
+  - second_item_paid_type.getter:
+      getSecondItemPaid.getType: this
+
+- id: CustomPlayerTransitivelyDealDamageEvent__stat
+  count_event.class: CustomPlayerTransitivelyDealDamageEvent
+
+- id: CustomPlayerTransitivelyDealDamageEvent__damage_multiplier__stat
+  count_event:
+    class: CustomPlayerTransitivelyDealDamageEvent
+    <<: *CustomEntityDamageEvent__damage_multiplier
+  minecraft_statistic_counters:
+  - type: custom
+    names: [DAMAGE_DEALT]
+    multiplier: 0.1
+
+- id: CustomPlayerTransitivelyDealDamageEvent__by_entity_type__stat
+  count_event.class: CustomPlayerTransitivelyDealDamageEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerTransitivelyDealDamageEvent__by_entity_type__damage_multiplier__stat
+  count_event:
+    class: CustomPlayerTransitivelyDealDamageEvent
+    <<: *CustomEntityDamageEvent__damage_multiplier
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: CustomPlayerWorkOnAnvilEvent__stat
+  count_event.class: CustomPlayerWorkOnAnvilEvent
+
+- id: CustomPlayerWorkOnAnvilEvent__result_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilEvent
+    <<: *CustomPlayerWorkOnAnvilEvent__result_amount_multiplier
+
+- id: CustomPlayerWorkOnAnvilEvent__by_result_type__stat
+  count_event.class: CustomPlayerWorkOnAnvilEvent
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilEvent__by_result_type__result_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilEvent
+    <<: *CustomPlayerWorkOnAnvilEvent__result_amount_multiplier
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilEvent__by_original_second_item_type__stat
+  count_event.class: CustomPlayerWorkOnAnvilEvent
+  parameters:
+  - original_second_item_type.getter:
+      getOriginalSecondItem.getTypeOrAir: this
+
+- id: CustomPlayerWorkOnAnvilEvent__by_original_second_item_type__result_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilEvent
+    <<: *CustomPlayerWorkOnAnvilEvent__result_amount_multiplier
+  parameters:
+  - original_second_item_type.getter:
+      getOriginalSecondItem.getTypeOrAir: this
+
+- id: CustomPlayerWorkOnAnvilEvent__by_original_first_item_type__by_original_second_item_type__by_result_type__stat
+  count_event.class: CustomPlayerWorkOnAnvilEvent
+  parameters:
+  - original_first_item_type.getter:
+      getOriginalFirstItem.getTypeOrAir: this
+  - original_second_item_type.getter:
+      getOriginalSecondItem.getTypeOrAir: this
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilEvent__by_original_first_item_type__by_original_second_item_type__by_result_type__result_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilEvent
+    <<: *CustomPlayerWorkOnAnvilEvent__result_amount_multiplier
+  parameters:
+  - original_first_item_type.getter:
+      getOriginalFirstItem.getTypeOrAir: this
+  - original_second_item_type.getter:
+      getOriginalSecondItem.getTypeOrAir: this
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilEvent__if_rename__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilEvent
+    event_condition.getRenameText.isNull: false
+
+- id: CustomPlayerWorkOnAnvilEvent__if_rename__result_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilEvent
+    <<: *CustomPlayerWorkOnAnvilEvent__result_amount_multiplier
+    event_condition.getRenameText.isNull: false
+
+- id: CustomPlayerWorkOnAnvilEvent__by_result_type__stat
+  count_event.class: CustomPlayerWorkOnAnvilEvent
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilEvent__if_rename__by_result_type__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilEvent
+    event_condition.getRenameText.isNull: false
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilEvent__if_rename__by_result_type__result_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilEvent
+    <<: *CustomPlayerWorkOnAnvilEvent__result_amount_multiplier
+    event_condition.getRenameText.isNull: false
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_result_type__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__increase_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    <<: *CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__increase_amount_multiplier
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_result_type__increase_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    <<: *CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__increase_amount_multiplier
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_enchantment__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - enchantment.getter:
+      getEnchantment.getKey.getKey: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_enchantment__by_result_type__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - enchantment.getter:
+      getEnchantment.getKey.getKey: this
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_enchantment__increase_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    <<: *CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__increase_amount_multiplier
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - enchantment.getter:
+      getEnchantment.getKey.getKey: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_enchantment__by_result_type__increase_amount_multiplier__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    <<: *CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__increase_amount_multiplier
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - enchantment.getter:
+      getEnchantment.getKey.getKey: this
+  - result_type.getter:
+      getResult.getType: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_result__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+  - result_level.getter:
+      getResultLevel: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_enchantment__by_result__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - enchantment.getter:
+      getEnchantment.getKey.getKey: this
+  - result_type.getter:
+      getResult.getType: this
+  - result_level.getter:
+      getResultLevel: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_much_information_except_enchantment__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - result_type.getter:
+      getResult.getType: this
+  - original_first_item_type.getter:
+      getOriginalFirstItem.getTypeOrAir: this
+  - original_second_item_type.getter:
+      getOriginalSecondItem.getTypeOrAir: this
+  - original_first_item_level.getter:
+      getOriginalFirstItemLevel: this
+  - original_second_item_level.getter:
+      getOriginalSecondItemLevel: this
+  - result_level.getter:
+      getResultLevel: this
+  - level_change_from_highest_original_item.getter:
+      getLevelChangeFromHighestOriginalItem: this
+
+- id: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__if_increased__by_much_information__stat
+  count_event:
+    class: CustomPlayerWorkOnAnvilIndividualEnchantmentEvent
+    event_condition.positive.getLevelChangeFromHighestOriginalItem: this
+  parameters:
+  - enchantment.getter:
+      getEnchantment.getKey.getKey: this
+  - result_type.getter:
+      getResult.getType: this
+  - original_first_item_type.getter:
+      getOriginalFirstItem.getTypeOrAir: this
+  - original_second_item_type.getter:
+      getOriginalSecondItem.getTypeOrAir: this
+  - original_first_item_level.getter:
+      getOriginalFirstItemLevel: this
+  - original_second_item_level.getter:
+      getOriginalSecondItemLevel: this
+  - result_level.getter:
+      getResultLevel: this
+  - level_change_from_highest_original_item.getter:
+      getLevelChangeFromHighestOriginalItem: this
+
+- id: FurnaceExtractEvent__stat
+  count_event.class: FurnaceExtractEvent
+
+- id: FurnaceExtractEvent__by_item_type__stat
+  count_event.class: FurnaceExtractEvent
+  parameters:
+  - item_type.getter:
+      getItemType: this
+
+- id: FurnaceExtractEvent__item_amount_multiplier__stat
+  count_event:
+    class: FurnaceExtractEvent
+    <<: *FurnaceExtractEvent__item_amount_multiplier
+  minecraft_statistic_counters:
+  - type: CRAFT_ITEM
+    names: *minecraft_statistic_counter__craft_item__implies__furnace_extract
+
+- id: FurnaceExtractEvent__by_item_type__item_amount_multiplier__stat
+  count_event:
+    class: FurnaceExtractEvent
+    <<: *FurnaceExtractEvent__item_amount_multiplier
+  parameters:
+  - item_type.getter:
+      getItemType: this
+  minecraft_statistic_counters:
+  - type: CRAFT_ITEM
+    names: *minecraft_statistic_counter__craft_item__implies__furnace_extract
+    item_type.getter:
+      getSubtype: this
+
+- id: FurnaceExtractEvent__by_block_type__stat
+  count_event.class: FurnaceExtractEvent
+  parameters:
+  - block_type.getter:
+      getBlock.getType: this
+
+- id: FurnaceExtractEvent__by_block_type__by_item_type__stat
+  count_event.class: FurnaceExtractEvent
+  parameters:
+  - block_type.getter:
+      getBlock.getType: this
+  - item_type.getter:
+      getItemType: this
+
+- id: FurnaceExtractEvent__by_block_type__item_amount_multiplier__stat
+  count_event:
+    class: FurnaceExtractEvent
+    <<: *FurnaceExtractEvent__item_amount_multiplier
+  parameters:
+  - block_type.getter:
+      getBlock.getType: this
+
+- id: FurnaceExtractEvent__by_block_type__by_item_type__item_amount_multiplier__stat
+  count_event:
+    class: FurnaceExtractEvent
+    <<: *FurnaceExtractEvent__item_amount_multiplier
+  parameters:
+  - block_type.getter:
+      getBlock.getType: this
+  - item_type.getter:
+      getItemType: this
+
+- id: FurnaceExtractEvent__experience_multiplier__stat
+  count_event:
+    class: FurnaceExtractEvent
+    <<: *FurnaceExtractEvent__experience_multiplier
+
+- id: FurnaceExtractEvent__by_block_type__experience_multiplier__stat
+  count_event:
+    class: FurnaceExtractEvent
+    <<: *FurnaceExtractEvent__experience_multiplier
+  parameters:
+  - block_type.getter:
+      getBlock.getType: this
+
+- id: HangingPlaceEvent__stat
+  count_event.class: HangingPlaceEvent
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: *hanging
+
+- id: HangingPlaceEvent__by_hanging_type__stat
+  count_event.class: HangingPlaceEvent
+  parameters:
+  - hanging_type.getter:
+      getEntity.getType: this
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: *hanging
+    hanging_type.getter:
+      getSubtype: this
+
+- id: HangingPlaceEvent__if_painting__by_block_width__by_block_height__stat
+  count_event:
+    class: HangingPlaceEvent
+    event_condition.getEntity.and:
+    - getType: PAINTING
+    - instanceof: org.bukkit.entity.Painting
+  parameters:
+  - block_width.getter:
+      getEntity.cast(org\.bukkit\.entity\.Painting).getArt.getBlockWidth: this
+  - block_height.getter:
+      getEntity.cast(org\.bukkit\.entity\.Painting).getArt.getBlockHeight: this
+
+- id: PlayerAdvancementDoneEvent__stat
+  count_event.class: PlayerAdvancementDoneEvent
+
+- id: CustomSyncPlayerChatEvent__stat
+  count_event.class: CustomSyncPlayerChatEvent
+
+- id: CustomSyncPlayerChatEvent__message_length_multiplier__stat
+  count_event:
+    class: CustomSyncPlayerChatEvent
+    <<: *CustomSyncPlayerChatEvent__message_length_multiplier
+
+- id: PlayerDropItemEvent__stat
+  count_event.class: PlayerDropItemEvent
+
+- id: PlayerDropItemEvent__item_amount_multiplier__stat
+  count_event:
+    class: PlayerDropItemEvent
+    <<: *PlayerDropItemEvent__item_amount_multipler
+  minecraft_statistic_counters:
+  - type: DROP
+
+- id: PlayerDropItemEvent__by_item_type__stat
+  count_event.class: PlayerDropItemEvent
+  parameters:
+  - item_type.getter:
+      getItemDrop.getItemStack.getType: this
+
+- id: PlayerDropItemEvent__by_item_type__item_amount_multiplier__stat
+  count_event:
+    class: PlayerDropItemEvent
+    <<: *PlayerDropItemEvent__item_amount_multipler
+  parameters:
+  - item_type.getter:
+      getItemDrop.getItemStack.getType: this
+  minecraft_statistic_counters:
+  - type: DROP
+    item_type.getter:
+      getSubtype: this
+
+- id: PlayerEggThrowEvent__stat
+  count_event:
+    class: PlayerEggThrowEvent
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: [EGG]
+
+- id: PlayerEggThrowEvent__if_hatching_chicken__stat
+  count_event:
+    class: PlayerEggThrowEvent
+    event_condition.and:
+    - getHatchingType: CHICKEN
+    - isHatching: true
+    - positive.getNumHatches: this
+
+- id: PlayerEggThrowEvent__if_hatching_chicken__num_hatches_multiplier__stat
+  count_event:
+    class: PlayerEggThrowEvent
+    <<: *PlayerEggThrowEvent__num_hatches_multiplier
+    event_condition.and:
+    - getHatchingType: CHICKEN
+    - isHatching: true
+    - positive.getNumHatches: this
+
+- id: PlayerFishEvent__stat
+  count_event.class: PlayerFishEvent
+
+- id: PlayerFishEvent__by_state__stat
+  count_event.class: PlayerFishEvent
+  parameters:
+  - state.getter:
+      getState: this
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: [FISHING_ROD]
+    state.getter:
+      literal: FISHING
+  - type: custom
+    names: [FISH_CAUGHT]
+    state.getter:
+      literal: CAUGHT_FISH
+
+- id: PlayerFishEvent__if_item__stat
+  count_event:
+    class: PlayerFishEvent
+    event_condition.getCaught.and:
+    - getType: DROPPED_ITEM
+    - instanceof: org.bukkit.entity.Item
+
+- id: PlayerFishEvent__if_item__by_item_type__stat
+  count_event:
+    class: PlayerFishEvent
+    event_condition.getCaught.and:
+    - getType: DROPPED_ITEM
+    - instanceof: org.bukkit.entity.Item
+  parameters:
+  - item_type.getter:
+      getCaught.cast(org\.bukkit\.entity\.Item).getItemStack.getType: this
+
+- id: PlayerFishEvent__if_entity__by_caught_entity_type__stat
+  count_event:
+    class: PlayerFishEvent
+    event_condition.getCaught.isNull: false
+  parameters:
+  - caught_entity_type.getter:
+      getCaught.getType: this
+
+- id: PlayerInteractEvent__by_block_type__stat
+  count_event:
+    class: PlayerInteractEvent
+    event_condition.getClickedBlock.getType.isAir: false
+  parameters:
+  - block_type.getter:
+      getClickedBlock.getType: this
+
+- id: PlayerInteractEvent__by_action__by_block_type__stat
+  count_event:
+    class: PlayerInteractEvent
+    event_condition.getClickedBlock.getType.isAir: false
+  parameters:
+  - action.getter:
+      getAction: this
+  - block_type.getter:
+      getClickedBlock.getType: this
+
+- id: PlayerInteractEvent__if_light_on_fire__stat
+  count_event:
+    class: PlayerInteractEvent
+    event_condition.and:
+    - getAction: RIGHT_CLICK_BLOCK
+    - getItem.getType: FLINT_AND_STEEL
+
+- id: PlayerInteractEvent__if_light_on_fire__by_block_type__stat
+  count_event:
+    class: PlayerInteractEvent
+    event_condition.and:
+    - getAction: RIGHT_CLICK_BLOCK
+    - getItem.getType: FLINT_AND_STEEL
+  parameters:
+  - block_type.getter:
+      getClickedBlock.getType: this
+
+- id: PlayerItemBreakEvent__stat
+  count_event.class: PlayerItemBreakEvent
+  minecraft_statistic_counters:
+  - type: BREAK_ITEM
+
+- id: PlayerItemBreakEvent__by_item_type__stat
+  count_event.class: PlayerItemBreakEvent
+  parameters:
+  - item_type.getter:
+      getBrokenItem.getType: this
+  minecraft_statistic_counters:
+  - type: BREAK_ITEM
+    item_type.getter:
+      getSubtype: this
+
+- id: PlayerItemConsumeEvent__stat
+  count_event.class: PlayerItemConsumeEvent
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: *minecraft_statistic_counter__use_item__implies__consume_item
+
+- id: PlayerItemConsumeEvent__by_item_type__stat
+  count_event.class: PlayerItemConsumeEvent
+  parameters:
+  - item_type.getter:
+      getItem.getType: this
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: *minecraft_statistic_counter__use_item__implies__consume_item
+    item_type.getter:
+      getSubtype: this
+
+- id: PlayerItemConsumeEvent__if_suspicious_stew__by_first_effect__stat
+  count_event:
+    class: PlayerItemConsumeEvent
+    event_condition.getItem.and:
+    - getType: SUSPICIOUS_STEW
+    - hasItemMeta: true
+    - getItemMeta.instanceof: SuspiciousStewMeta
+    - getItemMeta.cast(SuspiciousStewMeta).getCustomEffects.positive.size: this
+  parameters:
+  - first_effect.getter:
+      getItem.getItemMeta.cast(SuspiciousStewMeta).getCustomEffects.iterator.next.cast(PotionEffect).getType.getName: this
+
+- id: PlayerJoinEvent__stat
+  count_event.class: PlayerJoinEvent
+  minecraft_statistic_counters:
+  - type: custom
+    names: [LEAVE_GAME]
+
+- id: PlayerLeashEntityEvent__stat
+  count_event.class: PlayerLeashEntityEvent
+
+- id: PlayerLeashEntityEvent__by_entity_type__stat
+  count_event.class: PlayerLeashEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: PlayerLevelChangeEvent__stat
+  count_event.class: PlayerLevelChangeEvent
+
+- id: PlayerLevelChangeEvent__if_positive__stat
+  count_event:
+    class: PlayerLevelChangeEvent
+    event_condition.positive.subtract:
+      lhs.getNewLevel: this
+      rhs.getOldLevel: this
+
+- id: PlayerLevelChangeEvent__if_positive__level_change_multiplier__stat
+  count_event:
+    class: PlayerLevelChangeEvent
+    event_condition.positive.subtract:
+      lhs.getNewLevel: this
+      rhs.getOldLevel: this
+    <<: *PlayerLevelChangeEvent__level_change_multiplier
+
+- id: PlayerUnleashEntityEvent__stat
+  count_event.class: PlayerUnleashEntityEvent
+
+- id: PlayerUnleashEntityEvent__by_entity_type__stat
+  count_event.class: PlayerUnleashEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: PlayerPickupArrowEvent__stat
+  count_event.class: PlayerPickupArrowEvent
+
+- id: PlayerPickupArrowEvent__by_arrow_entity_type__stat
+  count_event.class: PlayerPickupArrowEvent
+  parameters:
+  - arrow_entity_type.getter:
+      getArrow.getType: this
+
+- id: PlayerPickupArrowEvent__by_from_block_type__stat
+  count_event:
+    class: PlayerPickupArrowEvent
+    event_condition.getArrow.isInBlock: true
+  parameters:
+  - from_block_type.getter:
+      getArrow.getAttachedBlock.getType: this
+
+- id: PlayerPickupArrowEvent__by_arrow_entity_type__stat
+  count_event.class: PlayerPickupArrowEvent
+  parameters:
+  - arrow_entity_type.getter:
+      getArrow.getType: this
+
+- id: PlayerRiptideEvent__stat
+  count_event.class: PlayerRiptideEvent
+
+- id: PlayerShearEntityEvent__stat
+  count_event.class: PlayerShearEntityEvent
+
+- id: PlayerShearEntityEvent__by_entity_type__stat
+  count_event.class: PlayerShearEntityEvent
+  parameters:
+  - entity_type.getter:
+      getEntity.getType: this
+
+- id: PlayerShearEntityEvent__if_sheep__by_sheep_color__stat
+  count_event:
+    class: PlayerShearEntityEvent
+    event_condition.getEntity.getType: SHEEP
+  parameters:
+  - sheep_color.getter:
+      getEntity.cast(org\.bukkit\.entity\.Sheep).getColor: this
+
+- id: PlayerTeleportEvent__stat
+  count_event.class: PlayerTeleportEvent
+
+- id: PlayerTeleportEvent__by_cause__stat
+  count_event.class: PlayerTeleportEvent
+  parameters:
+  - cause.getter:
+      getCause: this
+
+- id: PlayerTeleportEvent__distance_multiplier__stat
+  count_event:
+    class: PlayerTeleportEvent
+    <<: *PlayerTeleportEvent__distance_multiplier
+    event_condition.getTo.isNull: false
+
+- id: PlayerTeleportEvent__by_cause__distance_multiplier__stat
+  count_event:
+    class: PlayerTeleportEvent
+    <<: *PlayerTeleportEvent__distance_multiplier
+    event_condition.getTo.isNull: false
+  parameters:
+  - cause.getter:
+      getCause: this
+
+- id: PlayerTeleportToHomeEvent__stat
+  count_event.class: PlayerTeleportToHomeEvent
+
+- id: PlayerThrownExpBottleHitEvent__stat
+  count_event:
+    class: ExpBottleEvent
+    event_condition.getEntity.getShooter: me
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: [EXPERIENCE_BOTTLE]
+
+- id: PlayerThrownSplashPotionHitEvent__stat
+  count_event:
+    class: PotionSplashEvent
+    event_condition.getPotion.getShooter: me
+    is_sometimes_without_relevant_player: true
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: [SPLASH_POTION]
+
+- id: PlayerThrownLingeringPotionHitEvent__stat
+  count_event:
+    class: LingeringPotionSplashEvent
+    event_condition.getEntity.getShooter: me
+    is_sometimes_without_relevant_player: true
+  minecraft_statistic_counters:
+  - type: USE_ITEM
+    names: [LINGERING_POTION]
+
+# Wrong name: should be called PlayerToggleSprintEvent__by_is_sprinting__stat
+- id: PlayerToggleSprintEvent__if_is_sprinting__stat
+  count_event.class: PlayerToggleSprintEvent
+  parameters:
+  - sprinting.getter:
+      isSprinting: this
+
+- id: PlayerVoteEvent__stat
+  count_event.class: PlayerVoteEvent
+
+- id: PlayerVoteEvent__number_of_votes_multiplier__stat
+  count_event:
+    class: PlayerVoteEvent
+    <<: *PlayerVoteEvent__number_of_votes_multiplier
+
+- id: RaidTriggerEvent__stat
+  count_event.class: RaidTriggerEvent
+
+- id: RaidTriggerEvent__by_bad_omen_level__stat
+  count_event.class: RaidTriggerEvent
+  parameters:
+  - bad_omen_level.getter:
+      getRaid.getBadOmenLevel: this
+
+- id: RaidTriggerEvent__by_total_groups__stat
+  count_event.class: RaidTriggerEvent
+  parameters:
+  - total_groups.getter:
+      getRaid.getTotalGroups: this
+
+- id: RaidTriggerEvent__by_total_waves__stat
+  count_event.class: RaidTriggerEvent
+  parameters:
+  - total_waves.getter:
+      getRaid.getTotalWaves: this

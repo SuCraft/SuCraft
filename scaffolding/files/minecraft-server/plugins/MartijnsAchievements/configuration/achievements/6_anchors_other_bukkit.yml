@@ -1,0 +1,11 @@
+fire_damage_cause: &fire_damage_cause
+- FIRE
+- FIRE_TICK
+
+explosion_damage_cause: &explosion_damage_cause
+- BLOCK_EXPLOSION
+- ENTITY_EXPLOSION
+
+melee_attack_damage_cause: &melee_attack_damage_cause
+- ENTITY_ATTACK
+- ENTITY_SWEEP_ATTACK

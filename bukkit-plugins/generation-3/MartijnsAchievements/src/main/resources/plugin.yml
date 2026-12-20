@@ -1,0 +1,39 @@
+name: MartijnsAchievements
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.achievements.main.MartijnsAchievementsPlugin
+depend: [MartijnsUtils, UltimateAdvancementAPI]
+softdepend: [PlaytimeCount, MartijnsHomes, MartijnsWarps, MartijnsTeleport, IdealMobMoney, MartijnsEconomy, MartijnsShops, MartijnsVotes, CoreProtect]
+commands:
+  ach:
+    description: Check achievements
+    aliases: [achievement, achievements]
+    permission: martijnsachievements.command.ach
+  highscores:
+    description: Check achievement highscores
+    aliases: [scoreboard]
+    permission: martijnsachievements.command.ach
+  grantach:
+    description: Set achievement completion for someone
+    permission: martijnsachievements.command.grantach
+  testeverythingach:
+    description: Test the Experience in Everything achievement
+    permission: martijnsachievements.command.testemperorach
+  progress:
+    description: Check your progress torwards advancements and achievements
+    permission: martijnsachievements.command.progress
+permissions:
+  martijnsachievements.command.ach:
+    description: Use the ach command
+    default: true
+  martijnsachievements.command.grantach:
+    description: Use the grantach command
+    default: op
+  martijnsachievements.command.testeverythingach:
+    description: Use the testeverythingach command
+    default: op
+  martijnsachievements.command.progress:
+    description: Use the progress command
+    default: true

@@ -304,6 +304,11 @@ val targetFiles = arrayListOf(
         ":plugins:IdealVanish:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsAchievements.jar",
+        "bukkit-plugins/generation-3/MartijnsAchievements/build/libs/MartijnsAchievements-x.4.0-SNAPSHOT.jar",
+        ":plugins:MartijnsAchievements:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/MartijnsChat.jar",
         "bukkit-plugins/generation-3/MartijnsChat/build/libs/MartijnsChat-x.3.0-SNAPSHOT.jar",
         ":plugins:MartijnsChat:jar"

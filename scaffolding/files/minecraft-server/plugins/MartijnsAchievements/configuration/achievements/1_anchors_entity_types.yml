@@ -1,0 +1,103 @@
+zombie_or_zombie_villager: &zombie_or_zombie_villager
+- ZOMBIE
+- ZOMBIE_VILLAGER
+
+zombie_like: &zombie_like
+- ZOMBIE
+- ZOMBIE_VILLAGER
+- HUSK
+- DROWNED
+
+horse_or_undead_horse: &horse_or_undead_horse
+- HORSE
+- SKELETON_HORSE
+- ZOMBIE_HORSE
+
+skeleton_like: &skeleton_like
+- SKELETON
+- WITHER_SKELETON
+- STRAY
+
+spider_or_cave_spider: &spider_or_cave_spider
+- SPIDER
+- CAVE_SPIDER
+
+cow_or_mooshroom: &cow_or_mooshroom
+- COW
+- MUSHROOM_COW
+
+cow_or_mooshroom_or_goat: &cow_or_mooshroom_or_goat
+- COW
+- GOAT
+- MUSHROOM_COW
+
+non_axolotl_fish_entity: &non_axolotl_fish_entity
+- COD
+- PUFFERFISH
+- SALMON
+- TROPICAL_FISH
+
+axolotl_or_fish_entity: &axolotl_or_fish_entity
+- AXOLOTL
+- COD
+- PUFFERFISH
+- SALMON
+- TROPICAL_FISH
+
+arrow_entity: &arrow_entity
+- ARROW
+- SPECTRAL_ARROW
+
+cat_or_ocelot: &cat_or_ocelot
+- CAT
+- OCELOT
+
+illager: &illager
+- EVOKER
+- ILLUSIONER
+- PILLAGER
+- VINDICATOR
+
+player_or_non_mob: &player_or_non_mob
+- AREA_EFFECT_CLOUD
+- ARMOR_STAND
+- ARROW
+- BOAT
+- CHEST_BOAT
+- DRAGON_FIREBALL
+- DROPPED_ITEM
+- EGG
+- ENDER_CRYSTAL
+- ENDER_PEARL
+- ENDER_SIGNAL
+- EVOKER_FANGS
+- EXPERIENCE_ORB
+- FALLING_BLOCK
+- FIREBALL
+- FIREWORK
+- FISHING_HOOK
+- GLOW_ITEM_FRAME
+- ITEM_FRAME
+- LEASH_HITCH
+- LIGHTNING
+- LLAMA_SPIT
+- MARKER
+- MINECART
+- MINECART_CHEST
+- MINECART_COMMAND
+- MINECART_FURNACE
+- MINECART_HOPPER
+- MINECART_MOB_SPAWNER
+- MINECART_TNT
+- PAINTING
+- PLAYER
+- PRIMED_TNT
+- SHULKER_BULLET
+- SMALL_FIREBALL
+- SNOWBALL
+- SPECTRAL_ARROW
+- SPLASH_POTION
+- THROWN_EXP_BOTTLE
+- TRIDENT
+- UNKNOWN
+- WITHER_SKULL

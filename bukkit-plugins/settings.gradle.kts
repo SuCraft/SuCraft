@@ -24,6 +24,7 @@ includeBuild("generation-2/IdealPlayerInfo") { name = "IdealPlayerInfo" }
 includeBuild("generation-2/IdealPVP") { name = "IdealPVP" }
 includeBuild("generation-2/IdealServerInfo") { name = "IdealServerInfo" }
 includeBuild("generation-2/IdealVanish") { name = "IdealVanish" }
+includeBuild("generation-3/MartijnsAchievements") { name = "MartijnsAchievements" }
 includeBuild("generation-3/MartijnsChat") { name = "MartijnsChat" }
 includeBuild("generation-3/MartijnsEconomy") { name = "MartijnsEconomy" }
 includeBuild("generation-3/MartijnsHealing") { name = "MartijnsHealing" }

@@ -1,0 +1,121 @@
+# TODO events not implemented
+
+# AchievementsDetailedItemTradeEvent_emeralds_wanted_multiplier: &AchievementsDetailedItemTradeEvent_emeralds_wanted_multiplier
+  # event_multiplier:
+    # getEmeraldsWanted: this
+
+# AchievementsDetailedItemTradeEvent_emeralds_given_multiplier: &AchievementsDetailedItemTradeEvent_emeralds_given_multiplier
+  # event_multiplier:
+    # getEmeraldsGiven: this
+
+CustomEntityDamageEvent__damage_multiplier: &CustomEntityDamageEvent__damage_multiplier
+  event_multiplier:
+    getHealthDifference: this
+
+CustomPlayerCraftItemEvent__item_amount_multiplier: &CustomPlayerCraftItemEvent__item_amount_multiplier
+  event_multiplier:
+    getAmount: this
+
+CustomPlayerEnchantItemEvent__used_levels_multiplier: &CustomPlayerEnchantItemEvent__used_levels_multiplier
+  event_multiplier:
+    getUsedLevels: this
+
+CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__added_enchantment_level_multiplier: &CustomPlayerEnchantItemIndividualAddedEnchantmentEvent__added_enchantment_level_multiplier
+  event_multiplier:
+    getAddedEnchantmentLevel: this
+
+CustomPlayerEnchantItemEvent__used_secondary_item_amount_multiplier: &CustomPlayerEnchantItemEvent__used_secondary_item_amount_multiplier
+  event_multiplier:
+    getUsedSecondaryItemAmount: this
+
+CustomPlayerFoodLevelChangeEvent__level_change_multiplier__stat: &CustomPlayerFoodLevelChangeEvent__level_change_multiplier__stat
+  event_multiplier:
+    getLevelChange: this
+
+CustomPlayerKillEntityIndividualDropEvent__item_amount_multiplier: &CustomPlayerKillEntityIndividualDropEvent__item_amount_multiplier
+  event_multiplier:
+    getDrop.getAmount: this
+
+CustomPlayerLetEntitiesBreedEvent__experience_multiplier: &CustomPlayerLetEntitiesBreedEvent__experience_multiplier
+  event_multiplier:
+    getExperience: this
+
+CustomPlayerLetTNTExplodeEvent__affected_block_amount_multiplier: &CustomPlayerLetTNTExplodeEvent__affected_block_amount_multiplier
+  event_multiplier:
+    getAffectedBlocks.size: this
+
+CustomPlayerLetTNTExplodeEvent__affected_non_air_block_amount_multiplier: &CustomPlayerLetTNTExplodeEvent__affected_non_air_block_amount_multiplier
+  event_multiplier:
+    getAffectedBlocks.count_true.each(org\.bukkit\.block\.Block).getType.isAir: false
+
+CustomPlayerPickupItemEvent__item_amount_multiplier: &CustomPlayerPickupItemEvent__item_amount_multiplier
+  event_multiplier:
+    getItem.getItemStack.getAmount: this
+
+CustomPlayerTradeEvent__times_traded_multiplier: &CustomPlayerTradeEvent__times_traded_multiplier
+  event_multiplier:
+    getTimesTraded: this
+
+CustomPlayerTradeEvent__item_received_amount_multiplier: &CustomPlayerTradeEvent__item_received_amount_multiplier
+  event_multiplier:
+    getItemReceivedAmount: this
+
+CustomPlayerTradeEvent__first_item_paid_amount_multiplier: &CustomPlayerTradeEvent__first_item_paid_amount_multiplier
+  event_multiplier:
+    getFirstItemPaidAmount: this
+
+CustomPlayerTradeEvent__second_item_paid_amount_multiplier: &CustomPlayerTradeEvent__second_item_paid_amount_multiplier
+  event_multiplier:
+    getSecondItemPaidAmount: this
+
+CustomPlayerTradeEvent__emeralds_received_multiplier: &CustomPlayerTradeEvent__emeralds_received_multiplier
+  event_multiplier:
+    getEmeraldsReceived: this
+
+CustomPlayerTradeEvent__emeralds_paid_multiplier: &CustomPlayerTradeEvent__emeralds_paid_multiplier
+  event_multiplier:
+    getEmeraldsPaid: this
+
+CustomPlayerWorkOnAnvilEvent__result_amount_multiplier: &CustomPlayerWorkOnAnvilEvent__result_amount_multiplier
+  event_multiplier:
+    getResult.getAmount: this
+
+CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__increase_amount_multiplier: &CustomPlayerWorkOnAnvilIndividualEnchantmentEvent__increase_amount_multiplier
+  event_multiplier:
+    getLevelChangeFromHighestOriginalItem: this
+
+CustomSyncPlayerChatEvent__message_length_multiplier: &CustomSyncPlayerChatEvent__message_length_multiplier
+  event_multiplier:
+    getMessage.length: this
+
+FurnaceExtractEvent__experience_multiplier: &FurnaceExtractEvent__experience_multiplier
+  event_multiplier:
+    getExpToDrop: this
+
+FurnaceExtractEvent__item_amount_multiplier: &FurnaceExtractEvent__item_amount_multiplier
+  event_multiplier:
+    getItemAmount: this
+
+PlayerDropItemEvent__item_amount_multipler: &PlayerDropItemEvent__item_amount_multipler
+  event_multiplier:
+    getItemDrop.getItemStack.getAmount: this
+
+PlayerEggThrowEvent__num_hatches_multiplier: &PlayerEggThrowEvent__num_hatches_multiplier
+  event_multiplier:
+    getNumHatches: this
+
+PlayerLevelChangeEvent__level_change_multiplier: &PlayerLevelChangeEvent__level_change_multiplier
+  event_multiplier:
+    subtract:
+      lhs.getNewLevel: this
+      rhs.getOldLevel: this
+
+PlayerTeleportEvent__distance_multiplier: &PlayerTeleportEvent__distance_multiplier
+  event_multiplier:
+    distance:
+      lhs.getFrom: this
+      rhs.getTo: this
+
+PlayerVoteEvent__number_of_votes_multiplier: &PlayerVoteEvent__number_of_votes_multiplier
+  event_multiplier:
+    getNumberOfVotes: this

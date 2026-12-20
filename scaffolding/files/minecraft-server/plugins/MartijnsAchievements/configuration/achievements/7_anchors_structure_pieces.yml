@@ -1,0 +1,19 @@
+is_inside_weaponsmith_with_chest: &is_inside_weaponsmith_with_chest
+  or:
+  - isInsideStructurePiece(village/desert/houses/desert_weaponsmith_1): true
+  - isInsideStructurePiece(village/plains/houses/plains_weaponsmith_1): true
+  - isInsideStructurePiece(village/savanna/houses/savanna_weaponsmith_2): true
+  - isInsideStructurePiece(village/taiga/houses/taiga_weaponsmith_1): true
+  - isInsideStructurePiece(village/snowy/houses/snowy_weapon_smith_1): true
+
+is_inside_bastion_treasure_room_center: &is_inside_bastion_treasure_room_center
+  or:
+  - isInsideStructurePiece(bastion/treasure/bases/centers/center_0): true
+  - isInsideStructurePiece(bastion/treasure/bases/centers/center_1): true
+  - isInsideStructurePiece(bastion/treasure/bases/centers/center_2): true
+  - isInsideStructurePiece(bastion/treasure/bases/centers/center_3): true
+
+giant_ruined_portal_template: &giant_ruined_portal_template
+- ruined_portal/giant_portal_1
+- ruined_portal/giant_portal_2
+- ruined_portal/giant_portal_3

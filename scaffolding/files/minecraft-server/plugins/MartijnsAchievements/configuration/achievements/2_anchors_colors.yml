@@ -1,0 +1,8 @@
+color_black: &color_black
+  asRGB: 1908001
+
+color_white: &color_white
+  asRGB: 16383998
+
+color_green: &color_green
+  asRGB: 6192150

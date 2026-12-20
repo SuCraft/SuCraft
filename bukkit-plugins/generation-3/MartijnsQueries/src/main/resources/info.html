@@ -1,0 +1,111 @@
+<html style="margin: 0px; padding: 0px;">
+<head>
+<title>SuCraft data</title>
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/default.min.css">
+<style>
+pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#383a42;background:#fafafa}.hljs-comment,.hljs-quote{color:#a0a1a7;font-style:italic}.hljs-doctag,.hljs-formula,.hljs-keyword{color:#a626a4}.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#e45649}.hljs-literal{color:#0184bb}.hljs-addition,.hljs-attribute,.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#50a14f}.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#986801}.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#4078f2}.hljs-built_in,.hljs-class .hljs-title,.hljs-title.class_{color:#c18401}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.hljs-link{text-decoration:underline}
+</style>
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/highlight.min.js"></script>
+<style>
+/* Tooltip container */
+.tooltip {
+  position: relative;
+  display: inline-block;
+	border-bottom: 1px dotted rgba(255, 255, 255, 0);
+}
+
+.tooltip:hover {
+	border-bottom: 1px dotted #494;
+}
+
+/* Tooltip text */
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;/*white;*//*black;*/
+  color: white;/*black;*//*#fff;*/
+  text-align: center;
+  padding: 5px 0;
+	border: 1px solid white;/*black;*/
+  border-radius: 6px;
+
+  /* Position the tooltip text - see examples below! */
+  position: absolute;
+	left: calc(100% + 10px);
+  z-index: 1;
+}
+
+/* Show the tooltip text when you mouse over the tooltip container */
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+</style>
+<style>
+.linkstable {
+  margin: 10px;
+}
+.linkstr:not(:first-child) td {
+	border-top: 1px solid #eee;
+	padding-top: 5px;
+	padding-bottom: 5px;
+}
+.linkstr td:nth-child(1) {
+	padding-right: 10px;
+	text-align: right;
+}
+</style>
+</head>
+<body style="margin: 0px; padding: 0px; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; font-size: 13pt; font-family: 'Open Sans', sans-serif;">
+<div style="display: flex; width: 1000px; max-width: 90vw; flex-direction: column; justify-content: center; align-items: left;">
+<h1>SuCraft API!</h1>
+<div>
+Hey, awesome to see you here!
+</div>
+<div>
+You can make your own application, like a website displaying achievements, notifier for when the server is offline, etc.
+</div>
+<div>
+You can get up-to-date data from <span style="color: #494;">http://sucraft.org:<span class="tooltip">9001<span class="tooltiptext" style="font-size: 8pt;">It's over 9000! :D</span></span>/api/&lt;type&gt;</span>:
+</div>
+<div>
+<table style="align-items: left;" class="linkstable">
+<tr class="linkstr"><td>Server</td><td><a href="http://sucraft.org:9001/api/server">/server</a></td></tr>
+<tr class="linkstr"><td>Achievement highscores</td><td><a href="http://sucraft.org:9001/api/achievements/top">/achievements/top</a></td></tr>
+<tr class="linkstr"><td>Player achievements<br>(<i>name</i> = player name)</td><td><a href="http://sucraft.org:9001/api/achievements/player?name=Saigai">/achievements/player?name=Saigai</td></tr>
+</table>
+</div>
+<div>You can use the API in any programming language (Python, Java, C++, Javascript, PHP, etc.) simply by making a <i>HTTP request</i> to a link, and parsing it as JSON. If you want to learn a programming language and want to practice a small application, this can be a nice thing to learn. Check out this super short code in Python that prints out which achievements the top player has:</div>
+<div style="font-size: 11.5pt;">
+<pre><code id="sourcecode" class="python">import requests
+top_player_name = requests.get('http://sucraft.org:9001/api/achievements/top').json()[0]['name']
+print(top_player_name + ' has the achievements:')
+for achievement in requests.get('http://sucraft.org:9001/api/achievements/player?name=' + top_player_name).json()['achievements']:
+    print('* ' + achievement)</code></pre>
+</div>
+</div>
+ <script>
+    hljs.initHighlightingOnLoad();
+
+    $(function() {
+      $.ajax({
+        type: 'GET',
+        url: '/api/1/strategy/source/json/{{ name }}',
+        dataType: "json",
+
+        success: function (response) {
+          console.log(response);
+          $("#sourcecode").html(response);
+          $('pre code').each(function(i, block) {
+            hljs.highlightBlock(block);
+          });
+        }
+      });
+    });
+  </script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

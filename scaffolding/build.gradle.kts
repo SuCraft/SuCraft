@@ -344,6 +344,11 @@ val targetFiles = arrayListOf(
         ":plugins:MartijnsProtectNonBlockThings:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsQueries.jar",
+        "bukkit-plugins/generation-3/MartijnsQueries/build/libs/MartijnsQueries-x.1.0-SNAPSHOT.jar",
+        ":plugins:MartijnsQueries:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/MartijnsRewardTokens.jar",
         "bukkit-plugins/generation-3/MartijnsRewardTokens/build/libs/MartijnsRewardTokens-x.3.0-SNAPSHOT.jar",
         ":plugins:MartijnsRewardTokens:jar"
@@ -410,6 +415,12 @@ val targetFiles = arrayListOf(
         "https://github.com/CommandAPI/CommandAPI/releases/download/12.1.0/CommandAPI-12.1.0-Paper.jar",
         "ab48e55fd06264dd239cf015b501936cb50eb6c38d967fbffca6c91a48064049"
     ),
+    // FileToUpdateByDownloading(
+    //     "minecraft-server/plugins/EasyArmorStands.jar",
+    //     // Check updates at: https://modrinth.com/plugin/easyarmorstands/versions
+    //     "https://cdn.modrinth.com/data/8DDI76SG/versions/YIdwIece/EasyArmorStands-3.3.2.jar?mr_download_reason=standalone",
+    //     // ""
+    // ),
     FileToUpdateByDownloading(
         "minecraft-server/plugins/ImageFrame.jar",
         // Check updates at: https://hangar.papermc.io/LOOHP/ImageFrame/versions

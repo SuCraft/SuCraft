@@ -1,0 +1,8 @@
+name: MartijnsQueries
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.queries.main.MartijnsQueriesPlugin
+softdepend: [MartijnsAchievements]
+depend: [MartijnsUtils]

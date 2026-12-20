@@ -359,6 +359,14 @@ Tridents can be enchanted with looting.
 
 ## Changes to entities
 
+<!--
+### Armor stand
+
+Armor stands can be edited with the [EasyArmorStands](https://modrinth.com/plugin/easyarmorstands) plugin.
+This feature is subject to change if incompatibilities or issues arise
+(but already placed and edited armor stands will not be affected if this plugin is removed).
+-->
+
 ### Copper golem
 
 Copper golems are disabled.
@@ -1486,6 +1494,34 @@ Achievements offer nice extra goals outside of normal vanilla.
 ### Anti-grief
 
 CoreProtect logs all changes, and can be used to roll back.
+
+### API
+
+There is an HTTP API that provides live information about the server.
+It runs on port 9001.
+Note that it is only available via HTTP, not HTTPS.
+
+Below are the different URLs that are supported.
+The IP address used is `sucraft.org` as an example, but it depends on where the server is run
+(for example, if you run it locally, it would be `localhost` instead).
+* `sucraft.org:9001/api/server`\
+  Provides basic information about the server:
+    * Bukkit version
+    * IP
+    * Minecraft version
+    * MOTD
+    * Player count (current)
+    * Player count (last 24 hours)
+    * Port
+    * Server name
+    * Software name
+    * TPS
+* `sucraft.org:9001/api/achievements/top`\
+  Responds with the top 250 players in the achievement highscores
+  (their name, rank and achievement count)
+* `sucraft.org:9001/api/achievements/player?name=<name>`\
+  Responds with the achievements that player has\
+  (for example: `sucraft.org:9001/api/achievements/player?name=Martijn`)
 
 ### Chat
 

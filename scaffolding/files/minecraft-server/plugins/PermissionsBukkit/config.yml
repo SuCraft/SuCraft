@@ -303,6 +303,7 @@ groups:
       imageframe.refresh: false
   trusted:
     permissions:
+      easyarmorstands.survival: true
       moreprotect.exemptfromtimeout: true
       nocheatplus.bypass.denylogin: true
       nocheatplus.checks.chat.commands: true

@@ -26,8 +26,6 @@ dependencies {
     compileOnly("org.sucraft.martijnsachievements:MartijnsAchievements:x.4.0-SNAPSHOT")
     compileOnly("org.sucraft.martijnstrust:MartijnsTrust:x.2.0-SNAPSHOT")
     compileOnly("com.griefcraft:lwc:2.5.0-SuCraft")
-    // Utility libraries
-    // compileOnly("org.json:json:20261213")
 }
 
 tasks {

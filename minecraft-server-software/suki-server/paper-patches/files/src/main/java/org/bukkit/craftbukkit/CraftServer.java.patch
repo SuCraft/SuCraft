@@ -1,5 +1,18 @@
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
+@@ -584,6 +_,12 @@
+ 
+     @Override
+     public String getMinecraftVersion() {
++        // Suki start - Return fake Minecraft version for UltimateAdvancementAPI
++        if (org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.isLoadingPlugin) {
++            this.getLogger().log(Level.INFO, "Returning fixed version for " + org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.PLUGIN_NAME + ": " + org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.VERSION_TO_RETURN);
++            return org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.VERSION_TO_RETURN;
++        }
++        // Suki end - Return fake Minecraft version for UltimateAdvancementAPI
+         return this.console.getServerVersion();
+     }
+ 
 @@ -1136,7 +_,7 @@
              .orElse(null);
          RegistryAccess contextRegistryAccess = registryAccess;

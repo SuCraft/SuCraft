@@ -1,0 +1,27 @@
+--- a/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
++++ b/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
+@@ -78,11 +_,24 @@
+         // Paper end
+ 
+         Class<?> jarClass;
++        // Suki start - Return fake Minecraft version for UltimateAdvancementAPI
++        boolean isUltimateAdvancementAPI = "com.fren_gor.ultimateAdvancementAPI.AdvancementPlugin".equals(description.getMain());
++        if (isUltimateAdvancementAPI) {
++            this.logger.info("Enabling " + org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.PLUGIN_NAME + " fix");
++            org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.isLoadingPlugin = true;
++        }
++        // Suki end - Return fake Minecraft version for UltimateAdvancementAPI
+         try {
+             jarClass = Class.forName(description.getMain(), true, this);
+         } catch (ClassNotFoundException ex) {
+             throw new InvalidPluginException("Cannot find main class `" + description.getMain() + "'", ex);
+         }
++        // Suki start - Return fake Minecraft version for UltimateAdvancementAPI
++        if (isUltimateAdvancementAPI) {
++            this.logger.info("Disabling " + org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.PLUGIN_NAME + " fix");
++            org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.isLoadingPlugin = false;
++        }
++        // Suki end - Return fake Minecraft version for UltimateAdvancementAPI
+ 
+         Class<? extends JavaPlugin> pluginClass;
+         try {

@@ -1603,7 +1603,7 @@ Commands only for emergency reasons:
 
 ### Money
 
-The currency used in shops is called GC (Gold Credits).
+The currency used in [shops](#shops) is called GC (Gold Credits).
 
 The `/money` command allows you to see how much money you have.\
 The `/pay <name> <amount>` command lets you pay someone Gold Credits for something.
@@ -1776,6 +1776,29 @@ The `/redeem <code>` command allows you to redeem a prize if you have a gift cod
 ### Rules command
 
 The `/rules` command shows the rules.
+
+### Shops
+
+You can make your own shop and sell items.
+You can buy from other players' shops.
+
+To create a shop:
+* Do `/shop`
+* Right-click the block where you would like to create the shop\
+  (not every block can be used)
+* Click the type of shop you would like to create (usually "Sell")
+* Click the item you would like to trade\
+  (you can click in your own inventory)
+* Choose an amount and price
+
+You use someone else's shop, simply right-click it.
+Right-clicking your own shop allows you to change it: changing the amount, price, or removing it.
+
+You can also link one offer to multiple places, so that you can sell your items in multiple locations.
+Simply do `/shop`, right-click the block where you would like to link an existing offer, and choose "Link".
+You can see an easy overview of your offers with `/offers`.
+
+The currency used in shops is called [Gold Credits](#money) (GC for short).
 
 ### Teleporting to players
 

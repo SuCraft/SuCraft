@@ -1,0 +1,7 @@
+package nl.martijnmuijsers.minecraft.shops.interfaceinventory.offer.linkedshops;
+
+import nl.martijnmuijsers.minecraft.shops.interfaceinventory.offer.ManageOptionalOfferInventoryListener;
+import nl.martijnmuijsers.minecraft.shops.linkedshop.LinkedShop;
+import nl.martijnmuijsers.util.minecraft.interfaceinventory.abstr.page.ItemizedSelectionInventoryListener;
+
+public interface ManageOfferLinkedShopsInventoryListener extends ManageOptionalOfferInventoryListener, ItemizedSelectionInventoryListener<LinkedShop> {}

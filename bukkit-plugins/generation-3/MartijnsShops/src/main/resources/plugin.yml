@@ -1,0 +1,60 @@
+name: MartijnsShops
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.shops.main.MartijnsShopsPlugin
+depend: [MartijnsUtils, MartijnsEconomy, LWC, MartijnsWarps, MartijnsHomes]
+softdepend: [WorldGuard]
+commands:
+  offers:
+    description: Manage your offers
+    aliases: [shops]
+    permission: martijnsshops.command.offers
+  shop:
+    description: Create a new shop
+    aliases: [offer, link, buy, sell, trade, createshop, createoffer, newshop, newoffer]
+    permission: martijnsshops.command.shop
+  martijnsshops:
+    description: List shop commands
+    aliases: [shophelp, shopshelp]
+    permission: martijnsshops.command.help
+  collect:
+    description: Collect from your collection box
+    aliases: [col, collectionbox, collectmoney, collectitems]
+    permission: martijnsshops.command.collect
+  sneakshops:
+    description: Toggle creating shops by sneaking
+    aliases: [quickshops]
+    permission: martijnsshops.command.sneakshops
+permissions:
+  martijnsshops.unlink_others:
+    description: Unlink other players' linked shops
+    default: op
+  martijnsshops.link_others:
+    description: Link other players' offers
+    default: op
+  martijnsshops.see_own_offer_ids:
+    description: See your own offers' ids
+    default: op
+  martijnsshops.see_others_offer_ids:
+    description: See other players' offers' ids
+    default: op
+  martijnsshops.manage_others:
+    description: Manage other players' offers
+    default: op
+  martijnsshops.command.offers:
+    description: Use the offers command
+    default: true
+  martijnsshops.command.shop:
+    description: Use the shop command
+    default: true
+  martijnsshops.command.help:
+    description: Use the martijnsshops command
+    default: true
+  martijnsshops.command.collect:
+    description: Use the collect command
+    default: true
+  martijnsshops.command.sneakshops:
+    description: Use the sneakshops command
+    default: true

@@ -1342,7 +1342,7 @@ public final class SuCraftBlocks {
 
     // Stone / Calcite
 
-    public static final BlockSet.WithSlabAndStairsAndWallAndButtonAndPressurePlate CALCITE =
+    public static final BlockSet.WithButtonAndPressurePlate CALCITE =
         BlockSet.builder("calcite").mineableWithPickaxe()
             .fullBlockOnlyForDataGeneration().vanilla(Blocks.CALCITE)
             /*.stoneFence().fenceFallback(Blocks.PALE_OAK_FENCE)*/

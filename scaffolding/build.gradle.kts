@@ -269,6 +269,11 @@ val targetFiles = arrayListOf(
         ":plugins:IdealLogbook:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/IdealMobMoney.jar",
+        "bukkit-plugins/generation-2/IdealMobMoney/build/libs/IdealMobMoney-x.3.0-SNAPSHOT.jar",
+        ":plugins:IdealMobMoney:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/IdealMobSpawners.jar",
         "bukkit-plugins/generation-2/IdealMobSpawners/build/libs/IdealMobSpawners-x.6.0-SNAPSHOT.jar",
         ":plugins:IdealMobSpawners:jar"

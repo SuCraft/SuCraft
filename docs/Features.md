@@ -1605,8 +1605,10 @@ Commands only for emergency reasons:
 
 The currency used in [shops](#shops) is called GC (Gold Credits).
 
-The `/money` command allows you to see how much money you have.\
+The `/money` command allows you to see how many Gold Credits you have.\
 The `/pay <name> <amount>` command lets you pay someone Gold Credits for something.
+
+Apart from making a shop, you can also earn some Gold Credits by killing monsters or mining ores.
 
 ### Monster-free areas
 

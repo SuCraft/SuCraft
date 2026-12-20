@@ -17,6 +17,7 @@ includeBuild("generation-1/CreativeFlySuCraft") { name = "CreativeFlySuCraft" }
 includeBuild("generation-2/DonatorManagement") { name = "DonatorManagement" }
 includeBuild("generation-2/IdealDeath") { name = "IdealDeath" }
 includeBuild("generation-2/IdealLogbook") { name = "IdealLogbook" }
+includeBuild("generation-2/IdealMobMoney") { name = "IdealMobMoney" }
 includeBuild("generation-2/IdealMobSpawners") { name = "IdealMobSpawners" }
 includeBuild("generation-2/IdealPlayerInfo") { name = "IdealPlayerInfo" }
 includeBuild("generation-2/IdealPVP") { name = "IdealPVP" }

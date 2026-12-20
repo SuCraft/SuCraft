@@ -1,0 +1,17 @@
+name: IdealMobMoney
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: me.muizers.IdealMobMoney.IdealMobMoney
+softdepend: [IdealLogbook, Vault, Achievements]
+depend: [MartijnsEconomy, IdealMobSpawners]
+commands:
+  imm:
+    description: See info on players
+    aliases: [idealmobmoney]
+    permission: idealmobmoney.command.imm
+permissions:
+  idealmobmoney.command.imm:
+    description: Use the imm command
+    default: op

@@ -811,15 +811,24 @@ The MOTD is randomly picked from a list and given a color.
 
 You can change your skin with [SkinsRestorer](https://skinsrestorer.net/docs/features/change-skin) commands.
 
-### Snowing
-
-Snowing weather does not freeze ice or place snow.
-
 ### Stonecutting
 
 Transitive stonecutting recipes (renamed to the [blockcutter](#blockcutter)) are automatically added.
 For example, if stone can be cut into stone bricks, and stone bricks can be cut into stone brick stairs,
 then stone can be cut into stone brick stairs directly.
+
+### Time and weather
+
+You can use `/time` and `/weather` to vote for your preferred time and weather.
+A vote for "Cycle" means a vote for vanilla behavior (cycling the time and weather normally).
+
+The effect works as follows:
+* If the time vote is 3x "Day" and 1x "Night", days wil be 3 times longer than normal.
+* If the time vote is 1x "Day" and 2x "Night", nights will be 2 times longer than normal.
+* If the time vote is 2x "Day" and no "Night", it will always stay daytime.
+
+The chance of a thunderstorm when it rains is 30%.
+Snowing weather does not freeze ice or place snow.
 
 ### Trident
 

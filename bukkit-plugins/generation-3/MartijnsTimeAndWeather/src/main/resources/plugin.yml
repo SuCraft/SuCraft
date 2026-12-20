@@ -1,0 +1,23 @@
+name: MartijnsTimeAndWeather
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.timeandweather.main.MartijnsTimeAndWeatherPlugin
+depend: [MartijnsUtils]
+commands:
+  time:
+    description: Vote for time
+    aliases: [votetime, day, night, sleep, skipday, skipnight]
+    permission: martijnstimeandweather.command.time
+  weather:
+    description: Vote for weather
+    aliases: [voteweather, sun, sunny, clear, rain, storm, thunder]
+    permission: martijnstimeandweather.command.weather
+permissions:
+  martijnstimeandweather.command.time:
+    description: Use the time command
+    default: true
+  martijnstimeandweather.command.weather:
+    description: Use the weather command
+    default: true

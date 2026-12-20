@@ -329,6 +329,11 @@ val targetFiles = arrayListOf(
         ":plugins:MartijnsRewardTokens:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsTimeAndWeather.jar",
+        "bukkit-plugins/generation-3/MartijnsTimeAndWeather/build/libs/MartijnsTimeAndWeather-x.2.0-SNAPSHOT.jar",
+        ":plugins:MartijnsTimeAndWeather:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/MartijnsUtils.jar",
         "bukkit-plugins/generation-3/MartijnsUtils/WrapperPlugin/build/libs/MartijnsUtilsWrapper-x.3.0-SNAPSHOT-all.jar",
         ":plugins:MartijnsutilsWrapper:shadowJar"

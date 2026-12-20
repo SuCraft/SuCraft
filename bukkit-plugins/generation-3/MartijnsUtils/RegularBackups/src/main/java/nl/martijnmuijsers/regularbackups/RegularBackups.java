@@ -5,14 +5,12 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Calendar;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,7 +27,8 @@ public class RegularBackups {
 
 	public boolean debug = false;
 
-	private final DateFormat backupDateFormat = new SimpleDateFormat("yyyy-MM-dd-HH-mm-ss");
+    private final DateTimeFormatter backupDateFormat =
+        DateTimeFormatter.ofPattern("uuuu-MM-dd-HH-mm-ss");
 
 	public void makeBackupIfNecessary(String path, String backupFolderPath, BackupRegularity regularity, Consumer<String> newBackupFilePathConsumer, Consumer<IOException> exceptionConsumer) {
 
@@ -73,25 +72,25 @@ public class RegularBackups {
 					System.out.println("Backup folder files: |" + backupFolderFiles.length + "| " + Arrays.stream(backupFolderFiles).map(File::getName).collect(Collectors.toList()));
 				}
 
-				Map<String, Calendar> existingDates = new HashMap<>();
-				List<Pair<String, Calendar>> existingDateList = new ArrayList<>();
-				Calendar latestBackupDate = null;
+				Map<String, LocalDateTime> existingDates = new HashMap<>();
+				List<Pair<String, LocalDateTime>> existingDateList = new ArrayList<>();
+                LocalDateTime latestBackupDate = null;
 				for (File backupFolderFile : backupFolderFiles) {
 					String backupFolderFileFilename = backupFolderFile.getName();
 					if (backupFolderFileFilename.startsWith(filenameWithoutExtension) && backupFolderFileFilename.endsWith(extensionWithDot)) {
 						if (backupFolderFileFilename.length() > filename.length()) {
 							String backupDateString = backupFolderFileFilename.substring(filenameWithoutExtension.length(), backupFolderFileFilename.length()-extensionWithDot.length());
 							try {
-								Calendar date = Calendar.getInstance();
-								date.setTime(backupDateFormat.parse(backupDateString));
-								if (date != null) {
-									existingDates.put(backupFolderFile.getPath(), date);
-									existingDateList.add(new Pair<>(backupFolderFile.getPath(), date));
-									if (latestBackupDate == null || date.compareTo(latestBackupDate) > 0) {
-										latestBackupDate = date;
-									}
-								}
-							} catch (ParseException | NumberFormatException e) {
+                                LocalDateTime date = LocalDateTime.parse(
+                                    backupDateString,
+                                    backupDateFormat
+                                );
+                                existingDates.put(backupFolderFile.getPath(), date);
+                                existingDateList.add(new Pair<>(backupFolderFile.getPath(), date));
+                                if (latestBackupDate == null || date.compareTo(latestBackupDate) > 0) {
+                                    latestBackupDate = date;
+                                }
+							} catch (DateTimeParseException e) {
 								System.out.println("Exception while parsing backup date from backup folder file filename '" + backupFolderFileFilename + "' with backup date string '" + backupDateString + "':");
 								e.printStackTrace();
 							}
@@ -106,37 +105,34 @@ public class RegularBackups {
 				Collections.sort(existingDateList, Pair.comparator(String::compareTo, (date1, date2) -> -date1.compareTo(date2), false));
 
 				Map<String, Boolean> isBackupFileNecessary = new HashMap<>();
-				for (Pair<String, Calendar> existingDateEntry : existingDateList) {
+				for (Pair<String, LocalDateTime> existingDateEntry : existingDateList) {
 					isBackupFileNecessary.put(existingDateEntry.first(), false);
 				}
 
-				Calendar currentMoment = Calendar.getInstance();
+                final LocalDateTime currentMoment = LocalDateTime.now();
 
 				boolean currentlySatisfied = false;
 				if (!existingDateList.isEmpty()) {
 					currentlySatisfied = true;
 					for (IntervalBackAmount intervalBackAmount : regularity.getIntervalBackAmounts()) {
 
-						Calendar lastBackupMomentToSatisfy = (Calendar) currentMoment.clone();
-						lastBackupMomentToSatisfy.add(Calendar.HOUR, -intervalBackAmount.getIntervalHours());
-						if (existingDateList.get(0).second().before(lastBackupMomentToSatisfy)) {
+                        LocalDateTime lastBackupMomentToSatisfy = currentMoment.minusHours(intervalBackAmount.getIntervalHours());
+						if (existingDateList.get(0).second().isBefore(lastBackupMomentToSatisfy)) {
 							currentlySatisfied = false;
 						}
 
 						int startDateI = 0;
 						forAmounts: for (int amountI = 0; amountI < intervalBackAmount.getBackAmount(); amountI++) {
-							Calendar matchUpTo = (Calendar) currentMoment.clone();
-							matchUpTo.add(Calendar.HOUR, -intervalBackAmount.getIntervalHours() * amountI);
-							Calendar matchFrom = (Calendar) matchUpTo.clone();
-							matchFrom.add(Calendar.HOUR, -intervalBackAmount.getIntervalHours());
-							while (existingDateList.get(startDateI).second().after(matchUpTo)) {
+                            LocalDateTime matchUpTo = currentMoment.minusHours(intervalBackAmount.getIntervalHours() * amountI);
+                            LocalDateTime matchFrom = matchUpTo.minusHours(-intervalBackAmount.getIntervalHours());
+							while (existingDateList.get(startDateI).second().isAfter(matchUpTo)) {
 								startDateI++;
 								if (startDateI == existingDateList.size()) {
 									break forAmounts;
 								}
 							}
 							int endDateI = startDateI;
-							while (endDateI < existingDateList.size() - 1 && existingDateList.get(endDateI + 1).second().after(matchFrom)) {
+							while (endDateI < existingDateList.size() - 1 && existingDateList.get(endDateI + 1).second().isAfter(matchFrom)) {
 								endDateI++;
 							}
 							isBackupFileNecessary.put(existingDateList.get(endDateI).first(), true);
@@ -153,7 +149,7 @@ public class RegularBackups {
 				}
 
 				if (!currentlySatisfied) {
-					String newBackupFilePath = backupFolderPath+"/"+filenameWithoutExtension+backupDateFormat.format(new Date())+extensionWithDot;
+					String newBackupFilePath = backupFolderPath+"/"+filenameWithoutExtension+LocalDateTime.now().format(backupDateFormat)+extensionWithDot;
 					try {
 						Files.copy(Path.of(file.getPath()), new FileOutputStream(newBackupFilePath));
 						newBackupFilePathConsumer.accept(newBackupFilePath);
@@ -167,11 +163,6 @@ public class RegularBackups {
 			}
 		}).start();
 
-	}
-
-	public static void main(String[] args) {
-		debug = true;
-		makeBackupIfNecessary("C:\\Users\\Martijn\\Desktop\\backuptest\\database.db", "C:\\Users\\Martijn\\Desktop\\backuptest\\backups", BackupRegularity.RECOMMENDED, newBackupFilename -> System.out.println("Would create new backup file '" + newBackupFilename + "'"), exception -> {System.out.println("Threw exception:"); exception.printStackTrace();});
 	}
 
 }

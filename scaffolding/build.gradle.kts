@@ -354,6 +354,11 @@ val targetFiles = arrayListOf(
         ":plugins:MartijnsVotes:jar"
     ),
     FileToUpdateByGradleTask(
+        "minecraft-server/plugins/MartijnsWarps.jar",
+        "bukkit-plugins/generation-3/MartijnsWarps/build/libs/MartijnsWarps-x.3.0-SNAPSHOT.jar",
+        ":plugins:MartijnsWarps:jar"
+    ),
+    FileToUpdateByGradleTask(
         "minecraft-server/plugins/PlaytimeCount.jar",
         "bukkit-plugins/generation-3/PlaytimeCount/build/libs/PlaytimeCount-x.2.0-SNAPSHOT.jar",
         ":plugins:PlaytimeCount:jar"

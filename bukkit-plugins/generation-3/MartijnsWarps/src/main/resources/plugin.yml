@@ -1,0 +1,29 @@
+name: MartijnsWarps
+author: Martijn Muijsers
+version: ${version}
+api-version: ${apiVersion}
+description: ${description}
+main: nl.martijnmuijsers.minecraft.warps.main.MartijnsWarpsPlugin
+depend: [MartijnsUtils]
+commands:
+  warp:
+    description: Warp to a location
+    aliases: [warps, listwarps, warplist]
+    permission: martijnswarps.warp
+  setwarp:
+    description: Create a new warp or change warp settings
+    permission: martijnswarps.editwarp
+  removewarp:
+    description: Remove a warp
+    permission: martijnswarps.editwarp
+  spawn:
+    description: Warp to spawn
+    aliases: [sp]
+    permission: martijnswarps.warp
+permissions:
+  martijnswarps.warp:
+    description: Be able to warp at all
+    default: true
+  martijnswarps.editwarp:
+    description: Be able to create, change and remove warps
+    default: op

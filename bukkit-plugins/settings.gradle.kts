@@ -38,6 +38,7 @@ includeBuild("generation-3/MartijnsUtils/RegularBackups") { name = "MartijnsRegu
 includeBuild("generation-3/MartijnsUtils/SerializeIntoSQL") { name = "MartijnsSerializeIntoSQL" }
 includeBuild("generation-3/MartijnsUtils/WrapperPlugin") { name = "MartijnsUtilsWrapper" }
 includeBuild("generation-3/MartijnsVotes") { name = "MartijnsVotes" }
+includeBuild("generation-3/MartijnsWarps") { name = "MartijnsWarps" }
 includeBuild("generation-3/PlaytimeCount") { name = "PlaytimeCount" }
 includeBuild("generation-4/Suteki") { name = "Suteki" }
 includeBuild("generation-5/Sushi") { name = "Sushi" }

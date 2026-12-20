@@ -867,12 +867,13 @@ These are the regular worlds:
 In addition, there are several legacy worlds:
 
 * FuglyVille World (`nworld`), the world used when SkyDawn was the server spawn (this world can be accessed via several
-  warps, such as FuglyVille and SkyDawn)
+  [warps](#warps), such as FuglyVille and SkyDawn)
 * CapeTown World (`neb`), the world used when CapeTown was the server spawn (this world can be accessed via the CapeTown
-  warp)
+  [warp](#warps))
 * 2011 Rewind World (`repaulfilmworld`),
   a version of the default overworld using the Minecraft beta 1.7 generation and same seed,
-  released during the 10-year anniversary celebration (this world can be accessed by using one of the Rewind warps)
+  released during the 10-year anniversary celebration (this world can be accessed by using one of the
+  Rewind [warps](#warps)
 * Old Nether (`the_nether`), the old nether world,
   which was replaced (but not deleted) after new generation was added in Minecraft 1.16 (this world can only be accessed
   by some specific portals that still lead there)
@@ -1586,6 +1587,7 @@ Player management commands:
 * `/pardon-ip <ip>` - Unban an IP address
 
 Teleporting commands:
+
 * `/tp <name>` - Teleport to a player\
   Note: if you want to [request a teleport](#teleporting-to-players) (so they have to do `/bring`), do `/call <name>`
 * `/tpblock` - Enable/disable other moderators being able to teleport to you
@@ -1781,6 +1783,7 @@ The `/rules` command shows the rules.
 `/bring <name>` - Accept someone's teleport request
 
 The following advanced features are also available:
+
 * `/allowallcalls` - Enable/disable allowing anyone to teleport to you without you doing `/bring`
 * You can [trust](#trusting-other-players) players to teleport to you without you doing `/bring`
 
@@ -1798,3 +1801,15 @@ Thanks for reading this :) Use `/redeem monorepo` to get 5 Tokens for free!
 
 You can vote for the server on server lists with `/vote`.
 For each vote, you received some [SuCraft Tokens](#tokens-and-rewards)!
+
+### Warps
+
+Warps are central server locations, such as town centers,
+that you can directly teleport to:\
+`/warp <name>` - Warp to a warp location
+`/warps` - Shows the warps
+`/spawn` - Warp to the server spawn
+
+Not all warps are shown to all players:
+some warps to older areas are hidden for newer players (to prevent grief).
+However, if you manually do `/warp <name>` for an old warp, it will be shown in the warp list from then on.

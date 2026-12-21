@@ -166,7 +166,11 @@ If you use WSL, follow the instructions for Linux below.
    * In **Project**, set the language level to exactly **25**
    * In **SDKs**, confirm that there is at least a Java 25 installation
      (there may also be other Java installations, which is okay)
-1. Open the Gradle window by clicking the Gradle icon on the right side.\
+1. In a terminal (for example, in IntelliJ, click the terminal icon in the bottom-left), run:\
+   `cd bukkit-plugins/forked/CoreProtect`\
+   and then run\
+   `mvn install`
+1. Open the Gradle window by clicking the Gradle icon on the right side of IntelliJ.\
    It is the icon of the small elephant.
 1. Press the 🔄 button in the Gradle window (**Sync All Gradle Projects**)
    and wait for the process to complete

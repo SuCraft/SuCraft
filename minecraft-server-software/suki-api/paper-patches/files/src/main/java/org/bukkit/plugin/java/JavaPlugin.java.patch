@@ -1,0 +1,25 @@
+--- a/src/main/java/org/bukkit/plugin/java/JavaPlugin.java
++++ b/src/main/java/org/bukkit/plugin/java/JavaPlugin.java
+@@ -276,9 +_,22 @@
+ 
+             if (isEnabled) {
+                 this.isBeingEnabled = true;
++                // Suki start - Return fake Bukkit version for InventoryRollbackPlus
++                boolean isInventoryRollbackPlus = org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.PLUGIN_NAME.equals(this.getName());
++                if (isInventoryRollbackPlus) {
++                    this.logger.info("Enabling " + org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.PLUGIN_NAME + " fix");
++                    org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.isFixActive = true;
++                }
++                // Suki end - Return fake Bukkit version for InventoryRollbackPlus
+                 try {
+                     onEnable();
+                 } finally {
++                    // Suki start - Return fake Bukkit version for InventoryRollbackPlus
++                    if (isInventoryRollbackPlus) {
++                        this.logger.info("Disabling " + org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.PLUGIN_NAME + " fix");
++                        org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.isFixActive = false;
++                    }
++                    // Suki end - Return fake Bukkit version for InventoryRollbackPlus
+                     this.allowsLifecycleRegistration = false;
+                     this.isBeingEnabled = false;
+                 }

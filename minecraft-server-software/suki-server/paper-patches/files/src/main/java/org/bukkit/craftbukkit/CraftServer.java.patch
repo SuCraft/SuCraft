@@ -1,11 +1,58 @@
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
+@@ -1,25 +_,21 @@
+ package org.bukkit.craftbukkit;
+ 
+ import ca.spottedleaf.common.time.TickData;
+-import com.google.common.base.Joiner;
+ import com.google.common.base.Preconditions;
+ import com.google.common.collect.ImmutableList;
+ import com.google.common.collect.Iterators;
+ import com.google.common.collect.Lists;
+ import com.google.common.collect.MapMaker;
+ import com.mojang.brigadier.StringReader;
+-import com.mojang.brigadier.arguments.ArgumentType;
+ import com.mojang.brigadier.exceptions.CommandSyntaxException;
+ import com.mojang.serialization.JsonOps;
+ import io.papermc.paper.adventure.PaperAdventure;
+ import io.papermc.paper.configuration.GlobalConfiguration;
+-import io.papermc.paper.configuration.PaperConfigurations;
+ import io.papermc.paper.configuration.PaperServerConfiguration;
+ import io.papermc.paper.configuration.ServerConfiguration;
+ import io.papermc.paper.util.MCUtil;
+ import io.papermc.paper.world.PaperWorldLoader;
+ import io.papermc.paper.world.migration.WorldFolderMigration;
+-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+ import java.awt.image.BufferedImage;
+ import java.io.ByteArrayOutputStream;
+ import java.io.File;
+@@ -57,7 +_,6 @@
+ import net.minecraft.commands.ParseBox;
+ import net.minecraft.commands.ParseContext;
+ import net.minecraft.commands.arguments.EntityArgument;
+-import net.minecraft.commands.arguments.selector.EntitySelector;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.RegistryAccess;
+ import net.minecraft.core.registries.BuiltInRegistries;
+@@ -574,6 +_,12 @@
+ 
+     @Override
+     public String getVersion() {
++        // Suki start - Return fake Bukkit version for InventoryRollbackPlus
++        if (org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.isFixActive) {
++            this.getLogger().log(Level.INFO, "Returning fixed version for " + org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.PLUGIN_NAME + ": " + org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.VERSION_TO_RETURN);
++            return org.sucraft.suki.bukkit.plugin.inventoryrollbackplusfix.InventoryRollbackPlusFix.VERSION_TO_RETURN;
++        }
++        // Suki end - Return fake Bukkit version for InventoryRollbackPlus
+         return this.serverVersion + " (MC: " + this.console.getServerVersion() + ")";
+     }
+ 
 @@ -584,6 +_,12 @@
  
      @Override
      public String getMinecraftVersion() {
 +        // Suki start - Return fake Minecraft version for UltimateAdvancementAPI
-+        if (org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.isLoadingPlugin) {
++        if (org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.isFixActive) {
 +            this.getLogger().log(Level.INFO, "Returning fixed version for " + org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.PLUGIN_NAME + ": " + org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.VERSION_TO_RETURN);
 +            return org.sucraft.suki.bukkit.plugin.ultimateadvancementapifix.UltimateAdvancementAPIFix.VERSION_TO_RETURN;
 +        }

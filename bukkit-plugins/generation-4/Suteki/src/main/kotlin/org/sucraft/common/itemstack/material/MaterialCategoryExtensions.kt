@@ -9,13 +9,11 @@ import io.papermc.paper.registry.keys.tags.BlockTypeTagKeys
 import io.papermc.paper.registry.keys.tags.ItemTypeTagKeys
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.dispenser.DispenseBehaviorIds
-import net.minecraft.core.dispenser.DispenseBehaviorTypes
 import net.minecraft.world.level.block.Blocks
 import org.bukkit.DyeColor
 import org.bukkit.Material
 import org.bukkit.Material.*
 import org.bukkit.NamespacedKey
-import org.bukkit.Registry
 import org.bukkit.Tag
 import org.bukkit.craftbukkit.inventory.CraftItemType
 import org.sucraft.sushi.gamecontent.block.SuCraftBlocks
@@ -52,7 +50,7 @@ val Material.isWoolCarpet
 	get() = Tag.WOOL_CARPETS.isTagged(this)
 
 val woolOrMossCarpets by lazy {
-	woolCarpets + setOf(Material.MOSS_CARPET)
+	woolCarpets + setOf(MOSS_CARPET)
 }
 
 val Material.isWoolOrMossCarpet
@@ -242,14 +240,14 @@ val Material.isNotMeantToBeOwnedByPlayers
 
 val spawnEggs by lazy {
     Material.values().filter { !it.isLegacy && it.isItem && it.asItemType()?.let(CraftItemType<*>::bukkitToMinecraftNew)?.components()?.get(
-        DataComponents.DISPENSE_BEHAVIOR)?.unwrapKey()?.orElse(null) == DispenseBehaviorIds.SPAWN_EGG }
+        DataComponents.DISPENSE_BEHAVIOR)?.unwrapKey()?.orElse(null) == DispenseBehaviorIds.SPAWN_EGG }.toSet()
 }
 
 val Material.isSpawnEgg
 	get() = this in spawnEggs
 
 val bannerPatterns by lazy {
-	Material.values().filter { it.key.key.contains("banner_pattern", ignoreCase = true) }.toSet()
+    Material.values().filter { !it.isLegacy && it.isItem && it.asItemType()?.hasDefaultData(DataComponentTypes.BANNER_PATTERNS) == true }.toSet()
 }
 
 val Material.isBannerPattern
@@ -370,12 +368,12 @@ val nonRawMetalBlocks by lazy {
 val Material.isNonRawMetalBlock
 	get() = this in nonRawMetalBlocks
 
-val bookshelves by lazy {
-	Material.values().filter { it.key.key.contains("bookshelf", ignoreCase = true) }.toSet()
+val bookshelvesOrShapes by lazy {
+    Material.values().filter { !it.isLegacy && it.isItem && it.isBlock && it.asBlockType()?.`is`(BlockTypeTagKeys.ENCHANTMENT_POWER_PROVIDER) == true }.toSet()
 }
 
-val Material.isBookshelf
-	get() = this in bookshelves
+val Material.isBookshelfOrShape
+	get() = this in bookshelvesOrShapes
 
 val fires: Set<Material> by lazy {
 	Tag.FIRE.values

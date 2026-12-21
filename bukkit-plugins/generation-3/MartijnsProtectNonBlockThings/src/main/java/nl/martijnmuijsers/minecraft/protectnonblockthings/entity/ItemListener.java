@@ -263,7 +263,7 @@ public class ItemListener implements Listener {
 			if (MaterialGroups.isAmethystBlock(type)) {
 				return ItemClass.QUITE_VALUABLE;
 			}
-			if (MaterialCategoryExtensionsKt.isBookshelf(type)) {
+			if (MaterialCategoryExtensionsKt.isBookshelfOrShape(type)) {
 				return ItemClass.QUITE_VALUABLE;
 			}
 			switch (type) {

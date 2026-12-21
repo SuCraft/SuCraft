@@ -2,6 +2,7 @@ package nl.martijnmuijsers.util.minecraft.plugin;
 
 import java.io.File;
 import java.lang.reflect.Field;
+import java.nio.file.Paths;
 import java.util.Collection;
 import java.util.Collections;
 
@@ -46,7 +47,7 @@ public abstract class TypicalPlugin extends JavaPlugin {
 		isEnabling = true;
 		File dataFolder = getDataFolder();
 		dataFolder.mkdirs();
-		debugLoggingEnabled = new File(dataFolder.getPath()+"\\debug_on").exists();
+		debugLoggingEnabled = Paths.get(dataFolder.getPath(), "debug_on").toFile().exists();
 		logger = new Logger(this);
 		logger.info(Logger.enablingText);
 		if (debugLoggingEnabled) {

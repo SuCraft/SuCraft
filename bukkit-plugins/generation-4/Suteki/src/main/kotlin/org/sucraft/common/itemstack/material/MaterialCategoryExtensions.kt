@@ -6,6 +6,10 @@ package org.sucraft.common.itemstack.material
 
 import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.registry.keys.tags.BlockTypeTagKeys
+import io.papermc.paper.registry.keys.tags.ItemTypeTagKeys
+import net.minecraft.core.component.DataComponents
+import net.minecraft.core.dispenser.DispenseBehaviorIds
+import net.minecraft.core.dispenser.DispenseBehaviorTypes
 import net.minecraft.world.level.block.Blocks
 import org.bukkit.DyeColor
 import org.bukkit.Material
@@ -13,6 +17,7 @@ import org.bukkit.Material.*
 import org.bukkit.NamespacedKey
 import org.bukkit.Registry
 import org.bukkit.Tag
+import org.bukkit.craftbukkit.inventory.CraftItemType
 import org.sucraft.sushi.gamecontent.block.SuCraftBlocks
 
 fun getMaterialSetForDyeColor(materialKeyKeySuffix: String, namespace: String = NamespacedKey.MINECRAFT_NAMESPACE) =
@@ -236,7 +241,8 @@ val Material.isNotMeantToBeOwnedByPlayers
 	get() = this in notMeantToBeOwnedByPlayers
 
 val spawnEggs by lazy {
-	Material.values().filter { it.key.key.contains("spawn_egg", ignoreCase = true) }.toSet()
+    Material.values().filter { !it.isLegacy && it.isItem && it.asItemType()?.let(CraftItemType<*>::bukkitToMinecraftNew)?.components()?.get(
+        DataComponents.DISPENSE_BEHAVIOR)?.unwrapKey()?.orElse(null) == DispenseBehaviorIds.SPAWN_EGG }
 }
 
 val Material.isSpawnEgg

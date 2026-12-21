@@ -1,0 +1,22 @@
+--- a/src/main/java/io/papermc/paper/util/OldEnumHolderable.java
++++ b/src/main/java/io/papermc/paper/util/OldEnumHolderable.java
+@@ -13,7 +_,7 @@
+ @SuppressWarnings({"removal", "DeprecatedIsStillUsed"})
+ @Deprecated
+ @NullMarked
+-public abstract class OldEnumHolderable<A extends OldEnum<A>, M> extends HolderableBase<M, A> implements Holderable<M>, OldEnum<A>, Keyed {
++public abstract class OldEnumHolderable<A extends OldEnum<A>, M> extends HolderableBase<M, A> implements Holderable<M>, OldEnum<A>, Keyed, java.io.Serializable { // Suki - Make old enums serializable
+ 
+     private final int ordinal;
+     private final @Nullable String name;
+@@ -60,4 +_,10 @@
+     private void checkIsReference() {
+         Preconditions.checkState(this.holder.kind() == Holder.Kind.REFERENCE, "Cannot call method for this registry item, because it is not registered.");
+     }
++
++    // Suki start - Make old enums serializable
++    public Object writeReplace() {
++        return this.name();
++    }
++    // Suki end - Make old enums serializable
+ }

@@ -14,7 +14,7 @@ dependencies {
     testCompileOnly("org.projectlombok:lombok:1.18.48")
     testAnnotationProcessor("org.projectlombok:lombok:1.18.48")
     // Suki
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT")
 }
 
 tasks {

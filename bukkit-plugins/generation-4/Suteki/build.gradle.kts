@@ -26,10 +26,10 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     // Suki
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
-    compileOnly("org.sucraft.suki:suki-server:26.4-R0.1-SNAPSHOT")
-    testRuntimeOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
-    testRuntimeOnly("org.sucraft.suki:suki-server:26.4-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-server:0.1-SNAPSHOT")
+    testRuntimeOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT")
+    testRuntimeOnly("org.sucraft.suki:suki-server:0.1-SNAPSHOT")
     // Own plugins
     compileOnly("org.sucraft.sushi:Sushi:0.1-SNAPSHOT")
     // Utility libraries

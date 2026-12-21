@@ -35,7 +35,7 @@ dependencies {
     implementation(project(path = ":editor_v2", configuration = "archives"))
 
     // Bukkit API
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT") // SuCraft - Use our own Bukkit API
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT") // SuCraft - Use our own Bukkit API
 }
 
 tasks {

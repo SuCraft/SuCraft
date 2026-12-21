@@ -9,7 +9,7 @@ plugins {
 
 dependencies {
     // Suki
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT")
 }
 
 tasks {

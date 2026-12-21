@@ -194,9 +194,9 @@ If you use WSL, follow the instructions for Linux below.
    *Alternatively*, to terminate the server unsafely,
    click the red square button in the top-left of the terminal window.
 
-## How to modify
+[//]: # (## How to modify)
 
-Coming soon.
+[//]: # (Coming soon.)
 
 [//]: # (`scaffolding` creates the entire server structure inside the `run` folder.)
 

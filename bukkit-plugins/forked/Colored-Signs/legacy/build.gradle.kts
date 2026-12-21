@@ -12,5 +12,5 @@ repositories {
 
 dependencies {
     compileOnly(project(":abstract"))
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT") // SuCraft - Use our own Bukkit API
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT") // SuCraft - Use our own Bukkit API
 }

@@ -850,6 +850,9 @@ The effect works as follows:
 * If the time vote is 1x "Day" and 2x "Night", nights will be 2 times longer than normal.
 * If the time vote is 2x "Day" and no "Night", it will always stay daytime.
 
+When someone mentions a term relating to time or weather in chat, such as "stop rain please?",
+they will get a message explaining `/time` or `/weather` to them.
+
 The chance of a thunderstorm when it rains is 30%.
 Snowing weather does not freeze ice or place snow.
 

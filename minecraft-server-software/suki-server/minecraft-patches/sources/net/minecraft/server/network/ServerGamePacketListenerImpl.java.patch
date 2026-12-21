@@ -9,7 +9,7 @@
              this.chatSpamThrottler.tick();
              this.commandSpamThrottler.tick();
              this.dropSpamThrottler.tick();
-@@ -2599,6 +_,7 @@
+@@ -2601,6 +_,7 @@
              this.disconnectAsync(Component.translatable("multiplayer.disconnect.illegal_characters"), org.bukkit.event.player.PlayerKickEvent.Cause.ILLEGAL_CHARACTERS); // Paper - add proper async disconnect
          } else if (this.player.isRemoved() || (!isCommand && this.player.getChatVisibility() == ChatVisiblity.HIDDEN)) { // CraftBukkit - dead men tell no tales
              this.send(new ClientboundSystemChatPacket(Component.translatable("chat.disabled.options").withStyle(ChatFormatting.RED), false));
@@ -17,7 +17,7 @@
          } else {
              this.player.resetLastActionTime();
              // CraftBukkit start
-@@ -2681,7 +_,7 @@
+@@ -2683,7 +_,7 @@
          // CraftBukkit start
          String rawMessage = message.signedContent();
          if (rawMessage.isEmpty()) {
@@ -26,7 +26,7 @@
          } else if (this.getCraftPlayer().isConversing()) {
              final String conversationInput = rawMessage;
              this.server.processQueue.add(() -> ServerGamePacketListenerImpl.this.getCraftPlayer().acceptConversationInput(conversationInput));
-@@ -2833,6 +_,16 @@
+@@ -2835,6 +_,16 @@
      }
  
      public void sendPlayerChatMessage(final PlayerChatMessage message, final ChatType.Bound chatType) {

@@ -1,11 +1,18 @@
 --- a/ca/spottedleaf/dataconverter/minecraft/datatypes/MCTypeRegistry.java
 +++ b/ca/spottedleaf/dataconverter/minecraft/datatypes/MCTypeRegistry.java
-@@ -414,6 +_,8 @@
+@@ -415,6 +_,7 @@
          V5013.register();
          V5014.register();
          V5016.register();
 +        org.sucraft.suki.gamecontent.common.dataconverter.SuCraftConversions1.register(); // Suki - Register converters
+ 
+         // V26.4
+         V5116.register();
+@@ -423,6 +_,7 @@
+         V5122.register();
+         V5123.register();
+         V5125.register();
 +        org.sucraft.suki.gamecontent.common.dataconverter.SuCraftConversions2.register(); // Suki - Register converters
+         V5138.register();
      }
  
-     private MCTypeRegistry() {}

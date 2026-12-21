@@ -10,7 +10,7 @@ repositories {
 }
 
 dependencies {
-    implementation("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
+    implementation("org.sucraft.suki:suki-api:0.1-SNAPSHOT")
     minecraft("com.mojang:minecraft:${providers.gradleProperty("mcVersion").get()}")
     implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("fabricLoaderVersion").get()}")
     implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabricApiVersion").get()}")

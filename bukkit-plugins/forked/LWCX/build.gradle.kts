@@ -26,8 +26,8 @@ repositories {
 
 dependencies {
     // SuCraft start - Use our own Bukkit API
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
-    compileOnly("org.sucraft.suki:suki-server:26.4-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-server:0.1-SNAPSHOT")
     // SuCraft end - Use our own Bukkit API
     compileOnly("com.sk89q.worldedit:worldedit-core:7.1.0") {
         isTransitive = false

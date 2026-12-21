@@ -11,6 +11,6 @@ repositories {
 }
 
 dependencies {
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT") // SuCraft - Use our own Bukkit API
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT") // SuCraft - Use our own Bukkit API
     compileOnly("org.apache.commons:commons-lang3:3.22.0") // SuCraft - Use updated Apache dependency
 }

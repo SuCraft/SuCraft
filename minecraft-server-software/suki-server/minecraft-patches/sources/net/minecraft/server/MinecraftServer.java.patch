@@ -13,7 +13,7 @@
  
          S server = (S)factory.apply(thread);
          serverReference.set(server);
-@@ -1272,6 +_,7 @@
+@@ -1273,6 +_,7 @@
              // everything is init before watchdog tick.
              // anything at 3+ won't be caught here but also will trip watchdog....
              // tasks are default scheduled at -1 + delay, and first tick will tick at 1

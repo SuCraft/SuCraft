@@ -9,7 +9,7 @@ plugins {
 
 dependencies {
     // Suki
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT")
     // Own plugins
     compileOnly("org.sucraft.martijnseconomy:MartijnsEconomy:x.3.0-SNAPSHOT")
     compileOnly("org.sucraft.idealmobspawners:IdealMobSpawners:x.6.0-SNAPSHOT")

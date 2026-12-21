@@ -38,8 +38,8 @@ dependencies {
     compileOnly("net.coreprotect:CoreProtect:25.0-SuCraft")
     compileOnly("com.griefcraft:lwc:2.5.0-SuCraft")
     // Suki
-    compileOnly("org.sucraft.suki:suki-api:26.4-R0.1-SNAPSHOT")
-    compileOnly("org.sucraft.suki:suki-server:26.4-R0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-api:0.1-SNAPSHOT")
+    compileOnly("org.sucraft.suki:suki-server:0.1-SNAPSHOT")
     // Utility libraries
     compileOnly("org.json:json:20261213")
     compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")

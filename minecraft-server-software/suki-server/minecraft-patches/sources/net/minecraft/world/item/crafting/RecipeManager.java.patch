@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/item/crafting/RecipeManager.java
 +++ b/net/minecraft/world/item/crafting/RecipeManager.java
-@@ -231,6 +_,55 @@
+@@ -243,6 +_,55 @@
              Recipe<?> recipe = recipeHolder.value();
              OptionalInt groupId;
              if (recipe.group().isEmpty()) {

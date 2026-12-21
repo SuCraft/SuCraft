@@ -6,6 +6,6 @@
          new io.papermc.paper.event.connection.configuration.PlayerConnectionInitialConfigureEvent(this.paperConnection).callEvent(); // Paper
 -        this.send(new ClientboundCustomPayloadPacket(new BrandPayload(this.server.getServerModName())));
 +        this.send(new ClientboundCustomPayloadPacket(new BrandPayload("SuCraft"))); // Suki - Branding changes - Rename server brand - Send "SuCraft" instead of "Suki" because it's more presentable to players
+         this.paperConnection.sendSupportedChannels(); // Paper - send supported plugin channels during configuration
          // Spout start - Client view - Set - Send custom content - Send packet
          if (this.connection.clientViewSetter.hasClientMod()) {
-             spout.clientview.clientmod.protocol.ClientModCustomContentSending.sendAllPackets(this.connection);

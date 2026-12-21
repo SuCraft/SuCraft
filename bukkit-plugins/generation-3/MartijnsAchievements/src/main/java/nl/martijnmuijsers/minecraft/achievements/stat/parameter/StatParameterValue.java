@@ -12,23 +12,24 @@ import org.bukkit.NamespacedKey;
 
 import nl.martijnmuijsers.util.io.yaml.YAMLValue;
 import nl.martijnmuijsers.util.math.LongOrDouble;
+import org.bukkit.util.OldEnum;
 
 public interface StatParameterValue extends Comparable<StatParameterValue> {
-	
+
 	public static enum StatParameterValueType {
-		
+
 		BOOLEAN,
 		NUMBER,
 		STRING;
-		
+
 	}
-	
+
 	public StatParameterValueType getType();
-	
+
 	public boolean isCatchAll();
-	
+
 	public Object getValueForJSONSerialization();
-	
+
 	@Override
 	public default int compareTo(StatParameterValue o) {
 		int typeCompare = getType().compareTo(o.getType());
@@ -37,9 +38,9 @@ public interface StatParameterValue extends Comparable<StatParameterValue> {
 		}
 		return compareToOfSameType(o);
 	}
-	
+
 	public int compareToOfSameType(StatParameterValue o);
-	
+
 	public static Optional<StatParameterValue> fromObject(Object obj) {
 		if (obj instanceof StatParameterValue) {
 			return Optional.of((StatParameterValue) obj);
@@ -62,6 +63,9 @@ public interface StatParameterValue extends Comparable<StatParameterValue> {
 		if (obj instanceof Enum) {
 			return Optional.of(new StringStatParameterValue((Enum<?>) obj));
 		}
+        if (obj instanceof OldEnum) {
+            return Optional.of(new StringStatParameterValue((OldEnum<?>) obj));
+        }
 		if (obj instanceof YAMLValue) {
 			return fromObject(((YAMLValue) obj).getValue());
 		}
@@ -73,7 +77,7 @@ public interface StatParameterValue extends Comparable<StatParameterValue> {
 		}
 		return Optional.empty();
 	}
-	
+
 	public static Optional<List<StatParameterValue>> maybeMultipleFromObject(Object obj) {
 		if (obj instanceof Iterable<?>) {
 			Set<StatParameterValue> values = new HashSet<>();
@@ -88,5 +92,5 @@ public interface StatParameterValue extends Comparable<StatParameterValue> {
 		}
 		return fromObject(obj).map(Collections::singletonList);
 	}
-	
+
 }

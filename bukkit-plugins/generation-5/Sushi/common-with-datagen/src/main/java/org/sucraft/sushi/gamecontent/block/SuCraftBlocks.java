@@ -1099,7 +1099,7 @@ public final class SuCraftBlocks {
 
     public static final BlockSet.WithSlabAndStairs SOUL_SOIL =
         BlockSet.builder("soul_soil").mineableWithShovel().nonVolatileShapeTag(BlockTags.SUPPORTS_WITHER_ROSE).nonVolatileShapeTag(BlockTags.INFINIBURN_OVERWORLD)
-            .fullBlockOnlyForDataGeneration().vanilla(Blocks.NETHERRACK)
+            .fullBlockOnlyForDataGeneration().vanilla(Blocks.SOUL_SOIL)
             .nonVolatileShapeTag(BlockItemTags.SOUL_FIRE_BASE_BLOCKS).nonVolatileShapeTag(BlockTags.SOUL_SPEED_BLOCKS)
             .nonVolatileShapeTag(BlockTags.SUPPORTS_NETHER_SPROUTS).nonVolatileShapeTag(BlockTags.SUPPORTS_WARPED_FUNGUS).nonVolatileShapeTag(BlockTags.SUPPORTS_WARPED_ROOTS).nonVolatileShapeTag(BlockTags.SUPPORTS_WITHER_ROSE)
             .nonVolatileShapeTag(BlockTags.TRIGGERS_AMBIENT_DRIED_GHAST_BLOCK_SOUNDS)

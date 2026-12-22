@@ -1538,6 +1538,9 @@ You can use the following commands:
 * `/me <action>` - Shows you doing an action: `/me high-fives` shows in chat "* Martijn high-fives"
 * `/list` - See who is online
 
+Starting a message with "./" will hide the first dot, to make it easier to explain commands.
+So if you someone asks "How do I teleport home?" and you say "./home" it will show to them as "/home".
+
 Donators are indicated in chat with a "D" prefix.
 Donators can enable/disable this with `/toggled`.
 
@@ -1786,7 +1789,7 @@ The following table lists the entities that are automatically protected, and whe
 
 #### Trusting other players
 
-With `/trust`, you can give other players to use all of your blocks/entities of a particular type.\
+With `/trust`, you can give other players permission to use all of your blocks/entities of a particular type.\
 You can do `/trust <name>` to open a trust menu for that player directly.
 
 The following per-player settings are available:

@@ -266,7 +266,9 @@ achievements:
     stat: BlockBreakEvent__by_block_type__stat
     block_type: *sapling
 
+# Disabled because doesn't work
 - id: arcane_shot
+  disabled: true
   name: Arcane Shot
   description: Fire a tipped arrow
   difficulty: easy
@@ -274,7 +276,6 @@ achievements:
   condition.once_event:
     class: CustomPlayerShootBowEvent
     event_condition.getProjectile.cast(Arrow).or:
-    - not.getBasePotionData.getType: UNCRAFTABLE
     - not.getCustomEffects.isEmpty: true
 
 - id: prex_heroic_builder

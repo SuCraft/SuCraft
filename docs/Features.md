@@ -695,6 +695,22 @@ Wood-including rooms, such as a bookshelves room or a tree room, can be made of 
 
 ## Changes to mechanics
 
+### Accounts
+
+Each profile (username) is linked to either an online (Microsoft) account, or an offline account.
+Whether your profile is linked to an online or offline account depends on how you first joined the server.
+
+Online accounts must use their Microsoft account to join.
+If the username for the Microsoft account is changed, the username on SuCraft will not change.
+(This is planned to become possible in the future.)
+
+Offline accounts must enter their SuCraft password when they join.
+
+An offline account can be changed into an online account, if the Microsoft account has the same username,
+by joining the server using the Microsoft account, entering the SuCraft password and ticking the "From now on, use my Microsoft account to log in (instead of my password)" box.
+
+Encryption is always enabled, including for offline accounts.
+
 ### Anvil
 
 The "Too Expensive!" message is removed:

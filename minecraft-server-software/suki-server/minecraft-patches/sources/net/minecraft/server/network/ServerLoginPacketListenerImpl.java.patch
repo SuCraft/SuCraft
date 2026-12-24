@@ -18,3 +18,132 @@
              this.disconnectAsync(Component.translatable("multiplayer.disconnect.slow_login")); // Paper
          }
      }
+@@ -185,13 +_,42 @@
+         if (singleplayerProfile != null && this.requestedUsername.equalsIgnoreCase(singleplayerProfile.name())) {
+             this.startOfflineClientVerification(singleplayerProfile);
+         } else {
+-            if (this.server.usesAuthentication() && !this.connection.isMemoryConnection()) {
++            // Suki start - Authentication
++            org.sucraft.suki.authentication.hook.HandleHelloHook.onHandleHello(this, this.server.server.getLogger(), this.requestedUuid, this.requestedUsername, authenticatorPool)
++                .thenAccept(result -> {
++                    this.connection.suki$handleHelloHookResult = result;
++                    ServerLoginPacketListenerImpl.this.server.server.getLogger().log(java.util.logging.Level.INFO, "Result of handle hello hook for " + this.requestedUsername + " (" + this.requestedUuid + "): " + result);
++                    switch (result) {
++                        case org.sucraft.suki.authentication.hook.HandleHelloHook.KickedResult _ -> {
++                            return;
++                        }
++                        case org.sucraft.suki.authentication.hook.HandleHelloHook.StartOfflineRegistrationResult _ -> {
++                        }
++                        case org.sucraft.suki.authentication.hook.HandleHelloHook.StartOfflineLoginResult _ -> {
++                        }
++                        case org.sucraft.suki.authentication.hook.HandleHelloHook.StartOnlineRegistrationResult _ -> {
++                        }
++                        case org.sucraft.suki.authentication.hook.HandleHelloHook.StartOnlineLoginResult _ -> {
++                        }
++                        default -> {
++                            ServerLoginPacketListenerImpl.this.disconnect("Server error while processing login packet.\n\nIf this keeps happening, contact @martijnmuijsers on Discord");
++                            ServerLoginPacketListenerImpl.this.server.server.getLogger().log(java.util.logging.Level.WARNING, "Invalid hook result on hello packet from \"" + ServerLoginPacketListenerImpl.this.requestedUsername + "\": " + result.getClass().getName());
++                            return;
++                        }
++                    }
++            if (true) {
++                // Suki end - Authentication
+                 int protocolVersion = Objects.requireNonNullElse(this.connection.channel.attr(io.papermc.paper.network.ChannelAttributes.KEY_EXCHANGE_PROTOCOL_VERSION).get(), SharedConstants.getCurrentVersion().protocolVersion()); // Paper - Allow overriding the key exchange protocol version
+                 String serverName = "server";
+                 SessionKeyExchange.ServerSideFactory infoFactory = this.server.connectionPeerFactory();
+-                this.sessionKeyExchange = infoFactory.createServerSide(this.connection.channelId(), "server", protocolVersion, true);
++                // Suki start - Authentication
++                boolean shouldAuthenticate = Objects.requireNonNull(this.connection.suki$handleHelloHookResult).willDoMojangProfileAuthentication();
++                LOGGER.info("Sending clientbound key packet to " + this.requestedUsername + " with shouldAuthenticate = " + shouldAuthenticate);
++                this.sessionKeyExchange = infoFactory.createServerSide(this.connection.channelId(), "server", protocolVersion, shouldAuthenticate);
++                // Suki end - Authentication
+                 this.state = ServerLoginPacketListenerImpl.State.KEY;
+                 SessionCommonInfo commonInfo = this.sessionKeyExchange.commonInfo();
++                // Suki start - Authentication
+                 this.connection
+                     .send(new ClientboundKeyPacket(commonInfo.salt(), "server", this.sessionKeyExchange.publicKey(), commonInfo.authenticationRequested()));
+             } else {
+@@ -220,8 +_,61 @@
+                 });
+                 // Paper end - Virtual authenticator threads
+             }
++        });
+         }
+     }
++
++    // Suki start - Authentication
++    /**
++     * Based on the similar code in {@link #handleHello},
++     * but specifically chooses the final name and UUID based on the targeted SuCraft account.
++     */
++    private void suki$scheduleSuCraftClientVerification() {
++        authenticatorPool.execute(() -> {
++            try {
++                String username;
++                java.util.UUID uuid;
++                switch (Objects.requireNonNull(this.connection.suki$handleHelloHookResult)) {
++                    case org.sucraft.suki.authentication.hook.HandleHelloHook.StartOfflineRegistrationResult startOfflineRegistrationResult -> {
++                        // Use the requested username, and generate a corresponding offline UUID
++                        username = startOfflineRegistrationResult.username();
++                        uuid = UUIDUtil.createOfflinePlayerUUID(username);
++                    }
++                    case org.sucraft.suki.authentication.hook.HandleHelloHook.StartOfflineLoginResult startOfflineLoginResult -> {
++                        // Use the existing account's username and UUID
++                        username = startOfflineLoginResult.account().username();
++                        uuid = startOfflineLoginResult.account().getSuCraftUUID();
++                    }
++                    case org.sucraft.suki.authentication.hook.HandleHelloHook.StartOnlineRegistrationResult startOnlineRegistrationResult -> {
++                        // Use the profile username, and generate a corresponding offline UUID
++                        username = startOnlineRegistrationResult.mojangProfile().name();
++                        uuid = UUIDUtil.createOfflinePlayerUUID(username); // TODO In the future, could use their real UUID, if there are no plugins that assume offline UUID anymore
++                    }
++                    case org.sucraft.suki.authentication.hook.HandleHelloHook.StartOnlineLoginResult startOnlineLoginResult -> {
++                        // Use the existing account's username and UUID
++                        username = startOnlineLoginResult.account().username(); // TODO In the future, could use their profile username, if there are no plugins that care about username across client login sessions (either persistently in files, or in memory during a server run session) anymore
++                        uuid = startOnlineLoginResult.account().getSuCraftUUID();
++                    }
++                    default -> throw new IllegalStateException();
++                }
++                GameProfile gameprofile = new GameProfile(uuid, username);
++                GameProfile gameprofileAfterEvents = ServerLoginPacketListenerImpl.this.callPlayerPreLoginEvents(gameprofile); // Paper - Add more fields to AsyncPlayerPreLoginEvent
++                // We do not allow plugins to change the username or UUID, and we log a warning if they even try
++                if (!gameprofileAfterEvents.name().equals(gameprofile.name())) {
++                    ServerLoginPacketListenerImpl.LOGGER.warn("Some plugin tried to change the username of player {} ({}) to {}", gameprofile.name(), gameprofile.id(), gameprofileAfterEvents.name());
++                }
++                if (!gameprofileAfterEvents.id().equals(gameprofile.id())) {
++                    ServerLoginPacketListenerImpl.LOGGER.warn("Some plugin tried to change the UUID of player {} ({}) to {}", gameprofile.name(), gameprofile.id(), gameprofileAfterEvents.id());
++                }
++                ServerLoginPacketListenerImpl.LOGGER.info("UUID of player {} is {}", gameprofile.name(), gameprofile.id());
++                this.startOfflineClientVerification(gameprofile);
++            } catch (Exception ex) {
++                ServerLoginPacketListenerImpl.this.disconnect("Failed to verify username!");
++                ServerLoginPacketListenerImpl.this.server.server.getLogger().log(java.util.logging.Level.WARNING, "Exception verifying " + ServerLoginPacketListenerImpl.this.requestedUsername, ex);
++            }
++        });
++    }
++    // Suki end - Authentication
+ 
+     private void startOfflineClientVerification(final GameProfile profile) {
+         this.resolvedUserProfile = profile;
+@@ -261,6 +_,7 @@
+ 
+     @Override
+     public void handleKey(final ServerboundKeyPacket packet) {
++        LOGGER.info("Received serverbound key packet from " + this.requestedUsername); // Suki - Authentication
+         Validate.validState(this.state == ServerLoginPacketListenerImpl.State.KEY, "Unexpected key packet");
+         final String clientName = Objects.requireNonNull(this.requestedUsername, "Player name not initialized");
+ 
+@@ -282,6 +_,13 @@
+             this.sessionKeyExchange = null;
+         }
+ 
++        // Suki start - Authentication
++        if (true) {//!Objects.requireNonNull(this.connection.suki$handleHelloHookResult).willDoMojangProfileAuthentication()) {
++            // Don't do the online username validation below: do the offline one instead
++            this.suki$scheduleSuCraftClientVerification();
++            return;
++        }
++        // Suki end - Authentication
+         // Paper start - Virtual authenticator threads
+         authenticatorPool.execute(new Runnable() {
+             @Override

@@ -1,0 +1,11 @@
+--- a/net/minecraft/network/Connection.java
++++ b/net/minecraft/network/Connection.java
+@@ -64,6 +_,8 @@
+     // Spout end - Client view - Lookup - Implement for Connection - Getter
+     public final spout.server.paper.impl.clientview.set.ClientViewSetter clientViewSetter; // Spout - Client view - Set - Setter
+     public final spout.clientview.packetmapping.itemstack.apply.reverse.ItemStackMappingReverser itemStackMappingReverser; // Spout - Client view / Packet mapping / Item stacks / Apply / Reverse - Store reverser in Connection
++    // Suki start - Authentication
++    public volatile org.sucraft.suki.authentication.hook.HandleHelloHook.@Nullable Result suki$handleHelloHookResult;
+     private static final float AVERAGE_PACKETS_SMOOTHING = 0.75F;
+     private static final Logger LOGGER = LogUtils.getLogger();
+     public static final Marker ROOT_MARKER = MarkerFactory.getMarker("NETWORK");

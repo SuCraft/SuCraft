@@ -1,0 +1,20 @@
+--- a/com/mojang/authlib/services/MinecraftServicesProfileRepository.java
++++ b/com/mojang/authlib/services/MinecraftServicesProfileRepository.java
+@@ -30,7 +_,7 @@
+     private static final int DELAY_BETWEEN_PAGES = 100;
+     private static final int DELAY_BETWEEN_FAILURES = 750;
+ 
+-    private final MinecraftClient client;
++    public final MinecraftClient client; // Suki - Authentication - Make public
+     private final MinecraftServicesDiscoveryService discoveryService;
+ 
+     public MinecraftServicesProfileRepository(final Proxy proxy, final MinecraftServicesDiscoveryService discoveryService) {
+@@ -126,7 +_,7 @@
+         }
+     }
+ 
+-    private static String normalizeName(final String name) {
++    public static String normalizeName(final String name) { // Suki - Authentication - Make public
+         return name.toLowerCase(Locale.ROOT);
+     }
+ }
